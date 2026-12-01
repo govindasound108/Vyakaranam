@@ -4,7 +4,8 @@
 .rv [data-act=next], .rv [data-act=retry], .rv [data-act=hint] { display: none; }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=59;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=60;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.6.0 (60): dopo un errore, sotto «Avanti», il tasto «Rivedi» apre un foglio con la tabella intera (forma in evidenza), il sūtra con gli esempi, le regole delle sillabe o la tabella delle lettere; compare anche nel riepilogo degli errori -->
 <!-- v1.5.9 (59): negli esercizi, swipe verso destra per rivedere (in sola lettura) la domanda precedente; il Test del giorno riprende da dove si è lasciato (mancava il campo «id» dei nomi sarveśvara e simili nel salvataggio); «Quale parola significa questo?» a scelta multipla; tolti i nomi delle pagine del corso sotto i moduli; niente scorrimento del browser verso destra -->
 <!-- v1.5.8 (58): dalla revisione con i principi Apple: pagina aggiornata sul posto (le transizioni di risposta e di avanzamento ora partono), testi mai sotto gli 11px, vetro solo sulle barre e sui fogli, bersagli di tocco da 44px, movimento ridotto con dissolvenza, tiro con resistenza progressiva, spinta del dito sulla barra in basso; tolta dai testi dell'app ogni indicazione della fonte dei contenuti -->
 <!-- v1.5.1: tre nuovi metri in Chandaḥ (Bhujaṅgaprayāta, Toṭakam, Sragviṇī) dal corso; versi: Dāmodarāṣṭakam 1 e 6 (prabhupada.io) e Madhurāṣṭakam 1 e 2 (shlokam.org), Sragviṇī ancora senza versi; con «Riprova» e segnalazione degli errori ricorrenti -->
@@ -619,6 +620,14 @@ html.bars-off .nav.seg-nav .modbar { transform: none; opacity: 1; }
 .sheet-t { display: flex; align-items: center; font: 600 24px var(--f-serif); margin: 0 0 6px; }
 .plan { margin: 0 0 18px; padding-left: 20px; }
 .plan li { margin: 4px 0; }
+/* foglio «Rivedi»: tabella o regola aperta sopra l'esercizio; sotto «Avanti» solo un tasto di testo */
+.ref-row { display: flex; justify-content: center; margin: 2px 0 0; }
+.ref-b { min-height: 44px; padding: 0 12px; text-align: center; }
+.sheet.ref { max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; }
+.sheet.ref .sa-ul { margin: 0; padding: 0; list-style: none; }
+.sheet.ref .np-title { margin-top: 0; }
+.sheet.ref .chev, .sheet.ref .sa-n { display: none; }
+.sheet.ref > .btn.wide { position: sticky; bottom: 0; margin-top: 12px; }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -1341,7 +1350,7 @@ const I18N = {
     'mq.diff': 'syllable {i} (“{s}”) is {a}, in {m} it should be {b}',
     'mq.countOk': 'The number of syllables matches, but {d}.', 'mq.more': '; and {k} more',
     'mq.where': 'Where you went wrong', 'mq.chose': 'You chose {m}.', 'mq.how': 'How {m} is built',
-    'rc.recurring': 'Recurring: {x} — {n} mistakes so far.', 'rc.review': 'Review these', 'x.retry': 'Try again',
+    'rc.recurring': 'Recurring: {x} — {n} mistakes so far.', 'rc.review': 'Review these', 'x.retry': 'Try again', 'ref.table': 'Review the whole table of {n}', 'ref.sutra': 'Review sūtra {n} with examples', 'ref.syl': 'Review the syllable rules', 'ref.alpha': 'Review the table of letters', 'ref.hl': 'The form you were asked about is highlighted.',
     'mq.right': 'Right.', 'mq.wrong': 'It was <b>{a}</b>, not {b}.', 'mq.schema': 'Pattern: {s}.', 'mq.step': 'The pāda syllable by syllable',
     'gq.p2n': 'Which gaṇa has this pattern?', 'gq.n2p': 'Which pattern does the gaṇa <b>{x}</b> have?', 'gq.wrong': 'Not this one.',
 
@@ -1549,7 +1558,7 @@ const I18N = {
     'mq.diff': 'la sillaba {i} (“{s}”) è {a}, in {m} dovrebbe essere {b}',
     'mq.countOk': 'Il numero di sillabe torna, ma {d}.', 'mq.more': '; e altre {k}',
     'mq.where': 'Dove hai sbagliato', 'mq.chose': 'Hai scelto {m}.', 'mq.how': 'Com’è fatto {m}',
-    'rc.recurring': 'Ricorrente: {x} — finora {n} errori.', 'rc.review': 'Ripassa questi', 'x.retry': 'Riprova',
+    'rc.recurring': 'Ricorrente: {x} — finora {n} errori.', 'rc.review': 'Ripassa questi', 'x.retry': 'Riprova', 'ref.table': 'Rivedi tutta la tabella di {n}', 'ref.sutra': 'Rivedi il sūtra {n} con gli esempi', 'ref.syl': 'Rivedi le regole delle sillabe', 'ref.alpha': 'Rivedi la tabella delle lettere', 'ref.hl': 'La forma della domanda è in evidenza.',
     'mq.right': 'Giusto.', 'mq.wrong': 'Era <b>{a}</b>, non {b}.', 'mq.schema': 'Schema: {s}.', 'mq.step': 'Il pāda sillaba per sillaba',
     'gq.p2n': 'Quale gaṇa ha questo schema?', 'gq.n2p': 'Quale schema ha il gaṇa <b>{x}</b>?', 'gq.wrong': 'Non è questo.',
 
@@ -3723,7 +3732,92 @@ const MODULES = [
   // Base: dopo un errore, la stessa domanda può tornare a scelta multipla (senza scrivere); "Avanti" resta sempre disponibile
   const RETRY_KINDS = ['metre', 'schema', 'letter', 'sa_res', 'sa_mat', 'no_case', 'no_num', 'pr_case', 've_end', 've_pada'];
   const canRetry = q => !!q && !q.retried && RETRY_KINDS.includes(q.kind) && Array.isArray(q.opts) && q.picked !== null && q.picked !== undefined && q.opts[q.picked] !== q.answer;
-  const nextRow = ex => `<div class="row">${canRetry(ex.q) ? `<button class="btn" data-act="retry">${t('x.retry')}</button>` : ''}<button class="btn btn-p" data-act="next">${lastBtn(ex)}</button></div>`;
+  // «Rivedi»: dopo un errore, sotto «Avanti», un tasto di testo apre un foglio con la tabella intera (forma in evidenza) o la regola con gli esempi
+  const isConsId = id => !!ALPHA.L[id] && ALPHA.L[id].kind === 'cons';
+  function refOf(q) {
+    const par = cells => {
+      const P = PAR[q.pid];
+      return P ? { k: ['p', q.pid, cells.map(c => c.join('.')).join(';')].join('|'), label: t('ref.table', { n: P.name }) } : null;
+    };
+    const sut = n => (n && SANDHI.SB[n] ? { k: 's|' + n, label: t('ref.sutra', { n }) } : null);
+    switch (q.kind) {
+      case 'no_cell': case 'pr_cell': case 'no_case': case 'pr_case': case 'no_write': return par([[q.cs, q.nb]]);
+      case 'no_num': return par([[q.cs, 0], [q.cs, q.tn]]);
+      case 'no_err': return par([[q.cs, 0], [q.cs, 1], [q.cs, 2]]);
+      case 've_cell': case 've_end': return par([[Math.min(q.ps, 2), q.nb]]);
+      case 'no_tab': case 'pr_tab': case 've_tab': {
+        const P = PAR[q.pid];
+        if (!P) return null;
+        const bad = (q.blanks || []).filter(b => txtAt(P, q.placed[b]) !== txtAt(P, b));
+        return par(bad.map(b => [Math.floor(b / 3), b % 3]));
+      }
+      case 'sa_res': return sut(SANDHI.CLS[q.ci] && SANDHI.CLS[q.ci].s);
+      case 'sa_mat': return sut(q.sn);
+      case 'sa_sut': case 'sa_join': case 'sa_split': case 'sa_comp': case 'sa_type': return sut(q.xi && SANDHI.EB[q.xi] && SANDHI.EB[q.xi].s);
+      case 'sl_lg': case 'sl_rule': case 'sl_tap': case 'sl_div': case 'si_wt': case 'si_rule': case 'si_tap': case 'si_div': return { k: 'y', label: t('ref.syl') };
+      case 'letter': return { k: 'a|' + q.answer + '|', label: t('ref.alpha') };
+      case 'varga': return { k: 'a|' + q.letter + '|', label: t('ref.alpha') };
+      case 'hari': return { k: 'a|' + q.letter + '|h', label: t('ref.alpha') };
+      case 'odd': case 'grid': return { k: 'a||', label: t('ref.alpha') };
+      default: return null;
+    }
+  }
+  function refBtn(ex) {
+    if (!ex || ex.rv != null || !ex.log || !ex.log.length) return '';
+    const last = ex.log[ex.log.length - 1];
+    if (!last || last.ok) return '';
+    let r = null;
+    try { r = refOf(ex.q); } catch (e) { r = null; }
+    return r ? `<div class="ref-row"><button type="button" class="link ref-b" data-ref="${esc(r.k)}">${esc(r.label)}</button></div>` : '';
+  }
+  // contenuto del foglio; null se il riferimento non è valido
+  function refSheetHtml(spec) {
+    const [k, a, b] = String(spec).split('|');
+    const noAct = h => h.replace(/ data-act="sutx"/g, '');
+    if (k === 'p') {
+      const P = PAR[a];
+      if (!P) return null;
+      const cells = (b || '').split(';').filter(Boolean).map(z => z.split('.').map(Number));
+      const hl = (c, n) => cells.some(x => x[0] === c && x[1] === n);
+      let tbl, title, flag = '';
+      if (P.mod === 'verbi') {
+        const V = verbOf(a);
+        title = `${esc(V.name)} <span class="dev-s">${V.dev}</span>`;
+        tbl = tblTab(P, { hl, rowLab: p => perN(p), hlsf: (p, n) => { const f = V.f[p][n], h = V.hl[p][n]; return esc(f.slice(0, f.length - h.length)) + `<b class="sf">${esc(h)}</b>`; } });
+      } else {
+        title = `${esc(P.name)} <span class="dev-s">${P.dev}</span>`;
+        tbl = tblTab(P, { hl });
+        if (P.mod === 'nomi' && P.raw.t.some(r => r.some(c => c[2]))) flag = `<p class="note tight"><sup class="dg">!</sup> ${t(P.raw.t.some(r => r.some(c => c[2] === 'x')) ? 'no.flagX' : 'no.flagAlt')}</p>`;
+      }
+      return `<h2 class="sheet-t np-title">${title}</h2>${cells.length ? `<p class="note tight">${t('ref.hl')}</p>` : ''}${tbl}${flag}`;
+    }
+    if (k === 's') {
+      const n = Number(a), st = SANDHI.ST.find(x => x.n === n) || (SANDHI.SB[n] ? { n, t: SANDHI.SB[n].t } : null);
+      if (!st) return null;
+      return `<h2 class="sheet-t">${t('sa.sutra', { n })}</h2><ul class="sa-ul sa-sl">${noAct(sandhiRowHtml(st, true, 8))}</ul>`;
+    }
+    if (k === 'y') {
+      const keep = S.sx; S.sx = { sl31: 1, sl32: 1, slR1: 1, slR2: 1, slR3: 1, slR4: 1 };
+      let h;
+      try { h = viewSillabeRegole(); } finally { S.sx = keep; }
+      return `<h2 class="sheet-t">${t('sl.title')}</h2>${noAct(h)}`;
+    }
+    if (k === 'a') {
+      const cons = isConsId(a);
+      const body = cons ? hariGrid({ varga: true, mark: a, hl: b === 'h' ? (ALPHA.nameOf(a) || '') : '' }) : viewAlfaTabelle();
+      return `<h2 class="sheet-t">${t('al.title')}</h2>${body}`;
+    }
+    return null;
+  }
+  function refSheetView() {
+    const h = S.ref ? refSheetHtml(S.ref) : null;
+    if (!h) return '';
+    return `<div class="sheet-bg" data-act="close-ref"><div class="sheet ref" role="dialog" aria-modal="true" data-stop="1">
+      <span class="grab" aria-hidden="true"></span>${h}
+      <button class="btn btn-p wide" data-act="close-ref">${t('sheet.close')}</button>
+    </div></div>`;
+  }
+  const nextRow = ex => `<div class="row">${canRetry(ex.q) ? `<button class="btn" data-act="retry">${t('x.retry')}</button>` : ''}<button class="btn btn-p" data-act="next">${lastBtn(ex)}</button></div>` + refBtn(ex);
 
   function viewLetterQ(q, ex) {
     const A = ALPHA.L[q.answer], done = q.picked !== null, d2i = q.mode === 'd2i';
@@ -4842,20 +4936,21 @@ const MODULES = [
   // formule che il libro dà solo a parole (nelle formule della pagina del corso mancano): mostrate come testo
   const SUT_FORM = {};
 
-  function viewSandhiRegole() {
+  // una riga di sūtra (formula sempre visibile; spiegazione ed esempi se open): usata dalla scheda Regole e dal foglio «Rivedi»
+  function sandhiRowHtml(s, open, lim) {
     const left = c => c.A.join(' / ') + ' + ' + (c.mode === 'fuse' ? c.B.join(' / ') : t('sa.sarv'));
-    const missing = SANDHI.ST.map(s => s.n).filter(n => !SANDHI.EX.some(x => x.s === n) && !SANDHI.CLS.some(c => c.s === n));
-    // un solo elenco: per ogni sūtra testo, formula sempre visibile; toccando si aprono spiegazione ed esempi
-    const row = s => {
-      const open = !!S.sx[s.n];
-      const forms = SANDHI.CLS.filter(c => c.s === s.n).map(c => `<span class="sa-fm">${esc(left(c))} <span class="sa-eq">${c.mode === 'fuse' ? '=' : '→'}</span> <b class="sa-v">${esc(c.r)}</b></span>`)
-        .concat((SUT_FORM[s.n] || []).map(f => `<span class="sa-fm">${esc(f)}</span>`)).join('');
-      const info = SUT_INFO[s.n], expl = info ? info[LANG === 'it' ? 1 : 0] : '';
-      const exs = SANDHI.EX.filter(x => x.s === s.n && x.r && x.a !== 'madhu').slice(0, 4).map(x => `<li class="sa-eg">${esc(x.text)}</li>`).join('');
-      return `<li class="sa-sx${open ? ' open' : ''}"><button type="button" class="sa-sb" data-act="sutx" data-n="${s.n}" aria-expanded="${open}">
+    const forms = SANDHI.CLS.filter(c => c.s === s.n).map(c => `<span class="sa-fm">${esc(left(c))} <span class="sa-eq">${c.mode === 'fuse' ? '=' : '→'}</span> <b class="sa-v">${esc(c.r)}</b></span>`)
+      .concat((SUT_FORM[s.n] || []).map(f => `<span class="sa-fm">${esc(f)}</span>`)).join('');
+    const info = SUT_INFO[s.n], expl = info ? info[LANG === 'it' ? 1 : 0] : '';
+    const exs = SANDHI.EX.filter(x => x.s === s.n && x.r && x.a !== 'madhu').slice(0, lim || 4).map(x => `<li class="sa-eg">${esc(x.text)}</li>`).join('');
+    return `<li class="sa-sx${open ? ' open' : ''}"><button type="button" class="sa-sb" data-act="sutx" data-n="${s.n}" aria-expanded="${open}">
           <span class="sa-n">${s.n}</span><span class="sa-t">${esc(s.t)}<span class="sa-od">${sdev(s.t)}</span>${forms ? `<span class="sa-fms">${forms}</span>` : ''}</span>${CHEV}</button>
         ${open ? `<div class="sa-bd">${expl ? `<p class="sa-ex">${esc(expl)}</p>` : `<p class="sa-ex muted">${t('sa.noexp')}</p>`}${exs ? `<ul class="sa-egs">${exs}</ul>` : ''}</div>` : ''}</li>`;
-    };
+  }
+  function viewSandhiRegole() {
+    const missing = SANDHI.ST.map(s => s.n).filter(n => !SANDHI.EX.some(x => x.s === n) && !SANDHI.CLS.some(c => c.s === n));
+    // un solo elenco: per ogni sūtra testo, formula sempre visibile; toccando si aprono spiegazione ed esempi
+    const row = s => sandhiRowHtml(s, !!S.sx[s.n]);
     // le tre sezioni del libro (indice del capitolo): Sarveśvara-sandhi, Viṣṇujana-sandhi, Viṣṇusarga-sandhi
     const SEC = [[42, 60, 'sa.sec1'], [61, 78, 'sa.sec2'], [79, 83, 'sa.sec3']];
     const sut = SEC.map(([a, b, k]) => { const st = SANDHI.ST.filter(x => x.n >= a && x.n <= b); if (!st.length) return ''; return `<section class="sa-sec card" aria-label="${esc(t(k))}">
@@ -5357,7 +5452,7 @@ const MODULES = [
     noteDaily();
     const y = window.scrollY, dir = S.dir;
     S.dir = 0; S.still = !top;
-    const html = `<div class="pg${dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '');
+    const html = `<div class="pg${dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '') + (S.ref ? refSheetView() : '');
     if (top || !morphInto(app, html)) app.innerHTML = html;   // stessa schermata: aggiornamento sul posto; cambio schermata o errore: riscrittura completa
     initThumbs();
     const on = app.querySelector('.np-b.on');
@@ -5369,7 +5464,7 @@ const MODULES = [
   }
 
   // ---------- azioni ----------
-  const goTo = (to, dir) => { S.screen = to; S.verse = null; S.sheet = null; S.hl = null; S.dir = dir || 0; draw(true); };
+  const goTo = (to, dir) => { S.screen = to; S.verse = null; S.sheet = null; S.ref = null; S.hl = null; S.dir = dir || 0; draw(true); };
   const ACT = {
     go(d) {
       const a = GORDER.indexOf(curTab()), b = GORDER.indexOf(d.to);
@@ -5424,6 +5519,7 @@ const MODULES = [
       }
       else { S.sheet = d.id; draw(false); }
     },
+    'close-ref'(d, b, e) { if (e.target && e.target.closest && e.target.closest('[data-stop]') && !e.target.closest('button')) return; S.ref = null; draw(false); },
     'close-sheet'(d, b, e) { if (e.target && e.target.closest && e.target.closest('[data-stop]') && !e.target.closest('button')) return; S.sheet = null; draw(false); },
     peek() {
       S.peek = true; clearTimeout(S.pt);
@@ -5741,6 +5837,8 @@ const MODULES = [
   let noClickUntil = 0;
   app.addEventListener('click', e => {
     if (Date.now() < noClickUntil) return;   // il rilascio di un trascinamento non vale come tocco
+    const rf = e.target.closest('[data-ref]');
+    if (rf && !rf.closest('.rv')) { S.ref = rf.dataset.ref; draw(false); return; }
     const b = e.target.closest('[data-act]');
     if (!b || b.disabled) return;
     if (b.closest('.rv')) return;   // domanda rivista: solo lettura
@@ -5753,7 +5851,7 @@ const MODULES = [
     const box = document.getElementById('q-res');
     if (box) box.innerHTML = searchResults(S.q);
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) { S.sheet = null; draw(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet || S.ref)) { S.sheet = null; S.ref = null; draw(false); } });
   document.addEventListener('input', e => { if (e.target && e.target.id === 'ty-in' && S.ex && S.ex.q) S.ex.q.text = e.target.value; });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'ty-in') { e.preventDefault(); tyAnswer(false); } });
   app.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.ty-k')) e.preventDefault(); });   // i tasti non tolgono il fuoco al campo
@@ -5808,7 +5906,7 @@ const MODULES = [
 
   // 2) scorrere la pagina da un lato all'altro: scheda successiva o precedente; verso destra = indietro
   function swipe(dir) {   // dir +1: dito verso sinistra (avanti), -1: dito verso destra (indietro)
-    if (S.sheet) return;
+    if (S.sheet || S.ref) return;
     const sc = S.screen;
     if (sc === 'ex') { exSwipe(dir); return; }
     if (sc === 'home' || sc === 'moduli' || sc === 'test' || sc === 'cerca' || sc === 'settings') {
