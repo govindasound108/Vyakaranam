@@ -13,7 +13,8 @@
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=61;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=62;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.6.2 (62): tra una domanda e l'altra la nuova pagina arriva da destra con uno scorrimento morbido (la vecchia esce verso sinistra); con «Riduci movimento» resta una dissolvenza -->
 <!-- v1.6.1 (61): risultato rifatto («3 su 15» con la percentuale, frasetta di confronto con le volte prima, righe piccole per argomento, tasti «Un altro test» e «Ripassa gli errori»); record di velocità per tipo di sessione (solo con almeno il 70% di giuste, non per i test ripresi dopo una pausa); «Avanti» fisso in fondo allo schermo quando la spiegazione è lunga -->
 <!-- v1.6.0 (60): dopo un errore, sotto «Avanti», il tasto «Rivedi» apre un foglio con la tabella intera (forma in evidenza), il sūtra con gli esempi, le regole delle sillabe o la tabella delle lettere; compare anche nel riepilogo degli errori -->
 <!-- v1.5.9 (59): negli esercizi, swipe verso destra per rivedere (in sola lettura) la domanda precedente; il Test del giorno riprende da dove si è lasciato (mancava il campo «id» dei nomi sarveśvara e simili nel salvataggio); «Quale parola significa questo?» a scelta multipla; tolti i nomi delle pagine del corso sotto i moduli; niente scorrimento del browser verso destra -->
@@ -644,6 +645,17 @@ html.bars-off .nav.seg-nav .modbar { transform: none; opacity: 1; }
 /* --- scorrimento tra le schede: la nuova pagina entra dal lato verso cui si va --- */
 .sl-f { animation: slideF .26s cubic-bezier(.2, .8, .2, 1) backwards; }
 .sl-b { animation: slideB .26s cubic-bezier(.2, .8, .2, 1) backwards; }
+/* tra una domanda e l'altra (come entrare in una chat): la nuova arriva da destra, la vecchia esce piano verso sinistra; indietro è il contrario */
+.pg.push-f { animation: exF .38s cubic-bezier(.22, .9, .3, 1) backwards; }
+.pg.push-b { animation: exB .38s cubic-bezier(.22, .9, .3, 1) backwards; }
+@keyframes exF { from { opacity: 0; transform: translateX(72px); } }
+@keyframes exB { from { opacity: 0; transform: translateX(-72px); } }
+.pg-gh { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+.pg-gh > .pg { position: absolute; margin: 0; }
+.pg-gh.gh-f { animation: ghF .22s cubic-bezier(.4, 0, .6, 1) forwards; }
+.pg-gh.gh-b { animation: ghB .22s cubic-bezier(.4, 0, .6, 1) forwards; }
+@keyframes ghF { to { opacity: 0; transform: translateX(-56px); } }
+@keyframes ghB { to { opacity: 0; transform: translateX(56px); } }
 @keyframes slideF { from { opacity: 0; transform: translateX(14px); } }
 @keyframes slideB { from { opacity: 0; transform: translateX(-14px); } }
 
@@ -885,7 +897,8 @@ button.si-s:active { transform: scale(.95); }
 /* movimento ridotto: niente scorrimenti né scale, ma i cambi di colore e una dissolvenza breve restano */
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: background-color .2s ease, color .2s ease, opacity .2s ease, box-shadow .2s ease, border-color .2s ease !important; }
-  .sl-f, .sl-b, .ps-f, .ps-b { animation: vr-fade .2s ease backwards !important; }
+  .sl-f, .sl-b, .ps-f, .ps-b, .pg.push-f, .pg.push-b { animation: vr-fade .2s ease backwards !important; }
+  .pg-gh { display: none; }
 }
 </style>
 <div id="app"></div>
@@ -5507,7 +5520,10 @@ const MODULES = [
     noteDaily();
     const y = window.scrollY, dir = S.dir;
     S.dir = 0; S.still = !top;
-    const html = `<div class="pg${dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '') + (S.ref ? refSheetView() : '');
+    // da una domanda all'altra: la pagina vecchia (una copia) esce mentre la nuova entra
+    const slide = !!top && dir !== 0 && S.screen === 'ex' && drawScr === 'ex';
+    const ghost = slide ? makeGhost(dir) : null;
+    const html = `<div class="pg${slide ? (dir > 0 ? ' push-f' : ' push-b') : dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '') + (S.ref ? refSheetView() : '');
     if (top || !morphInto(app, html)) app.innerHTML = html;   // stessa schermata: aggiornamento sul posto; cambio schermata o errore: riscrittura completa
     initThumbs();
     const on = app.querySelector('.np-b.on');
@@ -5515,7 +5531,29 @@ const MODULES = [
     window.scrollTo(0, top ? 0 : y);
     if (top && window.__barsReset) window.__barsReset();
     Upd.sync();
+    if (ghost) { app.appendChild(ghost); setTimeout(() => { try { ghost.remove(); } catch (e) { /* ok */ } }, 380); }
+    drawScr = S.screen;
     recCapture(); tyFocus();
+  }
+  let drawScr = null;
+  function makeGhost(dir) {
+    try {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+      document.querySelectorAll('.pg-gh').forEach(n => n.remove());
+      const old = app.querySelector('.pg');
+      if (!old) return null;
+      const r = old.getBoundingClientRect();
+      const c = old.cloneNode(true);
+      c.classList.remove('sl-f', 'sl-b', 'push-f', 'push-b');
+      c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      c.querySelectorAll('[data-act], [data-ref], [data-scrub]').forEach(n => { n.removeAttribute('data-act'); n.removeAttribute('data-ref'); n.removeAttribute('data-scrub'); n.setAttribute('tabindex', '-1'); });
+      c.style.left = r.left + 'px'; c.style.top = r.top + 'px'; c.style.width = r.width + 'px';
+      const w = document.createElement('div');
+      w.className = 'pg-gh ' + (dir > 0 ? 'gh-f' : 'gh-b');
+      w.setAttribute('aria-hidden', 'true');
+      w.appendChild(c);
+      return w;
+    } catch (e) { return null; }
   }
 
   // ---------- azioni ----------
