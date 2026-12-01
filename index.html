@@ -1,6 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* domanda rivista (swipe indietro nell'esercizio): solo lettura */
+.rv-note { margin: 12px 4px 4px; font-size: 13px; color: var(--soft); text-align: center; }
+.rv [data-act] { pointer-events: none; }
+.rv [data-act=next], .rv [data-act=retry], .rv [data-act=hint] { display: none; }
+</style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=58;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=59;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.5.9 (59): negli esercizi, swipe verso destra per rivedere (in sola lettura) la domanda precedente; il Test del giorno riprende da dove si è lasciato (mancava il campo «id» dei nomi sarveśvara e simili nel salvataggio); «Quale parola significa questo?» a scelta multipla; tolti i nomi delle pagine del corso sotto i moduli; niente scorrimento del browser verso destra -->
 <!-- v1.5.8 (58): dalla revisione con i principi Apple: pagina aggiornata sul posto (le transizioni di risposta e di avanzamento ora partono), testi mai sotto gli 11px, vetro solo sulle barre e sui fogli, bersagli di tocco da 44px, movimento ridotto con dissolvenza, tiro con resistenza progressiva, spinta del dito sulla barra in basso; tolta dai testi dell'app ogni indicazione della fonte dei contenuti -->
 <!-- v1.5.1: tre nuovi metri in Chandaḥ (Bhujaṅgaprayāta, Toṭakam, Sragviṇī) dal corso; versi: Dāmodarāṣṭakam 1 e 6 (prabhupada.io) e Madhurāṣṭakam 1 e 2 (shlokam.org), Sragviṇī ancora senza versi; con «Riprova» e segnalazione degli errori ricorrenti -->
 <!-- v1.4.2: Chandaḥ, Śikhariṇī: audio del lakṣaṇa (lettore sotto il lakṣaṇa; il file sta in audio/ e funziona anche offline) -->
@@ -641,7 +646,7 @@ html.bars-off .nav.seg-nav .modbar { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* --- trascina verso il basso nella Home: pillola di vetro per la ricerca di aggiornamenti --- */
-html { overscroll-behavior-y: contain; }
+html { overscroll-behavior-y: contain; overscroll-behavior-x: none; }
 .ptr { position: fixed; z-index: 12; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 8px);
   transform: translate(-50%, -70px); opacity: 0; pointer-events: none;
   display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px;
@@ -1323,7 +1328,7 @@ const I18N = {
     'x.result': 'Result', 'x.qOf': 'Question {n} of {t}', 'x.outOf': '<b>{s}</b> out of <b>{t}</b>',
     'x.padaOk': 'Pādas scanned without mistakes.', 'x.correct': 'Correct answers.', 'x.ofShort': '{a} out of {b}',
     'x.again': 'Again', 'x.toTests': 'Back to tests', 'x.toVerseBtn': 'Back to the verse', 'x.toEx': 'Back to exercises',
-    'x.seeResult': 'See the result', 'x.next': 'Next',
+    'x.seeResult': 'See the result', 'x.next': 'Next', 'x.rv': 'Question {n} of {t} · read only', 'x.rvBack': 'Back to the question', 'x.rvResult': 'Back to the result',
     'sq.lab': 'Pāda {n} · {ref}', 'sq.score': '{a} of {b} syllables right.',
     'sq.item': '“{s}”: you marked {g}, but it is {w}{why}', 'sq.whyG': ' — {r} ({c})', 'sq.whyL': ' — short vowel not followed by a conjunct',
     'sq.allRight': 'All syllables are right.',
@@ -1531,7 +1536,7 @@ const I18N = {
     'x.result': 'Risultato', 'x.qOf': 'Domanda {n} di {t}', 'x.outOf': '<b>{s}</b> su <b>{t}</b>',
     'x.padaOk': 'Pāda scanditi senza errori.', 'x.correct': 'Risposte giuste.', 'x.ofShort': '{a} su {b}',
     'x.again': 'Ancora', 'x.toTests': 'Torna ai test', 'x.toVerseBtn': 'Torna al verso', 'x.toEx': 'Torna agli esercizi',
-    'x.seeResult': 'Vedi il risultato', 'x.next': 'Avanti',
+    'x.seeResult': 'Vedi il risultato', 'x.next': 'Avanti', 'x.rv': 'Domanda {n} di {t} · solo lettura', 'x.rvBack': 'Torna alla domanda', 'x.rvResult': 'Torna al risultato',
     'sq.lab': 'Pāda {n} · {ref}', 'sq.score': '{a} sillabe giuste su {b}.',
     'sq.item': '“{s}”: hai messo {g}, ma è {w}{why}', 'sq.whyG': ' — {r} ({c})', 'sq.whyL': ' — vocale breve non seguita da un nesso',
     'sq.allRight': 'Tutte le sillabe sono giuste.',
@@ -1616,7 +1621,7 @@ Object.assign(I18N.en, {
   'mod.intro': 'For now Chandaḥ, Alphabet and Sandhi work. The others show the planned exercises.',
   'sa.title': 'Sandhi', 'sa.sub': 'From the course page “Sandhi” and the book',
   'tab.rules': 'Rules',
-  'sa.intro': 'Only the sūtras covered in the course. Tap a sūtra to open its explanation and examples. The formulas come from the course page; the text of the sūtras, the explanations (English sentence of the book, with an Italian translation) and the examples come from the book Hari-nāmāmṛta-vyākaraṇam and from the course page. The Devanāgarī is computed from the IAST. To practise, go to the Exercises tab.',
+  'sa.intro': 'Only the sūtras covered in the course. Tap a sūtra to open its explanation and examples. The Devanāgarī is computed from the IAST. To practise, go to the Exercises tab.',
   'q.title': 'Search', 'q.sub': 'Everything you have studied', 'q.ph': 'Module, sūtra, verse, metre, word, form…', 'q.hint': 'Type at least two letters. Accents are optional: krsna finds kṛṣṇa. A number finds the sūtra.', 'q.none': 'No results', 'q.more': '{n} more, refine the search', 'q.g.sutra': 'Sandhi sūtras', 'q.g.metre': 'Metres', 'q.g.verse': 'Verses', 'q.g.mod': 'Modules', 'q.g.ex': 'Exercises', 'q.g.sec': 'Topics', 'q.g.form': 'Forms in the tables', 'q.lenient': 'Searched for “{q}”', 'q.fuzzy': 'No exact match for “{q}”: here are the closest ones.', 'q.aria': 'Search field', 'sa.noexp': 'No explanation for this sūtra in the book.', 'sa.sec1': 'Sarveśvara-sandhi', 'sa.sec1d': 'Combination of vowels', 'sa.sec2': 'Viṣṇujana-sandhi', 'sa.sec2d': 'Combination of consonants', 'sa.sec3': 'Viṣṇusarga-sandhi', 'sa.sec3d': 'Combination with the visarga', 'sa.formulas': 'Formulas', 'sa.sarv': 'sarveśvara (vowel)',
   'sa.fnote': 'The number is the sūtra. “=” means the two vowels join; “→” means the first vowel changes before the second.',
   'sa.sutras': 'Sūtras', 'sa.snote': 'Text of the sūtras from the book. No exercises yet for sūtras: {l}.',
@@ -1642,7 +1647,7 @@ Object.assign(I18N.it, {
   'mod.intro': 'Per ora funzionano Chandaḥ, Alfabeto e Sandhi. Gli altri mostrano gli esercizi previsti.',
   'sa.title': 'Sandhi', 'sa.sub': 'Dalla pagina “Sandhi” del corso e dal libro',
   'tab.rules': 'Regole',
-  'sa.intro': 'Solo i sūtra fatti nel corso. Tocca un sūtra per aprire spiegazione ed esempi. Le formule vengono dalla pagina del corso; il testo dei sūtra, le spiegazioni (frase inglese del libro, con traduzione italiana) e gli esempi vengono dal libro Hari-nāmāmṛta-vyākaraṇam e dalla pagina del corso. Il devanāgarī è calcolato dall’IAST. Per esercitarti passa alla scheda Esercizi.',
+  'sa.intro': 'Solo i sūtra fatti nel corso. Tocca un sūtra per aprire spiegazione ed esempi. Il devanāgarī è calcolato dall’IAST. Per esercitarti passa alla scheda Esercizi.',
   'q.title': 'Cerca', 'q.sub': 'Tutto ciò che hai studiato', 'q.ph': 'Modulo, sūtra, verso, metro, parola, forma…', 'q.hint': 'Scrivi almeno due lettere. Gli accenti sono facoltativi: krsna trova kṛṣṇa. Un numero trova il sūtra.', 'q.none': 'Nessun risultato', 'q.more': 'altri {n}, restringi la ricerca', 'q.g.sutra': 'Sūtra di Sandhi', 'q.g.metre': 'Metri', 'q.g.verse': 'Versi', 'q.g.mod': 'Moduli', 'q.g.ex': 'Esercizi', 'q.g.sec': 'Argomenti', 'q.g.form': 'Forme nelle tabelle', 'q.lenient': 'Ho cercato «{q}»', 'q.fuzzy': 'Nessun risultato esatto per «{q}»: ecco i più affini.', 'q.aria': 'Campo di ricerca', 'sa.noexp': 'Nel libro non c’è una spiegazione per questo sūtra.', 'sa.sec1': 'Sarveśvara-sandhi', 'sa.sec1d': 'Combinazione di vocali', 'sa.sec2': 'Viṣṇujana-sandhi', 'sa.sec2d': 'Combinazione di consonanti', 'sa.sec3': 'Viṣṇusarga-sandhi', 'sa.sec3d': 'Combinazione con il visarga', 'sa.formulas': 'Formule', 'sa.sarv': 'sarveśvara (vocale)',
   'sa.fnote': 'Il numero è il sūtra. “=” vuol dire che le due vocali si fondono; “→” che la prima vocale cambia davanti alla seconda.',
   'sa.sutras': 'Sūtra', 'sa.snote': 'Testo dei sūtra dal libro. Non ci sono ancora esercizi per i sūtra: {l}.',
@@ -1669,7 +1674,7 @@ Object.assign(I18N.it, {
 Object.assign(I18N.en, {
   'mod.intro': 'For now Chandaḥ, Alphabet, Syllable analysis and Sandhi work. The others show the planned exercises.',
   'sl.title': 'Syllable analysis', 'sl.sub': 'From the course page “Syllable analysis”',
-  'sl.intro': 'Rules 1–4 of the course page. Words in the exercises come from the verses and the Sandhi examples of this app. To practise, go to the Exercises tab.',
+  'sl.intro': 'Rules 1–4. Words in the exercises come from the verses and the Sandhi examples of this app. To practise, go to the Exercises tab.',
   'sl.names': 'Names', 'sl.rules': 'Rules',
   'sl.vam': '<b>vāmana akṣara</b> वामन अक्षर = <b>laghu</b> (short). “A vāmana is laghu.”',
   'sl.tri': '<b>trivikrama akṣara</b> त्रिविक्रम अक्षर = <b>guru</b> (long). “A trivikrama is guru.”',
@@ -1711,7 +1716,7 @@ Object.assign(I18N.en, {
 Object.assign(I18N.it, {
   'mod.intro': 'Per ora funzionano Chandaḥ, Alfabeto, Analisi sillabica e Sandhi. Gli altri mostrano gli esercizi previsti.',
   'sl.title': 'Analisi sillabica', 'sl.sub': 'Dalla pagina “Syllable analysis” del corso',
-  'sl.intro': 'Le regole 1–4 della pagina del corso. Le parole degli esercizi vengono dai versi e dagli esempi del Sandhi di questa app. Per esercitarti passa alla scheda Esercizi.',
+  'sl.intro': 'Le regole 1–4. Le parole degli esercizi vengono dai versi e dagli esempi del Sandhi di questa app. Per esercitarti passa alla scheda Esercizi.',
   'sl.names': 'Nomi', 'sl.rules': 'Regole',
   'sl.vam': '<b>vāmana akṣara</b> वामन अक्षर = <b>laghu</b> (breve). “Un vāmana è laghu.”',
   'sl.tri': '<b>trivikrama akṣara</b> त्रिविक्रम अक्षर = <b>guru</b> (lunga). “Un trivikrama è guru.”',
@@ -1763,7 +1768,7 @@ Object.assign(I18N.en, {
   'weak.case': 'Case: {c}', 'weak.vform': 'Verb form: {p}', 'weak.word': 'Word: {w}',
   // analisi sillabica
   'sillabe.sub': 'From the course page “Syllable analysis”',
-  'si.intro': 'An akṣara is laghu (vāmana) or guru (trivikrama). Rules 1–4 are those of the course page. To practise, go to the Exercises tab.',
+  'si.intro': 'An akṣara is laghu (vāmana) or guru (trivikrama). To practise, go to the Exercises tab.',
   'si.def': 'Laghu and guru',
   'si.r1h': 'Rule 1', 'si.r1a': 'Vāmana akṣaras', 'si.r1b': 'Trivikrama akṣaras',
   'si.r2h': 'Rule 2', 'si.r2': 'A vāmana that immediately precedes a sat-saṅga (a consonant cluster) is guru.',
@@ -1786,7 +1791,7 @@ Object.assign(I18N.en, {
   'ex.si_tapD': 'A word: tap all the guru syllables.', 'ex.si_divD': 'A word: choose the right division into syllables.',
   // nomi
   'nomi.sub': 'From the course page “Noun declension”',
-  'no.intro': 'Seven paradigms: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti. The forms come from the course page. The general rules (dānārthe caturthī…) and the natva-vidhi stay on the course page.',
+  'no.intro': 'Seven paradigms: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti.',
   'no.cases': 'Cases (viṣṇubhakti)', 'no.numbers': 'Numbers (vacana)', 'no.genders': 'Genders (liṅga)',
   'no.flagX': 'Form still open on the course page: it is not used in the exercises.',
   'no.flagAlt': 'The course page gives two forms for this cell: it is not used in the exercises.',
@@ -1801,7 +1806,7 @@ Object.assign(I18N.en, {
   'ex.no_tabD': 'The case × number table with some cells to complete.',
   // pronomi
   'pronomi.sub': 'From the course page “Pronouns declension”',
-  'pr.intro': 'Asmad (1st person), yuṣmad (2nd person) and tad (3rd person, masculine). Where a cell has two forms (e.g. mām / mā) they stay together, as on the course page.',
+  'pr.intro': 'Asmad (1st person), yuṣmad (2nd person) and tad (3rd person, masculine). Where a cell has two forms (e.g. mām / mā) they stay together.',
   'pr.p1': '1st person pronoun', 'pr.p2': '2nd person pronoun', 'pr.p3': 'Demonstrative pronoun, masculine · 3rd person',
   'pr.q.cell': 'Which form is this?', 'pr.q.case': 'Which case and number is this form?', 'pr.q.tab': 'Complete the table of {n}.',
   'kind.pr_cell': 'Form of the pronoun', 'kind.pr_case': 'Which case is it (pronouns)', 'kind.pr_tab': 'Complete the pronoun table',
@@ -1827,7 +1832,7 @@ Object.assign(I18N.en, {
   'ex.ve_tabD': 'The present tense of vand or paṭh with some cells to complete.',
   // vocabolario
   'vocab.sub': 'From the course page “Vocabulary”',
-  'vo.intro': 'The words of the Vocabulary page, with the meaning as written on the course page (in English).',
+  'vo.intro': 'The words of the Vocabulary, with the meaning in English.',
   'vo.verbs': 'Verbs', 'vo.nouns': 'Nouns',
   'vo.tr': '† Transliteration added by the app: the course page only has the Devanāgarī.',
   'vo.q.mean': 'What does it mean?', 'vo.q.word': 'Which word means this?',
@@ -1848,7 +1853,7 @@ Object.assign(I18N.it, {
   'gn.f': 'Lakṣmī liṅgam · femminile', 'gn.m': 'Puruṣottama liṅgam · maschile', 'gn.n': 'Brahma liṅgam · neutro',
   'weak.case': 'Caso: {c}', 'weak.vform': 'Forma verbale: {p}', 'weak.word': 'Parola: {w}',
   'sillabe.sub': 'Dalla pagina “Syllable analysis” del corso',
-  'si.intro': 'Un akṣara è laghu (vāmana) o guru (trivikrama). Le regole 1–4 sono quelle della pagina del corso. Per esercitarti vai alla scheda Esercizi.',
+  'si.intro': 'Un akṣara è laghu (vāmana) o guru (trivikrama). Per esercitarti vai alla scheda Esercizi.',
   'si.def': 'Laghu e guru',
   'si.r1h': 'Regola 1', 'si.r1a': 'Akṣara vāmana', 'si.r1b': 'Akṣara trivikrama',
   'si.r2h': 'Regola 2', 'si.r2': 'Un vāmana che precede subito un sat-saṅga (un nesso consonantico) è guru.',
@@ -1870,7 +1875,7 @@ Object.assign(I18N.it, {
   'ex.si_wtD': 'Una sillaba di una parola: è laghu o guru?', 'ex.si_ruleD': 'Una sillaba: quale regola (1–4) la rende guru, o è laghu?',
   'ex.si_tapD': 'Una parola: tocca tutte le sillabe guru.', 'ex.si_divD': 'Una parola: scegli la divisione in sillabe giusta.',
   'nomi.sub': 'Dalla pagina “Noun declension” del corso',
-  'no.intro': 'Sette paradigmi: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti. Le forme vengono dalla pagina del corso. Le regole generali (dānārthe caturthī…) e il natva-vidhi restano nella pagina del corso.',
+  'no.intro': 'Sette paradigmi: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti.',
   'no.cases': 'Casi (viṣṇubhakti)', 'no.numbers': 'Numeri (vacana)', 'no.genders': 'Generi (liṅga)',
   'no.flagX': 'Forma ancora aperta nella pagina del corso: non viene usata negli esercizi.',
   'no.flagAlt': 'Nella pagina del corso questa cella ha due forme: non viene usata negli esercizi.',
@@ -1884,7 +1889,7 @@ Object.assign(I18N.it, {
   'ex.no_numD': 'Una forma al singolare: scegli il plurale o il duale.', 'ex.no_errD': 'Tre forme dello stesso caso: trova quella sbagliata.',
   'ex.no_tabD': 'La tabella caso × numero con alcune celle da completare.',
   'pronomi.sub': 'Dalla pagina “Pronouns declension” del corso',
-  'pr.intro': 'Asmad (1ª persona), yuṣmad (2ª persona) e tad (3ª persona, maschile). Dove una cella ha due forme (es. mām / mā) restano insieme, come nella pagina del corso.',
+  'pr.intro': 'Asmad (1ª persona), yuṣmad (2ª persona) e tad (3ª persona, maschile). Dove una cella ha due forme (es. mām / mā) restano insieme.',
   'pr.p1': 'Pronome di 1ª persona', 'pr.p2': 'Pronome di 2ª persona', 'pr.p3': 'Pronome dimostrativo, maschile · 3ª persona',
   'pr.q.cell': 'Qual è questa forma?', 'pr.q.case': 'Che caso e numero è questa forma?', 'pr.q.tab': 'Completa la tabella di {n}.',
   'kind.pr_cell': 'Forma del pronome', 'kind.pr_case': 'Che caso è (pronomi)', 'kind.pr_tab': 'Completa la tabella dei pronomi',
@@ -1908,7 +1913,7 @@ Object.assign(I18N.it, {
   'ex.ve_padaD': 'Una forma, una radice o una desinenza: parapada o ātmapada.',
   'ex.ve_tabD': 'Il presente di vand o paṭh con alcune celle da completare.',
   'vocab.sub': 'Dalla pagina “Vocabulary” del corso',
-  'vo.intro': 'Le parole della pagina Vocabulary, con il significato come scritto nella pagina del corso (in inglese).',
+  'vo.intro': 'Le parole del Vocabolario, con il significato in inglese.',
   'vo.verbs': 'Verbi', 'vo.nouns': 'Nomi',
   'vo.tr': '† Traslitterazione aggiunta dall’app: nella pagina del corso c’è solo il devanāgarī.',
   'vo.q.mean': 'Che cosa significa?', 'vo.q.word': 'Quale parola significa questo?',
@@ -2554,7 +2559,7 @@ const MODULES = [
     return false;
   };
   // una scheda salvata: si copiano solo i campi previsti
-  const ITEM_FIELDS = ['kind', 'vid', 'pi', 'hide', 'flip', 'mid', 'mode', 'given', 'answer', 'letter', 'ids', 'blanks', 'ci', 'ra', 'rb', 'xi', 'sn', 'w', 'si', 'end', 'pid', 'cs', 'nb', 'c2', 'n2', 'ps', 'sy', 'wi'];
+  const ITEM_FIELDS = ['kind', 'vid', 'pi', 'hide', 'flip', 'mid', 'mode', 'given', 'answer', 'letter', 'ids', 'blanks', 'ci', 'ra', 'rb', 'xi', 'sn', 'w', 'si', 'end', 'pid', 'cs', 'nb', 'c2', 'n2', 'ps', 'sy', 'wi', 'id'];
   const cleanItem = x => { const it = {}; ITEM_FIELDS.forEach(f => { if (x[f] !== undefined) it[f] = Array.isArray(x[f]) ? x[f].slice() : x[f]; }); return it; };
   const okWrong = x => x && typeof x === 'object' && typeof x.key === 'string' && x.key.length < 120 && validItem(x);
   // unisce senza cancellare niente: per ogni giorno e per ogni dato tiene il valore più alto.
@@ -2795,7 +2800,7 @@ const MODULES = [
     // i moduli già attivi stanno in alto, gli altri (in arrivo) sotto, nell'ordine del corso
     const mods = MODULES.filter(m => m.active).concat(MODULES.filter(m => !m.active)).map(m => `
       <button class="mod" data-act="module" data-id="${m.id}">
-        <span class="mod-main"><span class="mod-it">${t('mod.' + m.id)}</span><span class="mod-src">${esc(m.src)}</span></span>
+        <span class="mod-main"><span class="mod-it">${t('mod.' + m.id)}</span></span>
         ${m.active ? '' : `<span class="chip">${t('mod.soon')}</span>`}
         ${CHEV}
       </button>`).join('');
@@ -2944,7 +2949,6 @@ const MODULES = [
     return `<div class="sheet-bg" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t('mod.' + m.id))}" data-stop="1">
       <span class="grab" aria-hidden="true"></span>
       <h2 class="sheet-t">${t('mod.' + m.id)}</h2>
-      <p class="muted">${esc(t('sheet.page', { src: m.src }))}</p>
       <p class="lab">${t('sheet.plan')}</p>
       <ul class="plan">${t('plan.' + m.id).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
       <button class="btn btn-p wide" data-act="close-sheet">${t('sheet.close')}</button>
@@ -3379,7 +3383,7 @@ const MODULES = [
   }
 
   function newEx(type, o) {
-    return Object.assign({ type, vid: null, origin: 'chanda', n: 0, total: 5, score: 0, q: null, done: false, used: new Set(), log: [] }, o);
+    return Object.assign({ type, vid: null, origin: 'chanda', n: 0, total: 5, score: 0, q: null, done: false, used: new Set(), log: [], hist: [], rv: null }, o);
   }
   function begin(ex) { ex.t0 = Date.now(); ex.end = 0; S.ex = ex; S.screen = 'ex'; nextQ(); }
   function startEx(type, vid) {
@@ -3439,8 +3443,11 @@ const MODULES = [
     if (d.pos === pos && d.score === ex.score) return;
     d.pos = pos; d.score = ex.score; d.log = ex.log.slice(); save();
   }
+  // le domande già fatte si conservano (solo da rivedere): swipe verso destra per tornare indietro
+  function snapQ(q) { try { return structuredClone(q); } catch (e) { return Object.assign({}, q); } }
   function nextQ() {
     const ex = S.ex;
+    if (ex.q) { (ex.hist || (ex.hist = [])).push(snapQ(ex.q)); ex.rv = null; }
     if (ex.n >= ex.total) {
       ex.done = true; ex.q = null; ex.end = Date.now();
       if (ex.type === 'daily' && store.daily) store.daily.done = true;
@@ -3465,6 +3472,7 @@ const MODULES = [
 
   function viewEx() {
     const ex = S.ex;
+    if (ex.rv != null && ex.hist && ex.hist[ex.rv]) return viewReview(ex);
     if (ex.done) {
       const by = {};
       ex.log.forEach(r => { const b = by[r.kind] || (by[r.kind] = { ok: 0, tot: 0 }); b.tot++; if (r.ok) b.ok++; });
@@ -3478,12 +3486,29 @@ const MODULES = [
         <div class="row"><button class="btn btn-p" data-act="again">${ex.type === 'daily' ? t('x.dailyAgain') : t('x.again')}</button>
         <button class="btn" data-act="${back}">${ex.origin === 'test' ? t('x.toTests') : ex.metre ? t('x.toMetre') : ex.vid ? t('x.toVerseBtn') : t('x.toEx')}</button></div></section>` + recapHtml(ex);
     }
-    const q = ex.q;
+    return exHead(ex) + qView(ex.q, ex);
+  }
+  function qView(q, ex) {
     const V = { scan: viewScanQ, fill: viewFillQ, spot: viewSpotQ, metre: viewMetreQ, schema: viewSchemaQ, yati: viewYatiQ, gana: viewGanaQ,
       letter: viewLetterQ, term: viewTermQ, varga: viewVargaQ, hari: viewHariQ, odd: viewOddQ, grid: viewGridQ,
       sl_lg: viewSillabeQ, sl_rule: viewSillabeQ, sl_tap: viewSillabeQ, sl_div: viewSillabeQ,
       sa_res: viewSandhiQ, sa_sut: viewSandhiQ, sa_join: viewSandhiQ, sa_split: viewSandhiQ, sa_mat: viewSandhiQ, sa_comp: viewSandhiQ }[q.kind] || viewNewQ;
-    return exHead(ex) + V(q, ex);
+    return V(q, ex);
+  }
+  // una domanda già fatta, in sola lettura: la tua risposta, quella giusta e la spiegazione
+  function viewReview(ex) {
+    const i = ex.rv, no = (ex.done ? ex.n : ex.n - 1) - (ex.hist.length - 1 - i);
+    const rex = Object.assign({}, ex, { q: ex.hist[i], n: no, done: false });
+    return exHead(ex) + `<p class="rv-note" role="status">${t('x.rv', { n: no, t: ex.total })}</p><div class="rv">${qView(ex.hist[i], rex)}</div>
+      <div class="row"><button class="btn btn-p" data-act="rv-back">${t(ex.done ? 'x.rvResult' : 'x.rvBack')}</button></div>`;
+  }
+  // swipe nell'esercizio: verso destra = domanda precedente, verso sinistra = avanti fino alla domanda di adesso
+  function exSwipe(dir) {
+    const ex = S.ex;
+    if (!ex || !ex.hist || !ex.hist.length) return;
+    if (dir < 0) { if (ex.rv === 0) return; ex.rv = ex.rv == null ? ex.hist.length - 1 : ex.rv - 1; }
+    else { if (ex.rv == null) return; ex.rv = ex.rv + 1 >= ex.hist.length ? null : ex.rv + 1; }
+    S.dir = dir; draw(true);
   }
 
   const lastBtn = ex => (ex.n >= ex.total ? t('x.seeResult') : t('x.next'));
@@ -4242,7 +4267,15 @@ const MODULES = [
     }
     // vocabolario
     const e = VOC_BY[it.w];
-    if (k === 'vo_card') return Object.assign(base, { w: it.w, mode: it.mode, flipped: false });
+    if (k === 'vo_card') {
+      const c = Object.assign(base, { w: it.w, mode: it.mode, flipped: false });
+      if (it.mode === 'm2w') {   // «quale parola significa questo?»: si sceglie tra quattro parole, non si va a memoria
+        const pool = VOCAB.filter(x => x.i !== e.i && x.m !== e.m), near = shuffle(pool.filter(x => x.g === e.g)), far = shuffle(pool.filter(x => x.g !== e.g)), out = [];
+        near.concat(far).forEach(x => { if (out.length < 3) out.push(x.i); });
+        Object.assign(c, { answer: e.i, opts: shuffle([e.i].concat(out)) });
+      }
+      return c;
+    }
     if (k === 'vo_mean') {
       const pool = VOCAB.filter(x => x.m !== e.m), near = shuffle(pool.filter(x => x.g === e.g)), far = shuffle(pool.filter(x => x.g !== e.g)), out = [];
       near.concat(far).forEach(x => { if (out.length < 3 && !out.includes(x.m)) out.push(x.m); });
@@ -4539,7 +4572,7 @@ const MODULES = [
 
   function viewVocabQ(q, ex) {
     const e = VOC_BY[q.w], dag = e.tr ? `<p class="note c tight">${t('vo.tr')}</p>` : '';
-    if (q.kind === 'vo_card') {
+    if (q.kind === 'vo_card' && q.mode !== 'm2w') {
       const w2m = q.mode === 'w2m', done = q.picked !== null;
       const word = `<p class="np-w">${vi(e)}</p><p class="np-d vo-d">${e.d}</p>`, mean = `<p class="np-w vo-m">${esc(e.m)}</p>`;
       const front = w2m ? word : mean, back = w2m ? mean : word;
@@ -5104,7 +5137,7 @@ const MODULES = [
     const ix = [];
     const add = (k, id, title, sub, hay, x) => ix.push({ k, id, title, sub, hay: nz(hay), x: x || '' });
     // moduli ed esercizi
-    MODULES.filter(m => m.active).forEach(m => add('modulo', m.id, t('mod.' + m.id), nz(m.src) === nz(t('mod.' + m.id)) ? '' : m.src, t('mod.' + m.id) + ' ' + m.src + ' ' + m.id));
+    MODULES.filter(m => m.active).forEach(m => add('modulo', m.id, t('mod.' + m.id), '', t('mod.' + m.id) + ' ' + m.src + ' ' + m.id));
     const KINDS = { alfabeto: ALPHA_KINDS, sillabe: SYL_KINDS, sandhi: SANDHI_KINDS, chanda: CH_KINDS };
     NMODS.forEach(m => { KINDS[m] = NEWMOD[m]; });
     Object.keys(KINDS).forEach(m => KINDS[m].forEach(k => {
@@ -5517,6 +5550,7 @@ const MODULES = [
     },
     'ex-exit-verse'() { S.screen = 'chanda'; S.tab = 'versi'; S.verse = S.ex.vid; S.vm = verseById(S.ex.vid).metre; S.scan = false; S.dir = -1; draw(true); },
     'ex-exit-test'() { goTo('test', -1); },
+    'rv-back'() { S.ex.rv = null; S.dir = 1; draw(true); },
     tap(d, b) {
       const q = S.ex.q, i = +d.i;
       q.guess[i] = q.guess[i] === '' ? 'L' : q.guess[i] === 'L' ? 'G' : '';
@@ -5709,6 +5743,7 @@ const MODULES = [
     if (Date.now() < noClickUntil) return;   // il rilascio di un trascinamento non vale come tocco
     const b = e.target.closest('[data-act]');
     if (!b || b.disabled) return;
+    if (b.closest('.rv')) return;   // domanda rivista: solo lettura
     const fn = ACT[b.dataset.act];
     if (fn) fn(b.dataset, b, e);
   });
@@ -5775,6 +5810,7 @@ const MODULES = [
   function swipe(dir) {   // dir +1: dito verso sinistra (avanti), -1: dito verso destra (indietro)
     if (S.sheet) return;
     const sc = S.screen;
+    if (sc === 'ex') { exSwipe(dir); return; }
     if (sc === 'home' || sc === 'moduli' || sc === 'test' || sc === 'cerca' || sc === 'settings') {
       const i = GORDER.indexOf(sc) + dir;
       if (i >= 0 && i < GORDER.length) ACT.go({ to: GORDER[i] });
