@@ -1,7 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=57;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
-<!-- v1.5.1: tre nuovi metri in Chandaḥ (Bhujaṅgaprayāta, Toṭakam, Sragviṇī) dal Notion; versi: Dāmodarāṣṭakam 1 e 6 (prabhupada.io) e Madhurāṣṭakam 1 e 2 (shlokam.org), Sragviṇī ancora senza versi; con «Riprova» e segnalazione degli errori ricorrenti -->
+<script>window.VR_N=58;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.5.8 (58): dalla revisione con i principi Apple: pagina aggiornata sul posto (le transizioni di risposta e di avanzamento ora partono), testi mai sotto gli 11px, vetro solo sulle barre e sui fogli, bersagli di tocco da 44px, movimento ridotto con dissolvenza, tiro con resistenza progressiva, spinta del dito sulla barra in basso; tolta dai testi dell'app ogni indicazione della fonte dei contenuti -->
+<!-- v1.5.1: tre nuovi metri in Chandaḥ (Bhujaṅgaprayāta, Toṭakam, Sragviṇī) dal corso; versi: Dāmodarāṣṭakam 1 e 6 (prabhupada.io) e Madhurāṣṭakam 1 e 2 (shlokam.org), Sragviṇī ancora senza versi; con «Riprova» e segnalazione degli errori ricorrenti -->
 <!-- v1.4.2: Chandaḥ, Śikhariṇī: audio del lakṣaṇa (lettore sotto il lakṣaṇa; il file sta in audio/ e funziona anche offline) -->
 <!-- v1.2.3: barra dei moduli in alto, barra della Home sempre in basso (tranne negli esercizi), Chandaḥ con Versi ed Esercitati su ogni metro, swipe sui paradigmi -->
 <!-- v1.2.2: scheda Cerca nella barra in basso (sūtra, metri, versi, vocabolario, nomi, pronomi, verbi) -->
@@ -20,7 +21,7 @@
 <!-- v1.5.5 (55): Alfabeto, nomi delle colonne: «harigoṣāḥ» → «harighoṣāḥ» -->
 <!-- v1.4.9: Analisi sillabica, scheda Regole: sūtra 31–34 del libro in evidenza (numero, sūtra, devanāgarī, significato); gli esempi si aprono toccando la riga, con sillabe e pesi dal motore -->
 <!-- v1.4.8: i livelli sono a cascata (ogni livello comprende quelli sotto); Alfabeto: 1 lettere e composizioni, 2 + gruppi e lettera fuori posto, 3 + colonne (nomi hari) e griglia -->
-<!-- v1.4.5: la barra in basso scorrendo scompare di nuovo (non si riduce più a capsula); etichetta «La formula» senza «dal Notion» -->
+<!-- v1.4.5: la barra in basso scorrendo scompare di nuovo (non si riduce più a capsula); etichetta «La formula» senza la fonte -->
 <!-- v1.3.4: la barra in basso scorrendo si riduce a una capsula con la sola scheda attiva (non sparisce più) -->
 <!-- v1.3.3: tema Notte in grafite Apple (grigi neutri, accento ambra, verde/rosso iOS) -->
 <!-- v1.3.2: funziona anche offline (service worker, manifest, icone) come Kārtika -->
@@ -166,7 +167,7 @@ p { margin: 0 0 8px; }
 html.in-frame .tabs { bottom: calc(max(env(safe-area-inset-bottom, 0px), 34px) + 26px); }
 /* le barre (scheda in basso, controllo segmentato in alto) si nascondono scorrendo verso il basso e tornano scorrendo verso l'alto */
 .nav .modbar { transition: transform .34s cubic-bezier(.3,.9,.3,1), opacity .24s ease; }
-/* scorrendo verso il basso la barra in basso scompare; scorrendo verso l'alto torna */
+/* la barra in basso non sparisce: si riduce a una piccola capsula con la sola scheda attiva; un tocco la riapre */
 html.bars-off .tabs { transform: translateY(calc(100% + 80px)); opacity: 0; pointer-events: none; }
 .tab { transition: flex-basis .5s cubic-bezier(.4, 0, .2, 1), width .5s cubic-bezier(.4, 0, .2, 1), opacity .3s ease, transform .16s ease; }
 html.bars-off .nav .modbar { transform: translateY(-84px); opacity: 0; pointer-events: none; }
@@ -280,8 +281,6 @@ html.bars-off .tabs { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opa
 .mh-sub { display: block; color: var(--soft); font-size: 14px; margin-top: 2px; }
 .detail { padding: 2px 16px 18px 14px; }
 .lak { font: italic 400 16px/1.65 var(--f-serif); margin: 0; }
-.aud { margin: 10px 0 2px; display: grid; gap: 8px; }
-.aud audio { width: 100%; height: 40px; display: block; }
 .vlink { display: block; width: 100%; text-align: left; padding: 11px 16px; margin: 0 0 8px; min-height: 46px; background: var(--cell); border: 0; border-radius: 16px;
   box-shadow: inset 0 0 0 1px var(--hair); font: 500 15px var(--f-ui); color: var(--ink); cursor: pointer; }
 .vlink:active { background: var(--sel-bg); }
@@ -838,6 +837,32 @@ button.si-s:active { transform: scale(.95); }
 .ty-k:active { transform: scale(.94); }
 .ty-code { font: 600 34px var(--f-ui); letter-spacing: .04em; margin: 6px 0 2px; text-align: center; }
 .rc-it { border-radius: 24px; padding: 16px 18px 6px; margin: 0 0 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--hair); }
+
+/* v1.4.8 — dalla revisione con i principi Apple */
+/* leggibilità: niente testo sotto gli 11px */
+.rt, .was, .al-n, .np-r, .at thead th, .at thead th i, .at thead th small, .np-h small, .at .rh small, .hg-h i, .np-trio span i, .np-row span i, .np-row i small, .np-trio i small { font-size: 11px; }
+.dot-c > span { font-size: 12px; }
+@media (max-width: 380px) { .at thead th, .hg-h b { font-size: 11px; } }
+/* titoli grandi: tracking leggermente negativo, come i titoli di sistema */
+.hero-t { letter-spacing: -.01em; }
+.t { letter-spacing: -.008em; }
+/* bersagli di tocco: almeno 44px */
+.sl-g::after { content: ""; position: absolute; inset: 0 -7px; }
+.ty-k { min-width: 44px; height: 44px; }
+.pick { min-height: 44px; }
+/* vetro solo sullo strato flottante (barre, indietro, fogli): blocchi di contenuto pieni, senza sfocatura che pesa sullo scorrimento */
+.card, .mods, .list, .flow, .tbl { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* movimento: nessun rimbalzo su un semplice tocco; lo stato giusto/sbagliato passa con una transizione */
+.thumb { transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+.opt, .syl, .al-c, .np-c, .si-s, .sa-gap, .al-chip { transition: background-color .22s ease, box-shadow .22s ease, color .22s ease, transform .12s ease; }
+@keyframes vr-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes vr-fade { from { opacity: 0; } }
+.res { animation: vr-in .28s cubic-bezier(.2, .8, .2, 1) backwards; }
+/* movimento ridotto: niente scorrimenti né scale, ma i cambi di colore e una dissolvenza breve restano */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: background-color .2s ease, color .2s ease, opacity .2s ease, box-shadow .2s ease, border-color .2s ease !important; }
+  .sl-f, .sl-b, .ps-f, .ps-b { animation: vr-fade .2s ease backwards !important; }
+}
 </style>
 <div id="app"></div>
 <script>
@@ -950,7 +975,7 @@ const Engine = (function () {
     metre('malini', 'Mālinī', 'मालिनी', ['na', 'na', 'ma', 'ya', 'ya'], '', [8],
       ['nana-maya-yayuteyaṃ mālinī bhogilokaiḥ']),
     metre('shikharini', 'Śikhariṇī', 'शिखरिणी', ['ya', 'ma', 'na', 'sa', 'bha'], 'LG', [6],
-      ['rasairudraiśchinnā yamanasabhalāgāḥ śikhariṇī'], { audio: [{ src: 'audio/shikharini-lakshana.m4a' }] }),
+      ['rasairudraiśchinnā yamanasabhalāgāḥ śikhariṇī']),
     metre('mandakranta', 'Mandākrāntā', 'मन्दाक्रान्ता', ['ma', 'bha', 'na', 'ta', 'ta'], 'GG', [4, 10],
       ['mandākrāntāmbudhi-rasanagair ma-bha-nau tau ga-yugmam']),
     metre('shardula', 'Śārdūlavikrīḍita', 'शार्दूलविक्रीडितम्', ['ma', 'sa', 'ja', 'sa', 'ta', 'ta'], 'G', [12],
@@ -1034,7 +1059,7 @@ const VERSES = [
     lines: ['kṣipraṁ bhavati dharmātmā', 'śaśvac-chāntiṁ nigacchati', 'kaunteya pratijānīhi', 'na me bhaktaḥ praṇaśyati']
   },
   {
-    id: 'gurvastaka-1', metre: 'indravajra', ref: 'Śrī Gurvaṣṭakam 1', src: 'notion',
+    id: 'gurvastaka-1', metre: 'indravajra', ref: 'Śrī Gurvaṣṭakam 1', src: 'corso',
     url: null,
     lines: ['saṁsāra-dāvānala-līḍha-loka', 'trāṇāya kāruṇya-ghanāghanatvam', 'prāptasya kalyāṇa-guṇārṇavasya', 'vande guroḥ śrī-caraṇāravindam']
   },
@@ -1192,7 +1217,7 @@ const I18N = {
     'ex.vargaD': 'Which row or group a consonant belongs to.',
     'ex.oddD': 'Four letters: one does not belong to the group.',
     'ex.gridD': 'Fill the five empty spaces of the ka–ma grid.',
-    'al.title': 'Alphabet', 'al.sub': 'From the Notion page “Sanskrit alphabet”', 'tab.tables': 'Tables',
+    'al.title': 'Alphabet', 'al.sub': 'From the course page “Sanskrit alphabet”', 'tab.tables': 'Tables',
     'al.intro': 'Vowels, consonants and conjuncts of the course. To practise, go to the Exercises tab.',
     'al.vowels': 'Vowels (sarveśvara)', 'al.vnote1': '1–10: daśāvatāra [5 ekātmaka].', 'al.vnote2': '3–14: Īśvaras',
     'al.anus': 'Viṣṇucakram [anusvāra]', 'al.vis': 'Viṣṇusarga [visarga]', 'al.cons': 'Viṣṇujana [vijana]',
@@ -1215,19 +1240,19 @@ const I18N = {
     'review.nextTomorrow': 'None for today · the next one tomorrow', 'review.nextDays': 'None for today · the next one in {d} days',
     'progress.title': 'Progress', 'progress.rowSub': 'Week, weak points, goal',
 
-    'mod.title': 'Modules', 'mod.sub': 'From the course Notion',
+    'mod.title': 'Modules', 'mod.sub': 'From the course',
     'mod.intro': 'For now Chandaḥ and Alphabet work. The others show the planned exercises.',
     'mod.proto': 'Prototype', 'mod.soon': 'Coming soon',
     'mod.alfabeto': 'Alphabet', 'mod.sillabe': 'Syllable analysis', 'mod.sandhi': 'Sandhi', 'mod.nomi': 'Noun declension',
     'mod.pronomi': 'Pronoun declension', 'mod.chanda': 'Chandaḥ', 'mod.verbi': 'Verbs', 'mod.vocab': 'Vocabulary',
     'plan.alfabeto': ['Devanāgarī ↔ IAST flashcards', 'Which varga the letter belongs to', 'Viṣṇuvarga grid to complete'],
     'plan.sillabe': ['Laghu or guru? with rules 1–4', 'Which rule applies to this syllable'],
-    'plan.sandhi': ['What does a + i give?', 'Which sūtra applies (42–83)', 'Join two words'],
+    'plan.sandhi': ['What does a + i give?', 'Which sūtra applies', 'Join two words'],
     'plan.nomi': ['Fill in the case × number table', 'What case is this form?', 'Multiple choice on kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti'],
     'plan.pronomi': ['Complete asmad, yuṣmad and tad', 'Which form is it: full or short?'],
     'plan.verbi': ['Conjugate vand and paṭh', 'Recognise person and number from the ending', 'Parapada or ātmapada'],
     'plan.vocab': ['Flashcards with spaced repetition', 'Match word and meaning'],
-    'sheet.page': 'Notion page: {src}', 'sheet.plan': 'Planned exercises (proposal)', 'sheet.close': 'Close',
+    'sheet.page': 'Course page: {src}', 'sheet.plan': 'Planned exercises (proposal)', 'sheet.close': 'Close',
 
     'test.title': 'Test', 'test.sub': 'Put yourself to the test', 'test.custom': 'Custom test',
     'test.modules': 'Modules', 'test.all': 'All modules', 'test.questions': 'Questions', 'test.qAria': 'Number of questions',
@@ -1276,7 +1301,7 @@ const I18N = {
     'met.formula': 'The formula', 'met.ganas': 'The gaṇas',
     'met.trick': 'A trick added by the app: each gaṇa is its own syllable plus the next two in the formula. ya-mā-tā = laghu guru guru, mā-tā-rā = guru guru guru.',
     'met.practiceGana': 'Practise the gaṇas', 'met.sylls': '{n} syllables',
-    'met.laks': 'Lakṣaṇa', 'met.listen': 'Listen to the lakṣaṇa', 'met.pattern': 'Pattern',
+    'met.laks': 'Lakṣaṇa', 'met.pattern': 'Pattern',
     'met.versesIn': 'Verses in the app', 'met.noVerses': 'No verses yet for this metre.',
     'rule.anustup': 'Syllable 5 laghu, 6 guru, 7 laghu in the 2nd and 4th pāda',
     'yati.none': 'no fixed pause in the course', 'yati.pause': 'pause (yati) {s}',
@@ -1285,8 +1310,8 @@ const I18N = {
     'v.allMatch': 'All four pādas match <b>{m}</b>.', 'v.hide': 'Hide the scansion', 'v.show': 'Show the scansion',
     'v.practice': 'Practise on this verse', 'v.scanBtn': 'Scan the pādas', 'v.metreBtn': 'Identify the metre',
     'v.srcVeda': 'Only the verse text is here. Word-for-word, translation and purport are on {link}.',
-    'v.srcNotion': 'Text taken from the course Notion.',
-    'v.srcWeb': 'Only the verse text is here. The text comes from {link}, not from Vedabase or the course Notion.',
+    'v.srcCourse': 'Text taken from the course.',
+    'v.srcWeb': 'Only the verse text is here. The text comes from {link}, not from Vedabase or the course.',
     'ex.intro': 'Sessions of five questions. Correct answers are saved on this device.',
     'ex.scanD': 'Tap each syllable: laghu or guru? Then check with rules 1–4.',
     'ex.metreD': 'Read a pāda and choose the metre among the eight of the course.',
@@ -1311,6 +1336,7 @@ const I18N = {
     'mq.diff': 'syllable {i} (“{s}”) is {a}, in {m} it should be {b}',
     'mq.countOk': 'The number of syllables matches, but {d}.', 'mq.more': '; and {k} more',
     'mq.where': 'Where you went wrong', 'mq.chose': 'You chose {m}.', 'mq.how': 'How {m} is built',
+    'rc.recurring': 'Recurring: {x} — {n} mistakes so far.', 'rc.review': 'Review these', 'x.retry': 'Try again',
     'mq.right': 'Right.', 'mq.wrong': 'It was <b>{a}</b>, not {b}.', 'mq.schema': 'Pattern: {s}.', 'mq.step': 'The pāda syllable by syllable',
     'gq.p2n': 'Which gaṇa has this pattern?', 'gq.n2p': 'Which pattern does the gaṇa <b>{x}</b> have?', 'gq.wrong': 'Not this one.',
 
@@ -1342,7 +1368,7 @@ const I18N = {
     'yq.lab': 'After which syllable does the pause (yati) fall?',
     'yq.hint': 'Pāda {n} of <b>{m}</b> · {s} syllables',
     'yq.after1': 'after syllable {a}', 'yq.after2': 'after syllables {a} and {b}',
-    'yq.not': 'Not here.', 'yq.fb': 'In <b>{m}</b> the pause falls {l}. From the Notion: {y}.',
+    'yq.not': 'Not here.', 'yq.fb': 'In <b>{m}</b> the pause falls {l}. From the course: {y}.',
     'gq.next': 'In the formula yamātārājabhānasalagaṃ, which gaṇa comes right after <b>{x}</b>?',
     'gq.nextFb': 'After <b>{g}</b> comes <b>{a}</b>.',
     'weak.yati': 'Pause (yati) of {m}',
@@ -1358,14 +1384,14 @@ const I18N = {
     'set.resetNote': 'Deletes progress and review questions on this device and, if you are connected, in your account too.',
     'code.note': 'Your progress lives in this browser and, if you are connected, in your account too. In a private window, or after clearing site data, what is in the browser is lost. The code holds minutes, results and weak points, nothing else. Keep it somewhere safe (for example in Notes) as a backup that also works on another phone or browser.',
     'plan.sillabe': ['Laghu or guru? with rules 1–4', 'Which rule applies to this syllable', 'Tap the guru syllables in a word', 'Divide the word into syllables'],
-    'plan.sandhi': ['What does a + i give?', 'Which sūtra applies (42–83)', 'Join two words', 'Split a word that is already joined', 'Match sūtra and example', 'Complete the result'],
+    'plan.sandhi': ['What does a + i give?', 'Which sūtra applies', 'Join two words', 'Split a word that is already joined', 'Match sūtra and example', 'Complete the result'],
     'plan.nomi': ['Fill in the case × number table', 'What case is this form?', 'Multiple choice on kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti', 'Correct the wrong form', 'From singular to plural'],
     'plan.pronomi': ['Complete asmad, yuṣmad and tad', 'Which form is it: full or short?', 'Recognise case and number'],
     'plan.verbi': ['Conjugate vand and paṭh', 'Recognise person and number from the ending', 'Parapada or ātmapada', 'Complete the conjugation'],
     'plan.vocab': ['Flashcards with spaced repetition', 'Match word and meaning'],
     'info.title': 'How the app is built', 'info.sub': 'Prototype structure',
-    'info.h1': 'From Notion to the app',
-    'info.f1t': 'Course Notion', 'info.f1d': 'stays the source: tables, sūtras, examples',
+    'info.h1': 'From the course to the app',
+    'info.f1t': 'The course', 'info.f1d': 'stays the source: tables, sūtras, examples',
     'info.f2t': 'Data files', 'info.f2d': 'one per module, in JSON format',
     'info.f3t': 'Engine', 'info.f3d': 'syllable scansion, metre recognition, Devanāgarī from IAST',
     'info.f4t': 'Exercises and tests', 'info.f4d': 'generated from the data: adding a verse needs no code',
@@ -1399,7 +1425,7 @@ const I18N = {
     'ex.vargaD': 'A quale riga o gruppo appartiene la consonante.',
     'ex.oddD': 'Quattro lettere: una non appartiene al gruppo.',
     'ex.gridD': 'Completa i cinque spazi vuoti della griglia ka–ma.',
-    'al.title': 'Alfabeto', 'al.sub': 'Dalla pagina Notion “Sanskrit alphabet”', 'tab.tables': 'Tabelle',
+    'al.title': 'Alfabeto', 'al.sub': 'Dalla pagina “Sanskrit alphabet” del corso', 'tab.tables': 'Tabelle',
     'al.intro': 'Vocali, consonanti e nessi del corso. Per esercitarti passa alla scheda Esercizi.',
     'al.vowels': 'Vocali (sarveśvara)', 'al.vnote1': '1–10: daśāvatāra [5 ekātmaka].', 'al.vnote2': '3–14: Īśvaras',
     'al.anus': 'Viṣṇucakram [anusvāra]', 'al.vis': 'Viṣṇusarga [visarga]', 'al.cons': 'Viṣṇujana [vijana]',
@@ -1422,19 +1448,19 @@ const I18N = {
     'review.nextTomorrow': 'Nessuna per oggi · la prossima domani', 'review.nextDays': 'Nessuna per oggi · la prossima tra {d} giorni',
     'progress.title': 'Progressi', 'progress.rowSub': 'Settimana, punti deboli, obiettivo',
 
-    'mod.title': 'Moduli', 'mod.sub': 'Dal Notion del corso',
+    'mod.title': 'Moduli', 'mod.sub': 'Dal corso',
     'mod.intro': 'Per ora funzionano Chandaḥ e Alfabeto. Gli altri mostrano gli esercizi previsti.',
     'mod.proto': 'Prototipo', 'mod.soon': 'In arrivo',
     'mod.alfabeto': 'Alfabeto', 'mod.sillabe': 'Analisi sillabica', 'mod.sandhi': 'Sandhi', 'mod.nomi': 'Declinazione dei nomi',
     'mod.pronomi': 'Declinazione dei pronomi', 'mod.chanda': 'Chandaḥ', 'mod.verbi': 'Verbi', 'mod.vocab': 'Vocabolario',
     'plan.alfabeto': ['Flashcard Devanāgarī ↔ IAST', 'A quale varga appartiene la lettera', 'Griglia dei viṣṇuvarga da completare'],
     'plan.sillabe': ['Laghu o guru? con le regole 1–4', 'Quale regola si applica a questa sillaba'],
-    'plan.sandhi': ['Che risultato dà a + i?', 'Quale sūtra si applica (42–83)', 'Unire due parole'],
+    'plan.sandhi': ['Che risultato dà a + i?', 'Quale sūtra si applica', 'Unire due parole'],
     'plan.nomi': ['Completare la tabella caso × numero', 'Che caso è questa forma?', 'Scelta multipla su kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti'],
     'plan.pronomi': ['Completare asmad, yuṣmad e tad', 'Che forma è: piena o breve?'],
     'plan.verbi': ['Coniugare vand e paṭh', 'Riconoscere persona e numero dalla desinenza', 'Parapada o ātmapada'],
     'plan.vocab': ['Flashcard con ripetizione spaziata', 'Abbinare parola e significato'],
-    'sheet.page': 'Pagina del Notion: {src}', 'sheet.plan': 'Esercizi previsti (proposta)', 'sheet.close': 'Chiudi',
+    'sheet.page': 'Pagina del corso: {src}', 'sheet.plan': 'Esercizi previsti (proposta)', 'sheet.close': 'Chiudi',
 
     'test.title': 'Test', 'test.sub': 'Mettiti alla prova', 'test.custom': 'Test personalizzato',
     'test.modules': 'Moduli', 'test.all': 'Tutti i moduli', 'test.questions': 'Domande', 'test.qAria': 'Numero di domande',
@@ -1483,7 +1509,7 @@ const I18N = {
     'met.formula': 'La formula', 'met.ganas': 'I gaṇa',
     'met.trick': 'Trucco, aggiunto dall’app: ogni gaṇa è la sua sillaba più le due successive nella formula. ya-mā-tā = laghu guru guru, mā-tā-rā = guru guru guru.',
     'met.practiceGana': 'Esercitati sui gaṇa', 'met.sylls': '{n} sillabe',
-    'met.laks': 'Lakṣaṇa', 'met.listen': 'Ascolta il lakṣaṇa', 'met.pattern': 'Schema',
+    'met.laks': 'Lakṣaṇa', 'met.pattern': 'Schema',
     'met.versesIn': 'Versi nell\'app', 'met.noVerses': 'Nessun verso ancora per questo metro.',
     'rule.anustup': '5ª sillaba laghu, 6ª guru, 7ª laghu nel 2° e 4° pāda',
     'yati.none': 'nessuna pausa fissa nel corso', 'yati.pause': 'pausa (yati) {s}',
@@ -1492,8 +1518,8 @@ const I18N = {
     'v.allMatch': 'Tutti e quattro i pāda corrispondono a <b>{m}</b>.', 'v.hide': 'Nascondi la scansione', 'v.show': 'Mostra la scansione',
     'v.practice': 'Esercitati su questo verso', 'v.scanBtn': 'Scandisci i pāda', 'v.metreBtn': 'Riconosci il metro',
     'v.srcVeda': 'Qui c\'è solo il testo del verso. Sinonimi, traduzione e commento sono su {link}.',
-    'v.srcNotion': 'Testo preso dal Notion del corso.',
-    'v.srcWeb': 'Qui c\'è solo il testo del verso. Il testo viene da {link}, non da Vedabase né dal Notion del corso.',
+    'v.srcCourse': 'Testo preso dal corso.',
+    'v.srcWeb': 'Qui c\'è solo il testo del verso. Il testo viene da {link}, non da Vedabase né dal corso.',
     'ex.intro': 'Sessioni da cinque domande. Le risposte giuste si salvano su questo dispositivo.',
     'ex.scanD': 'Tocca ogni sillaba: laghu o guru? Poi verifica con le regole 1–4.',
     'ex.metreD': 'Leggi un pāda e scegli il metro tra gli otto del corso.',
@@ -1518,6 +1544,7 @@ const I18N = {
     'mq.diff': 'la sillaba {i} (“{s}”) è {a}, in {m} dovrebbe essere {b}',
     'mq.countOk': 'Il numero di sillabe torna, ma {d}.', 'mq.more': '; e altre {k}',
     'mq.where': 'Dove hai sbagliato', 'mq.chose': 'Hai scelto {m}.', 'mq.how': 'Com’è fatto {m}',
+    'rc.recurring': 'Ricorrente: {x} — finora {n} errori.', 'rc.review': 'Ripassa questi', 'x.retry': 'Riprova',
     'mq.right': 'Giusto.', 'mq.wrong': 'Era <b>{a}</b>, non {b}.', 'mq.schema': 'Schema: {s}.', 'mq.step': 'Il pāda sillaba per sillaba',
     'gq.p2n': 'Quale gaṇa ha questo schema?', 'gq.n2p': 'Quale schema ha il gaṇa <b>{x}</b>?', 'gq.wrong': 'Non è questo.',
 
@@ -1549,7 +1576,7 @@ const I18N = {
     'yq.lab': 'Dopo quale sillaba cade la pausa (yati)?',
     'yq.hint': 'Pāda {n} di <b>{m}</b> · {s} sillabe',
     'yq.after1': 'dopo la {a}ª', 'yq.after2': 'dopo la {a}ª e la {b}ª',
-    'yq.not': 'Non è qui.', 'yq.fb': 'In <b>{m}</b> la pausa cade {l}. Dal Notion: {y}.',
+    'yq.not': 'Non è qui.', 'yq.fb': 'In <b>{m}</b> la pausa cade {l}. Dal corso: {y}.',
     'gq.next': 'Nella formula yamātārājabhānasalagaṃ, quale gaṇa viene subito dopo <b>{x}</b>?',
     'gq.nextFb': 'Dopo <b>{g}</b> viene <b>{a}</b>.',
     'weak.yati': 'Pausa (yati) di {m}',
@@ -1565,14 +1592,14 @@ const I18N = {
     'set.resetNote': 'Cancella progressi e domande da ripassare su questo dispositivo e, se sei collegato, anche nel tuo account.',
     'code.note': 'I progressi stanno in questo browser e, se sei collegato, anche nel tuo account. In una finestra anonima, o cancellando i dati del sito, quelli del browser si perdono. Il codice contiene minuti, risultati e punti deboli, nient’altro. Conservalo (per esempio in Note): è una copia di riserva che funziona anche su un altro telefono o browser.',
     'plan.sillabe': ['Laghu o guru? con le regole 1–4', 'Quale regola si applica a questa sillaba', 'Tocca le sillabe guru in una parola', 'Dividi la parola in sillabe'],
-    'plan.sandhi': ['Che risultato dà a + i?', 'Quale sūtra si applica (42–83)', 'Unisci due parole', 'Separa una parola già unita', 'Abbina sūtra ed esempio', 'Completa il risultato'],
+    'plan.sandhi': ['Che risultato dà a + i?', 'Quale sūtra si applica', 'Unisci due parole', 'Separa una parola già unita', 'Abbina sūtra ed esempio', 'Completa il risultato'],
     'plan.nomi': ['Completa la tabella caso × numero', 'Che caso è questa forma?', 'Scelta multipla su kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti', 'Correggi la forma sbagliata', 'Dal singolare al plurale'],
     'plan.pronomi': ['Completa asmad, yuṣmad e tad', 'Che forma è: piena o breve?', 'Riconosci caso e numero'],
     'plan.verbi': ['Coniuga vand e paṭh', 'Riconosci persona e numero dalla desinenza', 'Parapada o ātmapada', 'Completa la coniugazione'],
     'plan.vocab': ['Flashcard con ripetizione spaziata', 'Abbina parola e significato'],
     'info.title': 'Com\'è fatta l\'app', 'info.sub': 'Struttura del prototipo',
-    'info.h1': 'Dal Notion all\'app',
-    'info.f1t': 'Notion del corso', 'info.f1d': 'resta la fonte: tabelle, sūtra, esempi',
+    'info.h1': 'Dal corso all\'app',
+    'info.f1t': 'Il corso', 'info.f1d': 'resta la fonte: tabelle, sūtra, esempi',
     'info.f2t': 'File di dati', 'info.f2d': 'uno per modulo, in formato JSON',
     'info.f3t': 'Motore', 'info.f3d': 'scansione delle sillabe, riconoscimento del metro, devanāgarī da IAST',
     'info.f4t': 'Esercizi e test', 'info.f4d': 'generati dai dati: aggiungere un verso non richiede codice',
@@ -1587,9 +1614,9 @@ const I18N = {
 // ---- Sandhi: voci aggiunte (sostituiscono eventuali voci omonime sopra) ----
 Object.assign(I18N.en, {
   'mod.intro': 'For now Chandaḥ, Alphabet and Sandhi work. The others show the planned exercises.',
-  'sa.title': 'Sandhi', 'sa.sub': 'From the Notion page “Sandhi” and the book',
+  'sa.title': 'Sandhi', 'sa.sub': 'From the course page “Sandhi” and the book',
   'tab.rules': 'Rules',
-  'sa.intro': 'Sūtras 42–83. Tap a sūtra to open its explanation and examples. The formulas come from the Notion page; the text of the sūtras, the explanations (English sentence of the book, with an Italian translation) and the examples come from the book Hari-nāmāmṛta-vyākaraṇam and from the Notion page. The Devanāgarī is computed from the IAST. To practise, go to the Exercises tab.',
+  'sa.intro': 'Only the sūtras covered in the course. Tap a sūtra to open its explanation and examples. The formulas come from the course page; the text of the sūtras, the explanations (English sentence of the book, with an Italian translation) and the examples come from the book Hari-nāmāmṛta-vyākaraṇam and from the course page. The Devanāgarī is computed from the IAST. To practise, go to the Exercises tab.',
   'q.title': 'Search', 'q.sub': 'Everything you have studied', 'q.ph': 'Module, sūtra, verse, metre, word, form…', 'q.hint': 'Type at least two letters. Accents are optional: krsna finds kṛṣṇa. A number finds the sūtra.', 'q.none': 'No results', 'q.more': '{n} more, refine the search', 'q.g.sutra': 'Sandhi sūtras', 'q.g.metre': 'Metres', 'q.g.verse': 'Verses', 'q.g.mod': 'Modules', 'q.g.ex': 'Exercises', 'q.g.sec': 'Topics', 'q.g.form': 'Forms in the tables', 'q.lenient': 'Searched for “{q}”', 'q.fuzzy': 'No exact match for “{q}”: here are the closest ones.', 'q.aria': 'Search field', 'sa.noexp': 'No explanation for this sūtra in the book.', 'sa.sec1': 'Sarveśvara-sandhi', 'sa.sec1d': 'Combination of vowels', 'sa.sec2': 'Viṣṇujana-sandhi', 'sa.sec2d': 'Combination of consonants', 'sa.sec3': 'Viṣṇusarga-sandhi', 'sa.sec3d': 'Combination with the visarga', 'sa.formulas': 'Formulas', 'sa.sarv': 'sarveśvara (vowel)',
   'sa.fnote': 'The number is the sūtra. “=” means the two vowels join; “→” means the first vowel changes before the second.',
   'sa.sutras': 'Sūtras', 'sa.snote': 'Text of the sūtras from the book. No exercises yet for sūtras: {l}.',
@@ -1605,7 +1632,7 @@ Object.assign(I18N.en, {
   'kind.sa_res': 'Result of a combination', 'kind.sa_sut': 'Which sūtra applies', 'kind.sa_join': 'Join two words',
   'kind.sa_split': 'Split a joined word', 'kind.sa_mat': 'Match sūtra and example', 'kind.sa_comp': 'Complete the result',
   'ex.sa_resD': 'Two vowels (a + i…): what sound do they give, or what does the first one become?',
-  'ex.sa_sutD': 'A pair of words: which sūtra (42–83) applies.',
+  'ex.sa_sutD': 'A pair of words: which sūtra applies.',
   'ex.sa_joinD': 'Two words: choose the joined form.',
   'ex.sa_splitD': 'A joined word: choose the two words it comes from.',
   'ex.sa_matD': 'A sūtra: choose the example that illustrates it.',
@@ -1613,9 +1640,9 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.it, {
   'mod.intro': 'Per ora funzionano Chandaḥ, Alfabeto e Sandhi. Gli altri mostrano gli esercizi previsti.',
-  'sa.title': 'Sandhi', 'sa.sub': 'Dalla pagina Notion “Sandhi” e dal libro',
+  'sa.title': 'Sandhi', 'sa.sub': 'Dalla pagina “Sandhi” del corso e dal libro',
   'tab.rules': 'Regole',
-  'sa.intro': 'Sūtra 42–83. Tocca un sūtra per aprire spiegazione ed esempi. Le formule vengono dalla pagina Notion; il testo dei sūtra, le spiegazioni (frase inglese del libro, con traduzione italiana) e gli esempi vengono dal libro Hari-nāmāmṛta-vyākaraṇam e dalla pagina Notion. Il devanāgarī è calcolato dall’IAST. Per esercitarti passa alla scheda Esercizi.',
+  'sa.intro': 'Solo i sūtra fatti nel corso. Tocca un sūtra per aprire spiegazione ed esempi. Le formule vengono dalla pagina del corso; il testo dei sūtra, le spiegazioni (frase inglese del libro, con traduzione italiana) e gli esempi vengono dal libro Hari-nāmāmṛta-vyākaraṇam e dalla pagina del corso. Il devanāgarī è calcolato dall’IAST. Per esercitarti passa alla scheda Esercizi.',
   'q.title': 'Cerca', 'q.sub': 'Tutto ciò che hai studiato', 'q.ph': 'Modulo, sūtra, verso, metro, parola, forma…', 'q.hint': 'Scrivi almeno due lettere. Gli accenti sono facoltativi: krsna trova kṛṣṇa. Un numero trova il sūtra.', 'q.none': 'Nessun risultato', 'q.more': 'altri {n}, restringi la ricerca', 'q.g.sutra': 'Sūtra di Sandhi', 'q.g.metre': 'Metri', 'q.g.verse': 'Versi', 'q.g.mod': 'Moduli', 'q.g.ex': 'Esercizi', 'q.g.sec': 'Argomenti', 'q.g.form': 'Forme nelle tabelle', 'q.lenient': 'Ho cercato «{q}»', 'q.fuzzy': 'Nessun risultato esatto per «{q}»: ecco i più affini.', 'q.aria': 'Campo di ricerca', 'sa.noexp': 'Nel libro non c’è una spiegazione per questo sūtra.', 'sa.sec1': 'Sarveśvara-sandhi', 'sa.sec1d': 'Combinazione di vocali', 'sa.sec2': 'Viṣṇujana-sandhi', 'sa.sec2d': 'Combinazione di consonanti', 'sa.sec3': 'Viṣṇusarga-sandhi', 'sa.sec3d': 'Combinazione con il visarga', 'sa.formulas': 'Formule', 'sa.sarv': 'sarveśvara (vocale)',
   'sa.fnote': 'Il numero è il sūtra. “=” vuol dire che le due vocali si fondono; “→” che la prima vocale cambia davanti alla seconda.',
   'sa.sutras': 'Sūtra', 'sa.snote': 'Testo dei sūtra dal libro. Non ci sono ancora esercizi per i sūtra: {l}.',
@@ -1631,7 +1658,7 @@ Object.assign(I18N.it, {
   'kind.sa_res': 'Risultato di una combinazione', 'kind.sa_sut': 'Quale sūtra si applica', 'kind.sa_join': 'Unisci due parole',
   'kind.sa_split': 'Separa una parola unita', 'kind.sa_mat': 'Abbina sūtra ed esempio', 'kind.sa_comp': 'Completa il risultato',
   'ex.sa_resD': 'Due vocali (a + i…): che suono danno, o in che cosa cambia la prima.',
-  'ex.sa_sutD': 'Una coppia di parole: quale sūtra (42–83) si applica.',
+  'ex.sa_sutD': 'Una coppia di parole: quale sūtra si applica.',
   'ex.sa_joinD': 'Due parole: scegli la forma unita.',
   'ex.sa_splitD': 'Una parola già unita: scegli le due parole da cui viene.',
   'ex.sa_matD': 'Un sūtra: scegli l’esempio che lo illustra.',
@@ -1641,8 +1668,8 @@ Object.assign(I18N.it, {
 // ---- Analisi sillabica: voci aggiunte ----
 Object.assign(I18N.en, {
   'mod.intro': 'For now Chandaḥ, Alphabet, Syllable analysis and Sandhi work. The others show the planned exercises.',
-  'sl.title': 'Syllable analysis', 'sl.sub': 'From the Notion page “Syllable analysis”',
-  'sl.intro': 'Rules 1–4 of the Notion page. Words in the exercises come from the verses and the Sandhi examples of this app. To practise, go to the Exercises tab.',
+  'sl.title': 'Syllable analysis', 'sl.sub': 'From the course page “Syllable analysis”',
+  'sl.intro': 'Rules 1–4 of the course page. Words in the exercises come from the verses and the Sandhi examples of this app. To practise, go to the Exercises tab.',
   'sl.names': 'Names', 'sl.rules': 'Rules',
   'sl.vam': '<b>vāmana akṣara</b> वामन अक्षर = <b>laghu</b> (short). “A vāmana is laghu.”',
   'sl.tri': '<b>trivikrama akṣara</b> त्रिविक्रम अक्षर = <b>guru</b> (long). “A trivikrama is guru.”',
@@ -1683,8 +1710,8 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.it, {
   'mod.intro': 'Per ora funzionano Chandaḥ, Alfabeto, Analisi sillabica e Sandhi. Gli altri mostrano gli esercizi previsti.',
-  'sl.title': 'Analisi sillabica', 'sl.sub': 'Dalla pagina Notion “Syllable analysis”',
-  'sl.intro': 'Le regole 1–4 della pagina Notion. Le parole degli esercizi vengono dai versi e dagli esempi del Sandhi di questa app. Per esercitarti passa alla scheda Esercizi.',
+  'sl.title': 'Analisi sillabica', 'sl.sub': 'Dalla pagina “Syllable analysis” del corso',
+  'sl.intro': 'Le regole 1–4 della pagina del corso. Le parole degli esercizi vengono dai versi e dagli esempi del Sandhi di questa app. Per esercitarti passa alla scheda Esercizi.',
   'sl.names': 'Nomi', 'sl.rules': 'Regole',
   'sl.vam': '<b>vāmana akṣara</b> वामन अक्षर = <b>laghu</b> (breve). “Un vāmana è laghu.”',
   'sl.tri': '<b>trivikrama akṣara</b> त्रिविक्रम अक्षर = <b>guru</b> (lunga). “Un trivikrama è guru.”',
@@ -1726,7 +1753,7 @@ Object.assign(I18N.it, {
 
 // ---- Moduli Analisi sillabica, Nomi, Pronomi, Verbi, Vocabolario (1.1.2) ----
 Object.assign(I18N.en, {
-  'mod.intro': 'All eight course modules now have exercises. They only use what is written on the Notion pages.',
+  'mod.intro': 'All eight course modules now have exercises. They only use what is written on the course pages.',
   'tab.words': 'Words',
   'cs.0': 'Nominative', 'cs.1': 'Accusative', 'cs.2': 'Instrumental', 'cs.3': 'Dative', 'cs.4': 'Ablative', 'cs.5': 'Genitive', 'cs.6': 'Locative', 'cs.7': 'Vocative',
   'nb.0': 'singular', 'nb.1': 'dual', 'nb.2': 'plural',
@@ -1735,7 +1762,7 @@ Object.assign(I18N.en, {
   'gn.f': 'Lakṣmī liṅgam · feminine', 'gn.m': 'Puruṣottama liṅgam · masculine', 'gn.n': 'Brahma liṅgam · neuter',
   'weak.case': 'Case: {c}', 'weak.vform': 'Verb form: {p}', 'weak.word': 'Word: {w}',
   // analisi sillabica
-  'sillabe.sub': 'From the Notion page “Syllable analysis”',
+  'sillabe.sub': 'From the course page “Syllable analysis”',
   'si.intro': 'An akṣara is laghu (vāmana) or guru (trivikrama). Rules 1–4 are those of the course page. To practise, go to the Exercises tab.',
   'si.def': 'Laghu and guru',
   'si.r1h': 'Rule 1', 'si.r1a': 'Vāmana akṣaras', 'si.r1b': 'Trivikrama akṣaras',
@@ -1758,11 +1785,11 @@ Object.assign(I18N.en, {
   'ex.si_wtD': 'A syllable of a word: laghu or guru?', 'ex.si_ruleD': 'A syllable: which rule (1–4) makes it guru, or is it laghu?',
   'ex.si_tapD': 'A word: tap all the guru syllables.', 'ex.si_divD': 'A word: choose the right division into syllables.',
   // nomi
-  'nomi.sub': 'From the Notion page “Noun declension”',
-  'no.intro': 'Seven paradigms: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti. The forms come from the course page. The general rules (dānārthe caturthī…) and the natva-vidhi stay on the Notion page.',
+  'nomi.sub': 'From the course page “Noun declension”',
+  'no.intro': 'Seven paradigms: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti. The forms come from the course page. The general rules (dānārthe caturthī…) and the natva-vidhi stay on the course page.',
   'no.cases': 'Cases (viṣṇubhakti)', 'no.numbers': 'Numbers (vacana)', 'no.genders': 'Genders (liṅga)',
-  'no.flagX': 'Form still open on the Notion page: it is not used in the exercises.',
-  'no.flagAlt': 'The Notion page gives two forms for this cell: it is not used in the exercises.',
+  'no.flagX': 'Form still open on the course page: it is not used in the exercises.',
+  'no.flagAlt': 'The course page gives two forms for this cell: it is not used in the exercises.',
   'no.q.cell': 'Which form is this?', 'no.q.case': 'Which case and number is this form?',
   'no.q.num.p': 'Same case, plural: which form?', 'no.q.num.d': 'Same case, dual: which form?',
   'no.given': 'Given form', 'no.goal': 'Find', 'no.fb.num': '“{w}” is {l}.',
@@ -1773,22 +1800,22 @@ Object.assign(I18N.en, {
   'ex.no_numD': 'A form in the singular: choose the plural or the dual.', 'ex.no_errD': 'Three forms of the same case: find the wrong one.',
   'ex.no_tabD': 'The case × number table with some cells to complete.',
   // pronomi
-  'pronomi.sub': 'From the Notion page “Pronouns declension”',
-  'pr.intro': 'Asmad (1st person), yuṣmad (2nd person) and tad (3rd person, masculine). Where a cell has two forms (e.g. mām / mā) they stay together, as on the Notion page.',
+  'pronomi.sub': 'From the course page “Pronouns declension”',
+  'pr.intro': 'Asmad (1st person), yuṣmad (2nd person) and tad (3rd person, masculine). Where a cell has two forms (e.g. mām / mā) they stay together, as on the course page.',
   'pr.p1': '1st person pronoun', 'pr.p2': '2nd person pronoun', 'pr.p3': 'Demonstrative pronoun, masculine · 3rd person',
   'pr.q.cell': 'Which form is this?', 'pr.q.case': 'Which case and number is this form?', 'pr.q.tab': 'Complete the table of {n}.',
   'kind.pr_cell': 'Form of the pronoun', 'kind.pr_case': 'Which case is it (pronouns)', 'kind.pr_tab': 'Complete the pronoun table',
   'ex.pr_cellD': 'Asmad, yuṣmad or tad, a case and a number: choose the form.', 'ex.pr_caseD': 'A pronoun form: which case and number is it.',
   'ex.pr_tabD': 'The table of asmad, yuṣmad or tad with some cells to complete.',
   // verbi
-  'verbi.sub': 'From the Notion page “Verbs”',
+  'verbi.sub': 'From the course page “Verbs”',
   've.intro': 'The forms are built from the dhātu (verbal root). Present tense: ātmapada with vand and parapada with paṭh.',
   've.sel.a': 'Ātmapada · vand', 've.sel.p': 'Parapada · paṭh', 've.mean.vand': 'to bow down', 've.mean.path': 'read',
   've.pada.p': 'Parapada: action done for someone else', 've.pada.a': 'Ātmapada: action done for oneself',
   've.suf': 'Endings (pratyaya)', 've.conj': 'Present tense of {v}', 've.pron': 'With the pronouns',
-  've.note.a': 'Note (Notion): in the 1st person the ending is “i”, but with vand it is “e”: vand + a + i → e, by the sūtra “a-dvayam i-dvaye e”.',
-  've.note.p': 'Remember (Notion): when the paranimitta starts with a viṣṇujana, the viṣṇusarga is dropped, by the sūtra “eṣa-sa-paro viṣṇujane”.',
-  've.flag3': 'Cell still unclear on the Notion page (3rd person masculine plural pronoun): it is not used in the exercises.',
+  've.note.a': 'Note: in the 1st person the ending is “i”, but with vand it is “e”: vand + a + i → e, by the sūtra “a-dvayam i-dvaye e”.',
+  've.note.p': 'Remember: when the paranimitta starts with a viṣṇujana, the viṣṇusarga is dropped, by the sūtra “eṣa-sa-paro viṣṇujane”.',
+  've.flag3': 'Cell still unclear on the course page (3rd person masculine plural pronoun): it is not used in the exercises.',
   've.list.a': 'Ātmapada verbs (3rd person singular)', 've.list.p': 'Parapada verbs (roots)',
   've.q.cellA': 'Which form of {v} is this?', 've.q.cellB': 'Which form of {v} completes the sentence?',
   've.q.end': 'Which person and number is this form?', 've.q.pada': 'Parapada or ātmapada?', 've.q.tab': 'Complete the present tense of {v}.',
@@ -1799,10 +1826,10 @@ Object.assign(I18N.en, {
   'ex.ve_padaD': 'A form, a root or an ending: parapada or ātmapada.',
   'ex.ve_tabD': 'The present tense of vand or paṭh with some cells to complete.',
   // vocabolario
-  'vocab.sub': 'From the Notion page “Vocabulary”',
-  'vo.intro': 'The words of the Vocabulary page, with the meaning as written on the Notion page (in English).',
+  'vocab.sub': 'From the course page “Vocabulary”',
+  'vo.intro': 'The words of the Vocabulary page, with the meaning as written on the course page (in English).',
   'vo.verbs': 'Verbs', 'vo.nouns': 'Nouns',
-  'vo.tr': '† Transliteration added by the app: the Notion page only has the Devanāgarī.',
+  'vo.tr': '† Transliteration added by the app: the course page only has the Devanāgarī.',
   'vo.q.mean': 'What does it mean?', 'vo.q.word': 'Which word means this?',
   'vo.show': 'Show', 'vo.knew': 'I knew it', 'vo.again': 'To review',
   'vo.cardNote': 'Words to review come back after 1 day, then 3, then 7.',
@@ -1812,7 +1839,7 @@ Object.assign(I18N.en, {
   'ex.vo_meanD': 'A word: choose its meaning.', 'ex.vo_wordD': 'A meaning: choose the word.'
 });
 Object.assign(I18N.it, {
-  'mod.intro': 'Tutti e otto i moduli del corso hanno ora degli esercizi. Usano solo ciò che è scritto nelle pagine del Notion.',
+  'mod.intro': 'Tutti e otto i moduli del corso hanno ora degli esercizi. Usano solo ciò che è scritto nelle pagine del corso.',
   'tab.words': 'Parole',
   'cs.0': 'Nominativo', 'cs.1': 'Accusativo', 'cs.2': 'Strumentale', 'cs.3': 'Dativo', 'cs.4': 'Ablativo', 'cs.5': 'Genitivo', 'cs.6': 'Locativo', 'cs.7': 'Vocativo',
   'nb.0': 'singolare', 'nb.1': 'duale', 'nb.2': 'plurale',
@@ -1820,7 +1847,7 @@ Object.assign(I18N.it, {
   'pe.0': '1ª persona', 'pe.1': '2ª persona', 'pe.2': '3ª persona', 'pe.m': 'maschile', 'pe.f': 'femminile',
   'gn.f': 'Lakṣmī liṅgam · femminile', 'gn.m': 'Puruṣottama liṅgam · maschile', 'gn.n': 'Brahma liṅgam · neutro',
   'weak.case': 'Caso: {c}', 'weak.vform': 'Forma verbale: {p}', 'weak.word': 'Parola: {w}',
-  'sillabe.sub': 'Dalla pagina Notion “Syllable analysis”',
+  'sillabe.sub': 'Dalla pagina “Syllable analysis” del corso',
   'si.intro': 'Un akṣara è laghu (vāmana) o guru (trivikrama). Le regole 1–4 sono quelle della pagina del corso. Per esercitarti vai alla scheda Esercizi.',
   'si.def': 'Laghu e guru',
   'si.r1h': 'Regola 1', 'si.r1a': 'Akṣara vāmana', 'si.r1b': 'Akṣara trivikrama',
@@ -1842,11 +1869,11 @@ Object.assign(I18N.it, {
   'kind.si_wt': 'Laghu o guru?', 'kind.si_rule': 'Quale regola si applica', 'kind.si_tap': 'Tocca le sillabe guru', 'kind.si_div': 'Dividi in sillabe',
   'ex.si_wtD': 'Una sillaba di una parola: è laghu o guru?', 'ex.si_ruleD': 'Una sillaba: quale regola (1–4) la rende guru, o è laghu?',
   'ex.si_tapD': 'Una parola: tocca tutte le sillabe guru.', 'ex.si_divD': 'Una parola: scegli la divisione in sillabe giusta.',
-  'nomi.sub': 'Dalla pagina Notion “Noun declension”',
-  'no.intro': 'Sette paradigmi: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti. Le forme vengono dalla pagina del corso. Le regole generali (dānārthe caturthī…) e il natva-vidhi restano sul Notion.',
+  'nomi.sub': 'Dalla pagina “Noun declension” del corso',
+  'no.intro': 'Sette paradigmi: kṛṣṇa, rādhā, hari, viṣṇu, gopī, vanam, bhakti. Le forme vengono dalla pagina del corso. Le regole generali (dānārthe caturthī…) e il natva-vidhi restano nella pagina del corso.',
   'no.cases': 'Casi (viṣṇubhakti)', 'no.numbers': 'Numeri (vacana)', 'no.genders': 'Generi (liṅga)',
-  'no.flagX': 'Forma ancora aperta sul Notion: non viene usata negli esercizi.',
-  'no.flagAlt': 'Sul Notion questa cella ha due forme: non viene usata negli esercizi.',
+  'no.flagX': 'Forma ancora aperta nella pagina del corso: non viene usata negli esercizi.',
+  'no.flagAlt': 'Nella pagina del corso questa cella ha due forme: non viene usata negli esercizi.',
   'no.q.cell': 'Qual è questa forma?', 'no.q.case': 'Che caso e numero è questa forma?',
   'no.q.num.p': 'Stesso caso, al plurale: qual è la forma?', 'no.q.num.d': 'Stesso caso, al duale: qual è la forma?',
   'no.given': 'Forma data', 'no.goal': 'Cerca', 'no.fb.num': '“{w}” è {l}.',
@@ -1856,21 +1883,21 @@ Object.assign(I18N.it, {
   'ex.no_cellD': 'Un nome, un caso e un numero: scegli la forma.', 'ex.no_caseD': 'Una forma: che caso e numero è.',
   'ex.no_numD': 'Una forma al singolare: scegli il plurale o il duale.', 'ex.no_errD': 'Tre forme dello stesso caso: trova quella sbagliata.',
   'ex.no_tabD': 'La tabella caso × numero con alcune celle da completare.',
-  'pronomi.sub': 'Dalla pagina Notion “Pronouns declension”',
-  'pr.intro': 'Asmad (1ª persona), yuṣmad (2ª persona) e tad (3ª persona, maschile). Dove una cella ha due forme (es. mām / mā) restano insieme, come sul Notion.',
+  'pronomi.sub': 'Dalla pagina “Pronouns declension” del corso',
+  'pr.intro': 'Asmad (1ª persona), yuṣmad (2ª persona) e tad (3ª persona, maschile). Dove una cella ha due forme (es. mām / mā) restano insieme, come nella pagina del corso.',
   'pr.p1': 'Pronome di 1ª persona', 'pr.p2': 'Pronome di 2ª persona', 'pr.p3': 'Pronome dimostrativo, maschile · 3ª persona',
   'pr.q.cell': 'Qual è questa forma?', 'pr.q.case': 'Che caso e numero è questa forma?', 'pr.q.tab': 'Completa la tabella di {n}.',
   'kind.pr_cell': 'Forma del pronome', 'kind.pr_case': 'Che caso è (pronomi)', 'kind.pr_tab': 'Completa la tabella dei pronomi',
   'ex.pr_cellD': 'Asmad, yuṣmad o tad, un caso e un numero: scegli la forma.', 'ex.pr_caseD': 'Una forma di pronome: che caso e numero è.',
   'ex.pr_tabD': 'La tabella di asmad, yuṣmad o tad con alcune celle da completare.',
-  'verbi.sub': 'Dalla pagina Notion “Verbs”',
+  'verbi.sub': 'Dalla pagina “Verbs” del corso',
   've.intro': 'Dalla dhātu (radice verbale) si ricavano le forme. Presente: ātmapada con vand e parapada con paṭh.',
   've.sel.a': 'Ātmapada · vand', 've.sel.p': 'Parapada · paṭh', 've.mean.vand': 'to bow down', 've.mean.path': 'read',
   've.pada.p': 'Parapada: azione fatta per qualcun altro', 've.pada.a': 'Ātmapada: azione fatta per sé',
   've.suf': 'Desinenze (pratyaya)', 've.conj': 'Presente di {v}', 've.pron': 'Con i pronomi',
-  've.note.a': 'Nota (Notion): alla 1ª persona la desinenza è “i”, ma con vand diventa “e”: vand + a + i → e, per il sūtra “a-dvayam i-dvaye e”.',
-  've.note.p': 'Ricorda (Notion): quando il paranimitta inizia con un viṣṇujana, il viṣṇusarga cade, per il sūtra “eṣa-sa-paro viṣṇujane”.',
-  've.flag3': 'Cella ancora poco chiara sul Notion (pronome di 3ª persona maschile plurale): non viene usata negli esercizi.',
+  've.note.a': 'Nota: alla 1ª persona la desinenza è “i”, ma con vand diventa “e”: vand + a + i → e, per il sūtra “a-dvayam i-dvaye e”.',
+  've.note.p': 'Ricorda: quando il paranimitta inizia con un viṣṇujana, il viṣṇusarga cade, per il sūtra “eṣa-sa-paro viṣṇujane”.',
+  've.flag3': 'Cella ancora poco chiara nella pagina del corso (pronome di 3ª persona maschile plurale): non viene usata negli esercizi.',
   've.list.a': 'Verbi ātmapada (3ª persona singolare)', 've.list.p': 'Verbi parapada (radici)',
   've.q.cellA': 'Qual è la forma di {v}?', 've.q.cellB': 'Quale forma di {v} completa la frase?',
   've.q.end': 'Che persona e numero è questa forma?', 've.q.pada': 'Parapada o ātmapada?', 've.q.tab': 'Completa il presente di {v}.',
@@ -1880,10 +1907,10 @@ Object.assign(I18N.it, {
   'ex.ve_endD': 'Una forma verbale: che persona e numero è.',
   'ex.ve_padaD': 'Una forma, una radice o una desinenza: parapada o ātmapada.',
   'ex.ve_tabD': 'Il presente di vand o paṭh con alcune celle da completare.',
-  'vocab.sub': 'Dalla pagina Notion “Vocabulary”',
-  'vo.intro': 'Le parole della pagina Vocabulary, con il significato come scritto sul Notion (in inglese).',
+  'vocab.sub': 'Dalla pagina “Vocabulary” del corso',
+  'vo.intro': 'Le parole della pagina Vocabulary, con il significato come scritto nella pagina del corso (in inglese).',
   'vo.verbs': 'Verbi', 'vo.nouns': 'Nomi',
-  'vo.tr': '† Traslitterazione aggiunta dall’app: sul Notion c’è solo il devanāgarī.',
+  'vo.tr': '† Traslitterazione aggiunta dall’app: nella pagina del corso c’è solo il devanāgarī.',
   'vo.q.mean': 'Che cosa significa?', 'vo.q.word': 'Quale parola significa questo?',
   'vo.show': 'Mostra', 'vo.knew': 'La sapevo', 'vo.again': 'Da rivedere',
   'vo.cardNote': 'Le parole da rivedere tornano dopo 1 giorno, poi 3, poi 7.',
@@ -2001,7 +2028,7 @@ const MODULES = [
   }
   const W = c => t('word.' + (c || 'U'));
 
-  // ---------- alfabeto: dati dalla pagina Notion "Sanskrit alphabet" ----------
+  // ---------- alfabeto: dati dalla pagina del corso "Sanskrit alphabet" ----------
   const ALPHA = (function () {
     const L = Object.create(null), order = [];
     const add = (id, dev, kind, grp, n) => { L[id] = { id, dev, kind, grp: grp || null, n: n || 0 }; order.push(id); };
@@ -2047,36 +2074,28 @@ const MODULES = [
   })();
   Object.assign(I18N.it, { 'met.versesBtn': 'Versi', 'met.practiceBtn': 'Esercitati', 'vs.of': 'Versi nel metro {m}', 'vs.back': 'Versi · {m}', 'x.toMetre': 'Torna ai metri' });
   Object.assign(I18N.en, { 'met.versesBtn': 'Verses', 'met.practiceBtn': 'Practise', 'vs.of': 'Verses in the {m} metre', 'vs.back': 'Verses · {m}', 'x.toMetre': 'Back to metres' });
-  // ---------- Sandhi: dati (sūtra 42–83) ----------
-  // Fonti: pagina Notion "Sandhi" (N) e libro Hari-nāmāmṛta-vyākaraṇam, vol. 1 (B): elenco dei sūtra (appendice 9),
+  // ---------- Sandhi: dati (solo i sūtra fatti nel corso; tolti 46, 47, 53, 59, 60, 64, 67–71, 73–78) ----------
+  // Fonti: pagina del corso "Sandhi" (N) e libro Hari-nāmāmṛta-vyākaraṇam, vol. 1 (B): elenco dei sūtra (appendice 9),
   // esempi della vṛtti e soluzioni dei tre test di sandhi (appendice 6). Niente è stato aggiunto da altre fonti.
   const SANDHI = (function () {
     // testo dei sūtra, dall'elenco del libro
     const SUT = [
-      [42, 'daśāvatāra ekātmake militvā trivikramaḥ'], [43, 'a-dvayam i-dvaye e'], [44, 'u-dvaye o'], [45, 'ṛ-dvaye ar'],
-      [46, 'ṛ-dvayā-dvayayor (sandhir vā vāmanaś ca vā) ṛti'], [47, 'ḷ-dvaye al'], [48, 'e-dvaye ai'], [49, 'o-dvaye au'],
-      [50, 'i-dvayam eva yaḥ sarveśvare'], [51, 'u-dvayaṁ vaḥ'], [52, 'ṛ-dvayaṁ raḥ'], [53, 'ḷ-dvayaṁ laḥ'],
-      [54, 'e ay, ai āy'], [55, 'o av, au āv'], [56, 'e-obhyām asya haro viṣṇupadānte'], [57, 'ay-ādīnāṁ ya-vayor vā'],
-      [58, 'teṣāṁ na sandhir nityam'], [59, 'o-rāmāntānām anantānāṁ cāvyayānāṁ sarveśvare'],
-      [60, 'īd-ūd-etāṁ dvi-vacanasya maṇīvādi-varjam'],
-      [61, 'viṣṇudāso viṣṇupadānte harighoṣe ca harigadā'], [62, 'hariveṇau hariveṇur vā'], [63, 'yādava-mātre harikamalam'],
-      [64, 'tataḥ śaś cho vā'], [65, 'ho harighoṣaḥ'], [66, 'da-tau para-varṇau la-ca-ṭa-vargeṣu nityam'], [67, 'taś ca śe'],
-      [68, 'no ’ntaś ca-chayoḥ śa-rāmaḥ, ṭa-ṭhayoḥ ṣa-rāmaḥ, ta-thayoḥ sa-rāmaḥ, viṣṇucakra-pūrvo viṣṇucāpa-pūrvo vā'],
-      [69, 'le la-rāma eva'], [70, 'ja-jha-ña-śa-rāmeṣu ña-rāmaḥ'], [71, 'śe cānto vā'], [72, 'mo viṣṇucakraṁ viṣṇujane'],
-      [73, 'viṣṇucakrasya hariveṇur viṣṇuvarge, viṣṇupadāntasya tu vā'], [74, 'dviḥ sarveśvara-mātrāc chaḥ'],
-      [75, 'viṣṇupadāntāt trivikramād vā'], [76, 'vāmanāt ṅa-ṇa-nā dviḥ sarveśvare'],
-      [77, 'ra-rāmāt (viṣṇujane viṣṇujano vā), sarveśvare tu harigotraṁ vinā'],
-      [78, 'viṣṇujanād viṣṇudāsasyādarśanaṁ sa-varge viṣṇudāse'],
-      [79, '(viṣṇusargaḥ) ca-chayoḥ śa-rāmaḥ, ṭa-ṭhayoḥ ṣa-rāmaḥ, ta-thayoḥ sa-rāmaḥ'], [80, 'ād a-rāma-gopālayor ur nityam'],
-      [81, 'a-dvaya-bho-bhago-aghobhyo lopyaḥ (sarveśvara-gopālayoḥ), sarveśvare tu yaś ca, na ca lope sandhiḥ'],
-      [82, 'eṣa-sa-paro viṣṇujane'], [83, 'ra īśvarāt sarveśvara-gopālayoḥ']
+      [42, 'daśāvatāra ekātmake militvā trivikramaḥ'], [43, 'a-dvayam i-dvaye e'], [44, 'u-dvaye o'],
+      [45, 'ṛ-dvaye ar'], [48, 'e-dvaye ai'], [49, 'o-dvaye au'],
+      [50, 'i-dvayam eva yaḥ sarveśvare'], [51, 'u-dvayaṁ vaḥ'], [52, 'ṛ-dvayaṁ raḥ'],
+      [54, 'e ay, ai āy'], [55, 'o av, au āv'], [56, 'e-obhyām asya haro viṣṇupadānte'],
+      [57, 'ay-ādīnāṁ ya-vayor vā'], [58, 'teṣāṁ na sandhir nityam'], [61, 'viṣṇudāso viṣṇupadānte harighoṣe ca harigadā'],
+      [62, 'hariveṇau hariveṇur vā'], [63, 'yādava-mātre harikamalam'], [65, 'ho harighoṣaḥ'],
+      [66, 'da-tau para-varṇau la-ca-ṭa-vargeṣu nityam'], [72, 'mo viṣṇucakraṁ viṣṇujane'], [79, '(viṣṇusargaḥ) ca-chayoḥ śa-rāmaḥ, ṭa-ṭhayoḥ ṣa-rāmaḥ, ta-thayoḥ sa-rāmaḥ'],
+      [80, 'ād a-rāma-gopālayor ur nityam'], [81, 'a-dvaya-bho-bhago-aghobhyo lopyaḥ (sarveśvara-gopālayoḥ), sarveśvare tu yaś ca, na ca lope sandhiḥ'], [82, 'eṣa-sa-paro viṣṇujane'],
+      [83, 'ra īśvarāt sarveśvara-gopālayoḥ']
     ];
     const ST = SUT.map(x => ({ n: x[0], t: x[1] })), SB = {};
     ST.forEach(x => { SB[x.n] = x; });
     // gruppi di sūtra "vicini": le risposte sbagliate delle domande sul sūtra si pescano dallo stesso gruppo
     const grp = n => (n <= 60 ? 'a' : n <= 78 ? 'b' : 'c');
 
-    // formule tra classi di suoni (Notion, sūtra 42–55). mode: fuse = due vocali diventano un suono; sem = la prima vocale cambia prima della seconda
+    // formule tra classi di suoni (pagina del corso, sūtra 42–55). mode: fuse = due vocali diventano un suono; sem = la prima vocale cambia prima della seconda
     const CLS = [
       { s: 42, mode: 'fuse', A: ['a', 'ā'], B: ['a', 'ā'], r: 'ā' },
       { s: 43, mode: 'fuse', A: ['a', 'ā'], B: ['i', 'ī'], r: 'e' },
@@ -2095,7 +2114,7 @@ const MODULES = [
     const POOL = { fuse: ['ā', 'e', 'o', 'ar', 'ai', 'au'], sem: ['y', 'v', 'r', 'ay', 'āy', 'av', 'āv'] };
 
     // esempi. Il risultato r ha tra [ ] la parte che cambia; senza r l'esempio viene dalle soluzioni del primo test (che dà solo il numero del sūtra).
-    // src: N = Notion, B = libro. also: altri sūtra che entrano nell'esempio (non si usano come risposte sbagliate). alts: sostituti sbagliati della parte che cambia.
+    // src: N = pagina del corso, B = libro. also: altri sūtra che entrano nell'esempio (non si usano come risposte sbagliate). alts: sostituti sbagliati della parte che cambia.
     const VM = ['ā', 'ī', 'ū', 'e', 'o', 'ai', 'au'], V4 = ['ā', 'e', 'o', 'ar', 'ai', 'au'];
     const SEM = ['y', 'v', 'r', 'l'], AY = ['ay', 'āy', 'av', 'āv'];
     const X = (s, id, a, b, r, src, o) => Object.assign({ s, id: s + id, a, b, r: r || null, src }, o || {});
@@ -2125,8 +2144,8 @@ const MODULES = [
       X(44, 'd', 'bhāgavata', 'uddhavaḥ', null, 'B'),
       X(44, 'e', 'pāda', 'ūnaḥ', null, 'B'),
       X(44, 'f', 'vṛka', 'udaraḥ', null, 'B'),
-      X(45, 'a', 'kṛṣṇa', 'ṛddhiḥ', 'kṛṣṇ[ar]ddhiḥ', 'NB', { alts: V4, also: [46], nc: true }),
-      X(45, 'b', 'deva', 'ṛṣiḥ', 'dev[ar]ṣiḥ', 'N', { alts: V4, also: [46], nc: true }),
+      X(45, 'a', 'kṛṣṇa', 'ṛddhiḥ', 'kṛṣṇ[ar]ddhiḥ', 'NB', { alts: V4, nc: true }),
+      X(45, 'b', 'deva', 'ṛṣiḥ', 'dev[ar]ṣiḥ', 'N', { alts: V4, nc: true }),
       X(48, 'a', 'kṛṣṇa', 'eka-nāthaḥ', 'kṛṣṇ[ai]ka-nāthaḥ', 'B', { alts: V4 }),
       X(48, 'b', 'kṛṣṇa', 'aiśvaryam', 'kṛṣṇ[ai]śvaryam', 'B', { alts: V4 }),
       X(48, 'c', 'bhoga', 'aiśvarya', 'bhog[ai]śvarya', 'N', { alts: V4 }),
@@ -2169,26 +2188,6 @@ const MODULES = [
       X(56, 'b', 'viṣṇo', 'atra', 'viṣṇo ’tra', 'B'),
       X(56, 'c', 'gṛhe', 'agniḥ', null, 'B'),
       X(56, 'd', 'pāṭhe', 'asti', null, 'B'),
-      X(59, 'a', 'no', 'upendraḥ', 'no upendraḥ', 'B'),
-      X(59, 'b', 'no', 'acyutaḥ', 'no acyutaḥ', 'B'),
-      X(59, 'c', 'a', 'ananta', 'a ananta', 'B', {
-        note: ['Here a is the particle used to call someone: “O Ananta”.', 'Qui a è la particella con cui si chiama: «O Ananta».'],
-        why: ['Here a is not the vowel a: it is an avyaya (indeclinable word) used for addressing (sambodhana). Such avyayas do not undergo sandhi (59). The prefix ā, instead, does: ā + anantam → ānantam (42).',
-              'Qui a non è la vocale a: è un avyaya (parola indeclinabile) che serve a chiamare (sambodhana). Gli avyaya di questo tipo non subiscono sandhi (59). Il prefisso ā invece sì: ā + anantam → ānantam (42).'] }),
-      X(59, 'd', 'u', 'acyuta', 'u acyuta', 'B', {
-        note: ['Here u is the particle of entreaty: “Please come, O Acyuta”.', 'Qui u è la particella di invito: «Vieni, per favore, o Acyuta».'],
-        why: ['Here u is not the vowel u: it is an avyaya (indeclinable word) used for entreaty (āmantraṇa). Such avyayas do not undergo sandhi (59).',
-              'Qui u non è la vocale u: è un avyaya (parola indeclinabile) usato per invitare (āmantraṇa). Gli avyaya di questo tipo non subiscono sandhi (59).'] }),
-      X(59, 'e', 'bho', 'edhi', null, 'B'),
-      X(59, 'f', 'aho', 'āpad', null, 'B'),
-      X(60, 'a', 'harī', 'atra', 'harī atra', 'B'),
-      X(60, 'b', 'viṣṇū', 'atra', 'viṣṇū atra', 'B'),
-      X(60, 'c', 'amū', 'atra', 'amū atra', 'B'),
-      X(60, 'd', 'gaṅge', 'atra', 'gaṅge atra', 'B'),
-      X(60, 'e', 'bhajete', 'ajitam', 'bhajete ajitam', 'B'),
-      X(60, 'f', 'labhete', 'agnim', null, 'B'),
-      X(60, 'g', 'maṇī', 'api', null, 'B'),
-      X(60, 'h', 'kavī', 'upadeśaḥ', null, 'B'),
       X(61, 'a', 'vāk', 'acyutasya', 'vā[g] acyutasya', 'NB', { alts: ['k', 'ṅ', 'ś'] }),
       X(61, 'b', 'vāk', 'govindasya', 'vā[g] govindasya', 'B', { alts: ['k', 'ṅ', 'ś'] }),
       X(61, 'c', 'ṣaṭ', 'gopikāḥ', 'ṣa[ḍ]-gopikāḥ', 'B', { alts: ['ṭ', 't', 'd'] }),
@@ -2217,19 +2216,10 @@ const MODULES = [
       X(66, 'f', 'paṅkāt', 'jātam', 'paṅkā[j] jātam', 'B', { alts: ['t', 'd', 'l'], also: [61] }),
       X(66, 'g', 'tattva-vit', 'labhate', 'tattva-vi[l] labhate', 'B', { alts: ['t', 'd', 'n'], also: [61] }),
       X(66, 'h', 'vratāt', 'cyutaḥ', 'vratā[c] cyutaḥ', 'B', { alts: ['t', 'd', 'j'], also: [61, 63] }),
-      X(68, 'a', 'vidvān', 'cinoti', 'vidvā[ṁś] cinoti', 'B', { alts: ['n', 'ṁs', 'ṁṣ'] }),
-      X(68, 'b', 'pumān', 'thūt-karoti', 'pumā[ṁs] thūt-karoti', 'B', { alts: ['n', 'ṁś', 'ṁṣ'] }),
-      X(68, 'c', 'bhagavān', 'tanoti', 'bhagavā[ṁs] tanoti', 'B', { alts: ['n', 'ṁś', 'ṁṣ'] }),
-      X(69, 'a', 'bhagavān', 'līlāyate', 'bhagavā[l] līlāyate', 'B', { alts: ['n', 'ṁ', 'ñ'] }),
-      X(70, 'a', 'bhagavān', 'jayati', 'bhagavā[ñ] jayati', 'B', { alts: ['n', 'ṁ', 'ṇ'] }),
-      X(70, 'b', 'śvasan', 'jighran', 'śvasa[ñ] jighran', 'B', { alts: ['n', 'ṁ', 'ṇ'] }),
       X(72, 'a', 'kṛṣṇam', 'smarati', 'kṛṣṇa[ṁ] smarati', 'NB', { alts: ['m', 'n', 'ṅ'] }),
       X(72, 'b', 'rādhām', 'sevate', 'rādhā[ṁ] sevate', 'B', { alts: ['m', 'n', 'ṅ'] }),
-      X(72, 'c', 'sthāpitam', 'tatra', 'sthāpita[ṁ] tatra', 'B', { also: [73] }),
-      X(72, 'd', 'saṁsāram', 'taranti', 'saṁsāra[ṁ] taranti', 'B', { also: [73] }),
-      X(76, 'a', 'gacchan', 'āsam', 'gaccha[nn] āsam', 'B', { alts: ['n', 'ṁ', 'ṇṇ'] }),
-      X(76, 'b', 'kurvan', 'asmi', 'kurva[nn] asmi', 'B', { alts: ['n', 'ṁ', 'ṇṇ'] }),
-      X(76, 'c', 'pratyaṅ', 'adri', 'pratya[ṅṅ] adri', 'B', { alts: ['ṅ', 'ṁ', 'nn'] }),
+      X(72, 'c', 'sthāpitam', 'tatra', 'sthāpita[ṁ] tatra', 'B'),
+      X(72, 'd', 'saṁsāram', 'taranti', 'saṁsāra[ṁ] taranti', 'B'),
       X(79, 'a', 'kṛṣṇaḥ', 'carati', 'kṛṣṇa[ś] carati', 'B', { alts: ['ḥ', 's', 'ṣ'] }),
       X(79, 'b', 'kṛṣṇaḥ', 'chādayati', 'kṛṣṇa[ś] chādayati', 'B', { alts: ['ḥ', 's', 'ṣ'] }),
       X(79, 'c', 'kṛṣṇaḥ', 'ṭīkate', 'kṛṣṇa[ṣ] ṭīkate', 'B', { alts: ['ḥ', 's', 'ś'] }),
@@ -2282,8 +2272,8 @@ const MODULES = [
   })();
   const SANDHI_KINDS = ['sa_res', 'sa_sut', 'sa_join', 'sa_split', 'sa_mat', 'sa_comp'];
   // ---------- Analisi sillabica: parole e pesi ----------
-  // Fonte delle regole: pagina Notion "Syllable analysis" (R1–R4, le stesse del motore di scansione).
-  // Le parole vengono dai versi dell'app (Notion/Vedabase) e dagli esempi del Sandhi: nessuna parola aggiunta da altre fonti.
+  // Fonte delle regole: pagina del corso "Syllable analysis" (R1–R4, le stesse del motore di scansione).
+  // Le parole vengono dai versi dell'app (corso/Vedabase) e dagli esempi del Sandhi: nessuna parola aggiunta da altre fonti.
   const SYL_KINDS = ['sl_lg', 'sl_rule', 'sl_tap', 'sl_div'];
   const SYL = (function () {
     const RULES = ['R1', 'R2', 'R3', 'R4', 'laghu'];
@@ -2321,14 +2311,14 @@ const MODULES = [
     return { RULES, ruleKey, sylls, WB, END, words, byRule, cuts };
   })();
   const ALPHA_KINDS = ['letter', 'term', 'varga', 'hari', 'odd', 'grid'];
-  // nomi di Jīva Gosvāmī per i suoni (Notion: «Sanskrit alphabet» e «Lesson 1»): id → nome
+  // nomi di Jīva Gosvāmī per i suoni (corso: «Sanskrit alphabet» e «Lesson 1»): id → nome
   const TERMS = { svara: 'sarveśvara', vyanjana: 'viṣṇujana', anusvara: 'viṣṇucakram', visarga: 'viṣṇusarga' };
   const CH_KINDS = ['scan', 'fill', 'spot', 'metre', 'schema', 'yati', 'gana'];   // tipi di domanda di Chandaḥ
-  // ---------- dati dei moduli Nomi, Pronomi, Verbi e Vocabolario: pagine Notion "Noun declension", "Pronouns declension", "Verbs", "Vocabulary" ----------
-  // nomi: t[caso][numero] = [IAST, devanāgarī, segno]  (segno "x" = punto aperto sul Notion, "alt" = due forme sul Notion)
+  // ---------- dati dei moduli Nomi, Pronomi, Verbi e Vocabolario: pagine del corso "Noun declension", "Pronouns declension", "Verbs", "Vocabulary" ----------
+  // nomi: t[caso][numero] = [IAST, devanāgarī, segno]  (segno "x" = punto aperto nella pagina del corso, "alt" = due forme nella pagina del corso)
   const NOUNS = [{"id":"krishna","name":"kṛṣṇa","dev":"कृष्ण","g":"m","cls":"puruṣottama liṅgam vāmana arāmāntaḥ śabda","t":[[["kṛṣṇaḥ","कृष्णः"],["kṛṣṇau","कृष्णौ"],["kṛṣṇāḥ","कृष्णाः"]],[["kṛṣṇam","कृष्णम्"],["kṛṣṇau","कृष्णौ"],["kṛṣṇān","कृष्णान्"]],[["kṛṣṇena","कृष्णेन"],["kṛṣṇābhyām","कृष्णाभ्याम्"],["kṛṣṇaiḥ","कृष्णैः"]],[["kṛṣṇāya","कृष्णाय"],["kṛṣṇābhyām","कृष्णाभ्याम्"],["kṛṣṇebhyaḥ","कृष्णेभ्यः"]],[["kṛṣṇāt","कृष्णात्"],["kṛṣṇābhyām","कृष्णाभ्याम्"],["kṛṣṇebhyaḥ","कृष्णेभ्यः"]],[["kṛṣṇasya","कृष्णस्य"],["kṛṣṇayoḥ","कृष्णयोः"],["kṛṣṇānām","कृष्णानाम्"]],[["kṛṣṇe","कृष्णे"],["kṛṣṇayoḥ","कृष्णयोः"],["kṛṣṇeṣu","कृष्णेषु"]],[["he kṛṣṇa","हे कृष्ण"],["he kṛṣṇau","हे कृष्णौ"],["he kṛṣṇāḥ","हे कृष्णाः"]]]},{"id":"radha","name":"rādhā","dev":"राधा","g":"f","cls":"lakṣmī liṅgam trivikrama ārāmāntaḥ śabda","t":[[["rādhā","राधा"],["rādhe","राधे"],["rādhāḥ","राधाः"]],[["rādhām","राधाम्"],["rādhe","राधे"],["rādhāḥ","राधाः"]],[["rādhayā","राधया"],["rādhābhyām","राधाभ्याम्"],["rādhābhiḥ","राधाभिः"]],[["rādhāyai","राधायै"],["rādhābhyām","राधाभ्याम्"],["rādhābhyaḥ","राधाभ्यः"]],[["rādhāyāḥ","राधायाः"],["rādhābhyām","राधाभ्याम्"],["rādhābhyaḥ","राधाभ्यः"]],[["rādhāyāḥ","राधायाः"],["rādhayoḥ","राधयोः"],["rādhānām","राधानाम्"]],[["rādhāyām","राधायाम्"],["rādhayoḥ","राधयोः"],["rādhāsu","राधासु"]],[["he rādhe","हे राधे"],["he rādhe","हे राधे"],["he rādhāḥ","हे राधाः"]]]},{"id":"hari","name":"hari","dev":"हरि","g":"m","cls":"puruṣottama liṅgam vamana irāmāntaḥ śabda","t":[[["hariḥ","हरिः"],["harī","हरी"],["harayaḥ","हरयः"]],[["harim","हरिम्"],["harī","हरी"],["harīn","हरीन्"]],[["hariṇā","हरिणा"],["haribhyām","हरिभ्याम्"],["haribhiḥ","हरिभिः"]],[["haraye","हरये"],["haribhyām","हरिभ्याम्"],["haribhyaḥ","हरिभ्यः"]],[["hareḥ","हरेः"],["haribhyām","हरिभ्याम्"],["haribhyaḥ","हरिभ्यः"]],[["hareḥ","हरेः"],["haryoḥ","हर्योः"],["harīṇām","हरीणाम्"]],[["harau","हरौ"],["haryoḥ","हर्योः"],["hariṣu","हरिषु"]],[["he hare","हे हरे"],["he harī","हे हरी"],["he harayaḥ","हे हरयः"]]]},{"id":"vishnu","name":"viṣṇu","dev":"विष्णु","g":"m","cls":"puruṣottama liṅgam vamana urāmāntaḥ śabda","t":[[["viṣṇuḥ","विष्णुः"],["viṣṇū","विष्णू"],["viṣṇavaḥ","विष्णवः"]],[["viṣṇum","विष्णुम्"],["viṣṇū","विष्णू"],["viṣṇūn","विष्णून्"]],[["viṣṇunā","विष्णुना"],["viṣṇubhyām","विष्णुभ्याम्"],["viṣṇubhiḥ","विष्णुभिः"]],[["viṣṇave","विष्णवे"],["viṣṇubhyām","विष्णुभ्याम्"],["viṣṇubhyaḥ","विष्णुभ्यः"]],[["viṣṇoḥ","विष्णोः"],["viṣṇubhyām","विष्णुभ्याम्"],["viṣṇubhyaḥ","विष्णुभ्यः"]],[["viṣṇoḥ","विष्णोः"],["viṣṇvoḥ","विष्ण्वोः"],["viṣṇūnām","विष्णूनाम्"]],[["viṣṇau","विष्णौ"],["viṣṇvoḥ","विष्ण्वोः"],["viṣṇuṣu","विष्णुषु"]],[["he viṣṇo","हे विष्णो"],["he viṣṇū","हे विष्णू"],["he viṣṇavaḥ","हे विष्णवः"]]]},{"id":"gopi","name":"gopī","dev":"गोपी","g":"f","cls":"lakṣmī liṅgam trivikrama īrāmāntaḥ śabda","t":[[["gopī","गोपी"],["gopyau","गोप्यौ"],["gopyaḥ","गोप्यः"]],[["gopīm","गोपीम्"],["gopyau","गोप्यौ"],["gopīḥ","गोपीः"]],[["gopyā","गोप्या"],["gopībhyām","गोपीभ्याम्"],["gopībhiḥ","गोपीभिः"]],[["gopyai","गोप्यै"],["gopībhyām","गोपीभ्याम्"],["gopībhyaḥ","गोपीभ्यः"]],[["gopyāḥ","गोप्याः"],["gopībhyām","गोपीभ्याम्"],["gopībhyaḥ","गोपीभ्यः"]],[["gopyāḥ","गोप्याः"],["gopyoḥ","गोप्योः"],["gopīnām","गोपीनाम्"]],[["gopyām","गोप्याम्"],["gopyoḥ","गोप्योः"],["gopīṣu","गोपीषु"]],[["he gopi","हे गोपि"],["he gopyau","हे गोप्यौ"],["he gopyaḥ","हे गोप्यः"]]]},{"id":"vanam","name":"vanam","dev":"वनम्","g":"n","cls":"brahma liṅgam","t":[[["vanam","वनम्"],["vane","वने"],["vanāni","वनानि"]],[["vanam","वनम्"],["vane","वने"],["vanāni","वनानि"]],[["vanena","वनेन"],["vanābhyām","वनाभ्याम्"],["vanaiḥ","वनैः"]],[["vanāya","वनाय"],["vanābhyām","वनाभ्याम्"],["vanebhyaḥ","वनेभ्यः"]],[["vanāt","वनात्"],["vanābhyām","वनाभ्याम्"],["vanebhyaḥ","वनेभ्यः"]],[["vanasya","वनस्य"],["vanoḥ","वनोः","x"],["vanānām","वनानाम्"]],[["vane","वने"],["vanoḥ","वनोः","x"],["vaneṣu","वनेषु"]],[["vana","वन"],["vane","वने"],["vanāni","वनानि"]]]},{"id":"bhakti","name":"bhakti","dev":"भक्ति","g":null,"cls":"","t":[[["bhaktiḥ","भक्तिः"],["bhaktī","भक्ती"],["bhaktayaḥ","भक्तयः"]],[["bhaktim","भक्तिम्"],["bhaktī","भक्ती"],["bhaktīḥ","भक्तीः"]],[["bhaktyā","भक्त्या"],["bhaktibhyām","भक्तिभ्याम्"],["bhaktibhiḥ","भक्तिभिः"]],[["bhaktyai","भक्त्यै"],["bhaktibhyām","भक्तिभ्याम्"],["bhaktibhyaḥ","भक्तिभ्यः"]],[["bhaktyāḥ","भक्त्याः"],["bhaktibhyām","भक्तिभ्याम्"],["bhaktibhyaḥ","भक्तिभ्यः"]],[["bhaktyāḥ","भक्त्याः"],["bhaktyoḥ","भक्त्योः"],["bhaktīnām","भक्तीनाम्"]],[["bhaktau / bhaktyām","भक्तौ / भक्त्याम्","alt"],["bhaktyoḥ","भक्त्योः"],["bhaktīṣu","भक्तीषु"]],[["he bhakte","हे भक्ते"],["he bhaktī","हे भक्ती"],["he bhaktayaḥ","हे भक्तयः"]]]}];
   // ---- dieci parole declinate come gopī (compito della lezione 19, "scegline tre") ----
-  // NON sono nel Notion: le forme sono generate dalla tabella di gopī (il maestro dice che si declinano così), e compaiono solo
+  // NON sono nella pagina del corso: le forme sono generate dalla tabella di gopī (il maestro dice che si declinano così), e compaiono solo
   // nell'esercizio "Scrivi la forma". Il genitivo plurale di lakṣmī e gaurī diventa -ṇām per la regola ṇatva-vidhi (lezione 18).
   // Il nominativo singolare di lakṣmī resta escluso: non ho dati affidabili che sia uguale a quello di gopī.
   (function () {
@@ -2353,13 +2343,13 @@ const MODULES = [
       NOUNS.push({ id: 'w-' + stem, name, dev: E.toDevanagari(name), g: 'f', cls: g.cls, t, hid: true, gl: en ? { en, it } : null });
     });
   })();
-  // pronomi: t[caso][numero] = testo della cella, come sul Notion (le forme alternative restano insieme)
+  // pronomi: t[caso][numero] = testo della cella, come nella pagina del corso (le forme alternative restano insieme)
   const PRONS = [{"id":"asmad","name":"asmad","dev":"अस्मद्","p":1,"t":[["aham","āvām","vayam"],["mām / mā","āvām / nau","asmān / naḥ"],["mayā","āvābhyām","asmābhiḥ"],["mahyam / me","āvābhyām / nau","asmabhyam / naḥ"],["mat","āvābhyām","asmat"],["mama / me","āvayoḥ / nau","asmākam / naḥ"],["mayi","āvayoḥ","asmāsu"]]},{"id":"yusmad","name":"yuṣmad","dev":"युष्मद्","p":2,"t":[["tvam","yuvām","yūyam"],["tvām / tvā","yuvām / vām","yuṣmān / vaḥ"],["tvayā","yuvābhyām","yuṣmābhiḥ"],["tubhyam / te","yuvābhyām / vām","yuṣmabhyam / vaḥ"],["tvat","yuvābhyām","yuṣmat"],["tava / te","yuvayoḥ / vām","yuṣmākam / vaḥ"],["tvayi","yuvayoḥ","yuṣmāsu"]]},{"id":"tad","name":"tad","dev":"तद्","p":3,"t":[["saḥ","tau","te"],["tam","tau","tān"],["tena","tābhyām","taiḥ"],["tasmai","tābhyām","tebhyaḥ"],["tasmāt","tābhyām","tebhyaḥ"],["tasya","tayoḥ","teṣām"],["tasmin","tayoḥ","teṣu"]]}];
-  // verbi: suf = desinenze, f = forme, d = devanāgarī; PRON_V = i pronomi della pagina Verbs (3ª persona maschile plurale: cella confusa sul Notion)
+  // verbi: suf = desinenze, f = forme, d = devanāgarī; PRON_V = i pronomi della pagina Verbs (3ª persona maschile plurale: cella confusa nella pagina del corso)
   const VERBS = [{"id":"vand","name":"vand","dev":"वन्द्","pada":"a","mean":"to bow down","suf":[["i","vahe","mahe"],["se","ithe","dhve"],["te","ite","ante"]],"f":[["vande","vandāvahe","vandāmahe"],["vandase","vandethe","vandadhve"],["vandate","vandete","vandante"]],"d":[["वन्दे","वन्दावहे","वन्दामहे"],["वन्दसे","वन्देथे","वन्दध्वे"],["वन्दते","वन्देते","वन्दन्ते"]],"sd":[["इ","वहे","महे"],["से","इथे","ध्वे"],["ते","इते","अन्ते"]],"hl":[["e","vahe","mahe"],["se","ethe","dhve"],["te","ete","ante"]]},{"id":"path","name":"paṭh","dev":"पठ्","pada":"p","mean":"read","suf":[["mi","vaḥ","maḥ"],["si","thaḥ","tha"],["ti","taḥ","anti"]],"f":[["paṭhāmi","paṭhāvaḥ","paṭhāmaḥ"],["paṭhasi","paṭhathaḥ","paṭhatha"],["paṭhati","paṭhataḥ","paṭhanti"]],"d":[["पठामि","पठावः","पठामः"],["पठसि","पठथः","पठथ"],["पठति","पठतः","पठन्ति"]],"sd":[["मि","वः","मः"],["सि","थः","थ"],["ति","तः","अन्ति"]],"hl":[["mi","vaḥ","maḥ"],["si","thaḥ","tha"],["ti","taḥ","anti"]]}];
   const PRON_V = {"i":[["ahaṁ","āvām","vayam"],["tvam","yuvām","yūyam"],["saḥ","tau","te"],["sā","te","tāḥ"]],"d":[["अहम्","आवाम्","वयम्"],["त्वम्","युवाम्","यूयम्"],["सः","तौ",""],["सा","ते","ताः"]]};
   const VLIST = {"a":[["कम्पते","kampate","trembles"],["बाधते","bādhate","obstructs, affects"],["भाषते","bhāṣate","speaks"],["लज्जते","lajjate","is shy, feels ashamed"],["सहते","sahate","tolerates, endures"],["यत्नते","yatate","tries, makes effort"],["याचते","yācate","begs, asks"],["श्लाघते","ślāghate","appreciates, praises"],["स्पर्धते","spardhate","competes, strives"],["शङ्कते","śaṅkate","doubts"],["आलोकते","ālokate","looks at, observes"],["शोभते","śobhate","looks good, is pleasing"],["क्षमते","kṣamate","forgives"],["ईक्षते","īkṣate","sees, observes"]],"p":[["लिख्","likh","write"],["गाय्","gāy","sing"],["भुज्","bhuj","serve"],["वद्","vad","speak"],["नय्","nay","lead"],["वस्","vas","stay"],["निन्द्","nind","criticize"],["पठ्","paṭh","read"],["स्मृ","smṛ","remember"],["धाव्","dhāv","run"],["यच्छ्","yacch","to give"],["तिष्ठ्","tiṣṭh","stand"],["पिब्","pib","drink"],["खाद्","khād","eat"],["जीव्","jīv","live"]]};
-  // vocabolario: g = v (verbi) / n (nomi); i = IAST; tr = 1 se la traslitterazione è mia (il Notion ha solo il devanāgarī)
+  // vocabolario: g = v (verbi) / n (nomi); i = IAST; tr = 1 se la traslitterazione è mia (la pagina del corso ha solo il devanāgarī)
   const VOCAB = [{"g":"v","d":"गच्छति","i":"gacchati","m":"Goes","tr":0},{"g":"v","d":"खादति","i":"khādati","m":"Eats","tr":0},{"g":"v","d":"नृत्यति","i":"nṛtyati","m":"Dances","tr":0},{"g":"v","d":"ददाति","i":"dadāti","m":"Gives","tr":0},{"g":"v","d":"आगच्छति","i":"āgacchati","m":"Comes","tr":0},{"g":"v","d":"अस्ति","i":"asti","m":"Is","tr":0},{"g":"v","d":"अस्तु","i":"astu","m":"May there be","tr":0},{"g":"v","d":"वर्णय","i":"varṇaya","m":"Please describe","tr":0},{"g":"n","d":"भ्रातृ","i":"bhrātṛ","m":"brother","tr":0},{"g":"n","d":"दुहितृ","i":"duhitṛ","m":"daughter","tr":0},{"g":"n","d":"लेखनी","i":"lekhanī","m":"pen","tr":0},{"g":"n","d":"मातृ","i":"mātṛ","m":"mother","tr":0},{"g":"n","d":"पितृ","i":"pitṛ","m":"father","tr":0},{"g":"n","d":"पुत्र","i":"putra","m":"son","tr":0},{"g":"n","d":"स्वसृ","i":"svasṛ","m":"sister","tr":0},{"g":"n","d":"वनम्","i":"vanam","m":"forest","tr":1},{"g":"n","d":"फलम्","i":"phalam","m":"fruit","tr":1},{"g":"n","d":"पत्रम्","i":"patram","m":"leaf","tr":1},{"g":"n","d":"पुष्पम्","i":"puṣpam","m":"flower","tr":1},{"g":"n","d":"तोयम् / जलम्","i":"toyam / jalam","m":"water","tr":1},{"g":"n","d":"धनम्","i":"dhanam","m":"wealth","tr":1},{"g":"n","d":"नेत्रम्","i":"netram","m":"eye","tr":1},{"g":"n","d":"कमलम्","i":"kamalam","m":"lotus","tr":1},{"g":"n","d":"मित्रम्","i":"mitram","m":"friend","tr":1},{"g":"n","d":"गोत्रम्","i":"gotram","m":"lineage / dynasty; hill / mountain","tr":1},{"g":"n","d":"सुखम् / दुःखम्","i":"sukham / duḥkham","m":"happiness / suffering","tr":1},{"g":"n","d":"अन्नम्","i":"annam","m":"food","tr":1},{"g":"n","d":"अलंकारः","i":"alaṁkāraḥ","m":"ornamentation / literary embellishment","tr":1},{"g":"n","d":"श्लेषः","i":"śleṣaḥ","m":"wordplay / double meaning / pun","tr":1}];
   const VOC_BY = Object.fromEntries(VOCAB.map(e => [e.i, e]));
   const SI_KINDS = [];   // modulo "Analisi sillabica" disattivato qui: vale quello pubblicato (tipi sl_*)
@@ -3048,12 +3038,6 @@ const MODULES = [
     return topbar(`${t('ch.title')} <span class="dev-s">छन्दः</span>`, t('ch.sub'), 'moduli', t('tab.modules'), chandaNav()) + body;
   }
 
-  // audio di un metro (file in audio/, solo se ce n'è almeno uno); con più registrazioni ognuna ha il suo lettore
-  function audioBlock(m) {
-    const a = m.audio || [];
-    if (!a.length) return '';
-    return `<div class="aud">` + a.map((x, i) => `<audio controls preload="none" src="${esc(x.src)}" aria-label="${esc(t('met.listen') + (a.length > 1 ? ' ' + (i + 1) : ''))}"></audio>`).join('') + `</div>`;
-  }
   function viewMetri() {
     const gOpen = S.openMetre === 'gana';
     const gtab = E.GANA_ORDER.map(n => `<li><span class="gn-n">${n}<span class="dev-s">${E.toDevanagari(n)}</span></span>
@@ -3087,7 +3071,6 @@ const MODULES = [
           ${open ? `<div class="detail">
             <p class="lab">${t('met.laks')}</p>
             <p class="lak">${m.lak.map(esc).join('<br>')}</p>
-            ${audioBlock(m)}
             <p class="lab">${t('met.pattern')}</p>
             <p>${m.pattern ? E.ganaNames(m.pattern).join(' · ') + `<span class="muted"> · ${yatiText(m)}</span>` : esc(ruleOf(m))}</p>
             ${m.pattern ? strip(m) : ''}
@@ -3123,7 +3106,7 @@ const MODULES = [
       ? t('v.srcVeda', { link: `<a class="ext" href="${v.url}" target="_blank" rel="noopener">Vedabase ↗</a>` })
       : v.src === 'web'
         ? t('v.srcWeb', { link: `<a class="ext" href="${v.url}" target="_blank" rel="noopener">${esc(v.site)} ↗</a>` })
-        : t('v.srcNotion');
+        : t('v.srcCourse');
     return `
       <button class="back inline" data-act="close-verse">${BACK}<span class="bl">${t('vs.back', { m: m.name })}</span></button>
       <article class="verse">
@@ -3712,7 +3695,10 @@ const MODULES = [
 
 
   const letterTxt = id => `<span class="dev-s" style="margin:0">${ALPHA.L[id].dev}</span> ${id}`;
-  const nextRow = ex => `<div class="row"><button class="btn btn-p" data-act="next">${lastBtn(ex)}</button></div>`;
+  // Base: dopo un errore, la stessa domanda può tornare a scelta multipla (senza scrivere); "Avanti" resta sempre disponibile
+  const RETRY_KINDS = ['metre', 'schema', 'letter', 'sa_res', 'sa_mat', 'no_case', 'no_num', 'pr_case', 've_end', 've_pada'];
+  const canRetry = q => !!q && !q.retried && RETRY_KINDS.includes(q.kind) && Array.isArray(q.opts) && q.picked !== null && q.picked !== undefined && q.opts[q.picked] !== q.answer;
+  const nextRow = ex => `<div class="row">${canRetry(ex.q) ? `<button class="btn" data-act="retry">${t('x.retry')}</button>` : ''}<button class="btn btn-p" data-act="next">${lastBtn(ex)}</button></div>`;
 
   function viewLetterQ(q, ex) {
     const A = ALPHA.L[q.answer], done = q.picked !== null, d2i = q.mode === 'd2i';
@@ -3958,7 +3944,7 @@ const MODULES = [
   const NUM_DV = ['एकवचनम्', 'द्विवचनम्', 'बहुवचनम्'];
   // casi e numeri: il nome sanscrito è quello principale, quello italiano resta piccolo accanto (v1.3.6).
   // caseN/numN = testo semplice (elenchi, ricerca); caseH/numH = HTML con l'italiano in piccolo.
-  // Le persone dei verbi restano 1ª/2ª/3ª: il Notion non dà i nomi sanscriti.
+  // Le persone dei verbi restano 1ª/2ª/3ª: la pagina del corso non dà i nomi sanscriti.
   const itSm = s => `<span class="np-it">${s}</span>`;
   const caseN = c => CASE_SK[c], numN = n => NUM_SK[n], perN = p => t('pe.' + p);
   const lc = x => String(x).toLowerCase();
@@ -3984,7 +3970,7 @@ const MODULES = [
   const uniqCell = (P, c, n) => P.ok(c, n) && dupCount(P, P.txt(c, n)) === 1;
   const rowOk = (P, c) => [0, 1, 2].every(n => P.ok(c, n));
   const TAB_N = { nomi: 4, pronomi: 4, verbi: 3 };   // celle da completare nelle tabelle
-  const tabOkP = P => P.id !== 'vanam';              // vanam ha celle ancora aperte sul Notion: niente tabella completa
+  const tabOkP = P => P.id !== 'vanam';              // vanam ha celle ancora aperte nella pagina del corso: niente tabella completa
   const verbOf = id => VERBS.find(v => v.id === id);
   const devMapOf = (P, texts) => { const m = {}; texts.forEach(s => { for (let c = 0; c < P.nc; c++) for (let n = 0; n < 3; n++) if (P.txt(c, n) === s && P.dv(c, n)) m[s] = P.dv(c, n); }); return m; };
 
@@ -4013,7 +3999,7 @@ const MODULES = [
 
   // ---- verbi: pronomi della pagina Verbs ----
   const pronV = (id, ps, nb) => (id === 'path' && ps === 2 && nb === 0 ? 'sa(ḥ)' : PRON_V.i[ps][nb]);
-  const pronOpen = (ps, nb) => ps === 2 && nb === 2;   // 3ª maschile plurale: cella confusa sul Notion
+  const pronOpen = (ps, nb) => ps === 2 && nb === 2;   // 3ª maschile plurale: cella confusa nella pagina del corso
   // parapada o ātmapada: forme, radici e desinenze elencate nella pagina Verbs
   const PADA = (function () {
     const a = [], seen = new Set();
@@ -4770,8 +4756,10 @@ const MODULES = [
   }
   function recapHtml(ex) {
     const ks = ex.recap ? Object.keys(ex.recap).map(Number).sort((a, b) => a - b) : [];
-    if (!ks.length) return '';
-    return `<h2 class="h2">${tn('rc.title', ks.length)}</h2>` + ks.slice(0, 20).map(k => `<section class="rc-it" aria-label="${esc(t('rc.item', { n: k }))}">${ex.recap[k]}</section>`).join('');
+    const rec = Object.keys(store.weak || {}).filter(k => store.weak[k] >= 3).sort((a, b) => store.weak[b] - store.weak[a]).slice(0, 3);
+    const recHtml = rec.length ? `<section class="rc-rec"><p class="note">${rec.map(k => esc(t('rc.recurring', { x: weakText(k) || k, n: store.weak[k] }))).join('<br>')}</p><div class="row"><button class="btn" data-act="review-start">${t('rc.review')}</button></div></section>` : '';
+    if (!ks.length) return recHtml;
+    return recHtml + `<h2 class="h2">${tn('rc.title', ks.length)}</h2>` + ks.slice(0, 20).map(k => `<section class="rc-it" aria-label="${esc(t('rc.item', { n: k }))}">${ex.recap[k]}</section>`).join('');
   }
   function tyFocus() {
     const q = S.ex && S.ex.q;
@@ -4796,47 +4784,30 @@ const MODULES = [
     43: ['When a-dvaya is followed by i-dvaya, it joins with i-dvaya and becomes e.', 'Quando ad a-dvaya segue i-dvaya, si unisce a i-dvaya e diventa e.'],
     44: ['When a-dvaya is followed by u-dvaya, it joins with u-dvaya and becomes o.', 'Quando ad a-dvaya segue u-dvaya, si unisce a u-dvaya e diventa o.'],
     45: ['When a-dvaya is followed by ṛ-dvaya, it joins with ṛ-dvaya and becomes ar.', 'Quando ad a-dvaya segue ṛ-dvaya, si unisce a ṛ-dvaya e diventa ar.'],
-    46: ['Ṛ-dvaya and a-dvaya only optionally undergo sandhi when ṛ-rāma follows. And, as a further option, they can become vāmana (but only if sandhi is not done).', 'Ṛ-dvaya e a-dvaya fanno sandhi solo in modo facoltativo quando segue ṛ-rāma. E, come ulteriore opzione, possono diventare vāmana (ma solo se il sandhi non viene fatto).'],
-    47: ['When a-dvaya is followed by ḷ-dvaya, it joins with ḷ-dvaya and becomes al.', 'Quando ad a-dvaya segue ḷ-dvaya, si unisce a ḷ-dvaya e diventa al.'],
     48: ['When a-dvaya is followed by e-dvaya, it joins with e-dvaya and becomes ai.', 'Quando ad a-dvaya segue e-dvaya, si unisce a e-dvaya e diventa ai.'],
     49: ['When a-dvaya is followed by o-dvaya, it joins with o-dvaya and becomes au.', 'Quando ad a-dvaya segue o-dvaya, si unisce a o-dvaya e diventa au.'],
     50: ['I-dvaya becomes y when followed by a sarveśvara.', 'I-dvaya diventa y quando segue un sarveśvara.'],
     51: ['U-dvaya becomes v when followed by a sarveśvara.', 'U-dvaya diventa v quando segue un sarveśvara.'],
     52: ['Ṛ-dvaya becomes r when followed by a sarveśvara.', 'Ṛ-dvaya diventa r quando segue un sarveśvara.'],
-    53: ['When a sarveśvara follows ḷ-dvaya, ḷ-dvaya becomes l.', 'Quando un sarveśvara segue ḷ-dvaya, ḷ-dvaya diventa l.'],
     54: ['When e is followed by a sarveśvara, it becomes ay, and when ai is followed by a sarveśvara, it becomes āy.', 'Quando e è seguita da un sarveśvara diventa ay, e quando ai è seguita da un sarveśvara diventa āy.'],
     55: ['When o is followed by a sarveśvara, it becomes av, and when au is followed by a sarveśvara, it becomes āv.', 'Quando o è seguita da un sarveśvara diventa av, e quando au è seguita da un sarveśvara diventa āv.'],
     56: ['A-rāma is deleted when it comes after an e or o that is at the end of a viṣṇupada.', 'A-rāma viene eliminata quando viene dopo una e o una o che sta alla fine di un viṣṇupada.'],
     57: ['The y and v of ay, āy, av, and āv are optionally deleted when they are at the end of a viṣṇupada.', 'La y e la v di ay, āy, av e āv vengono eliminate in modo facoltativo quando stanno alla fine di un viṣṇupada.'],
     58: ['Words that have lost their y or v do not undergo further sandhi.', 'Le parole che hanno perso la y o la v non subiscono ulteriore sandhi.'],
-    59: ['Avyayas (indeclinable words) that end in o-rāma or that are anantas do not undergo sandhi when a sarveśvara follows.', 'Gli avyaya (parole indeclinabili) che finiscono in o-rāma o che sono ananta non subiscono sandhi quando segue un sarveśvara.'],
-    60: ['An ī, ū, or e that belongs to dvi-vacana does not undergo sandhi when a sarveśvara follows. The maṇīvādis are an exception to this rule.', 'Una ī, ū o e che appartiene al dvi-vacana non subisce sandhi quando segue un sarveśvara. I maṇīvādi sono un’eccezione a questa regola.'],
     61: ['A viṣṇudāsa at the end of a viṣṇupada becomes a harigadā, but a viṣṇudāsa that is not at the end of a viṣṇupada only becomes a harigadā if a harighoṣa follows.', 'Un viṣṇudāsa alla fine di un viṣṇupada diventa harigadā; un viṣṇudāsa che non sta alla fine di un viṣṇupada diventa harigadā solo se segue un harighoṣa.'],
     62: ['A viṣṇudāsa at the end of a viṣṇupada optionally becomes a hariveṇu when a hariveṇu follows.', 'Un viṣṇudāsa alla fine di un viṣṇupada diventa in modo facoltativo hariveṇu quando segue un hariveṇu.'],
     63: ['A viṣṇudāsa becomes a harikamala when any yādava follows.', 'Un viṣṇudāsa diventa harikamala quando segue un qualsiasi yādava.'],
-    64: ['Śa-rāma that comes after a viṣṇudāsa optionally becomes cha-rāma.', 'Śa-rāma che viene dopo un viṣṇudāsa diventa in modo facoltativo cha-rāma.'],
     65: ['Ha-rāma that comes after a viṣṇudāsa optionally becomes a harighoṣa.', 'Ha-rāma che viene dopo un viṣṇudāsa diventa in modo facoltativo harighoṣa.'],
     66: ['Da-rāma and ta-rāma always change to the following varṇa when la-rāma, ca-varga, or ṭa-varga follows.', 'Da-rāma e ta-rāma si trasformano sempre nel varṇa che segue quando segue la-rāma, ca-varga o ṭa-varga.'],
-    67: ['Ta-rāma becomes ca-rāma when śa-rāma follows.', 'Ta-rāma diventa ca-rāma quando segue śa-rāma.'],
-    68: ['Na-rāma at the end of a viṣṇupada becomes śa-rāma when ca-rāma or cha-rāma follows, ṣa-rāma when ṭa-rāma or ṭha-rāma follows, and sa-rāma when ta-rāma or tha-rāma follows. And that śa-rāma, ṣa-rāma, or sa-rāma is preceded either by a viṣṇucakra or a viṣṇucāpa.', 'Na-rāma alla fine di un viṣṇupada diventa śa-rāma quando segue ca-rāma o cha-rāma, ṣa-rāma quando segue ṭa-rāma o ṭha-rāma, e sa-rāma quando segue ta-rāma o tha-rāma. E quella śa-rāma, ṣa-rāma o sa-rāma è preceduta o da un viṣṇucakra o da un viṣṇucāpa.'],
-    69: ['Na-rāma at the end of a viṣṇupada becomes la-rāma when la-rāma follows.', 'Na-rāma alla fine di un viṣṇupada diventa la-rāma quando segue la-rāma.'],
-    70: ['Na-rāma at the end of a viṣṇupada becomes ña-rāma when ja-rāma, jha-rāma, ña-rāma, or śa-rāma follows.', 'Na-rāma alla fine di un viṣṇupada diventa ña-rāma quando segue ja-rāma, jha-rāma, ña-rāma o śa-rāma.'],
-    71: ['When śa-rāma follows, na-rāma at the end of a viṣṇupada optionally becomes ña-rāma followed by ca-rāma. [This means it optionally becomes ñc.]', 'Quando segue śa-rāma, na-rāma alla fine di un viṣṇupada diventa in modo facoltativo ña-rāma seguita da ca-rāma. [Cioè diventa facoltativamente ñc.]'],
     72: ['Ma-rāma at the end of a viṣṇupada becomes viṣṇucakra when a viṣṇujana follows.', 'Ma-rāma alla fine di un viṣṇupada diventa viṣṇucakra quando segue un viṣṇujana.'],
-    73: ['Viṣṇucakra becomes a hariveṇu of the same varga as the following varṇa when a viṣṇuvarga follows. But this is optional for a viṣṇucakra situated at the end of a viṣṇupada.', 'Il viṣṇucakra diventa un hariveṇu dello stesso varga del varṇa che segue quando segue un viṣṇuvarga. Ma questo è facoltativo per un viṣṇucakra che si trova alla fine di un viṣṇupada.'],
-    74: ['Cha-rāma is reduplicated when it comes after any sarveśvara.', 'Cha-rāma viene raddoppiata quando viene dopo un qualsiasi sarveśvara.'],
-    75: ['Cha-rāma is optionally reduplicated when it comes after a trivikrama situated at the end of a viṣṇupada.', 'Cha-rāma viene raddoppiata in modo facoltativo quando viene dopo un trivikrama che si trova alla fine di un viṣṇupada.'],
-    76: ['Ṅa-rāma, ṇa-rāma, and na-rāma, situated at the end of a viṣṇupada, are reduplicated when they come after a vāmana and a sarveśvara follows.', 'Ṅa-rāma, ṇa-rāma e na-rāma, alla fine di un viṣṇupada, vengono raddoppiate quando vengono dopo un vāmana e segue un sarveśvara.'],
-    77: ['A viṣṇujana that comes after ra-rāma can optionally be reduplicated when a viṣṇujana follows. And when a sarveśvara follows, a viṣṇujana, except a harigotra, that comes after ra-rāma can also optionally be reduplicated.', 'Un viṣṇujana che viene dopo ra-rāma può essere raddoppiato in modo facoltativo quando segue un viṣṇujana. E quando segue un sarveśvara, un viṣṇujana, tranne un harigotra, che viene dopo ra-rāma può anch’esso essere raddoppiato in modo facoltativo.'],
-    78: ['A viṣṇudāsa that comes after a viṣṇujana optionally disappears when a viṣṇudāsa of the same varga follows.', 'Un viṣṇudāsa che viene dopo un viṣṇujana scompare in modo facoltativo quando segue un viṣṇudāsa dello stesso varga.'],
     79: ['Viṣṇusarga becomes śa-rāma when ca-rāma or cha-rāma follows, ṣa-rāma when ṭa-rāma or ṭha-rāma follows, and sa-rāma when ta-rāma or tha-rāma follows.', 'Il viṣṇusarga diventa śa-rāma quando segue ca-rāma o cha-rāma, ṣa-rāma quando segue ṭa-rāma o ṭha-rāma, e sa-rāma quando segue ta-rāma o tha-rāma.'],
     80: ['A viṣṇusarga that comes after a-rāma always becomes u-rāma when a-rāma or a gopāla follows.', 'Un viṣṇusarga che viene dopo a-rāma diventa sempre u-rāma quando segue a-rāma o un gopāla.'],
     81: ['A viṣṇusarga that comes after a-dvaya, bho, bhago, or agho is deleted when a sarveśvara or gopāla follows. But when a sarveśvara follows, it can also become ya-rāma. When the viṣṇusarga is deleted, there is no further sandhi.', 'Un viṣṇusarga che viene dopo a-dvaya, bho, bhago o agho viene eliminato quando segue un sarveśvara o un gopāla. Ma quando segue un sarveśvara può anche diventare ya-rāma. Quando il viṣṇusarga viene eliminato, non c’è ulteriore sandhi.'],
     82: ['A viṣṇusarga coming after eṣa or sa is deleted when a viṣṇujana follows.', 'Un viṣṇusarga che viene dopo eṣa o sa viene eliminato quando segue un viṣṇujana.'],
     83: ['After an īśvara, viṣṇusarga becomes ra-rāma when a sarveśvara or gopāla follows.', 'Dopo un īśvara, il viṣṇusarga diventa ra-rāma quando segue un sarveśvara o un gopāla.']
   };
-  // formule che il libro dà solo a parole (nelle formule del Notion mancano): mostrate come testo
-  const SUT_FORM = { 47: ['a-dvaya + ḷ-dvaya = al'], 53: ['ḷ-dvaya + sarveśvara → l'] };
+  // formule che il libro dà solo a parole (nelle formule della pagina del corso mancano): mostrate come testo
+  const SUT_FORM = {};
 
   function viewSandhiRegole() {
     const left = c => c.A.join(' / ') + ' + ' + (c.mode === 'fuse' ? c.B.join(' / ') : t('sa.sarv'));
@@ -4854,9 +4825,9 @@ const MODULES = [
     };
     // le tre sezioni del libro (indice del capitolo): Sarveśvara-sandhi, Viṣṇujana-sandhi, Viṣṇusarga-sandhi
     const SEC = [[42, 60, 'sa.sec1'], [61, 78, 'sa.sec2'], [79, 83, 'sa.sec3']];
-    const sut = SEC.map(([a, b, k]) => `<section class="sa-sec card" aria-label="${esc(t(k))}">
-        <header class="sa-sh"><span class="sa-shn"><b>${t(k)}</b><span>${t(k + 'd')}</span></span><i>${a}–${b}</i></header>
-        <ul class="sa-ul sa-sl">${SANDHI.ST.filter(x => x.n >= a && x.n <= b).map(row).join('')}</ul></section>`).join('');
+    const sut = SEC.map(([a, b, k]) => { const st = SANDHI.ST.filter(x => x.n >= a && x.n <= b); if (!st.length) return ''; return `<section class="sa-sec card" aria-label="${esc(t(k))}">
+        <header class="sa-sh"><span class="sa-shn"><b>${t(k)}</b><span>${t(k + 'd')}</span></span><i>${st[0].n}–${st[st.length - 1].n}</i></header>
+        <ul class="sa-ul sa-sl">${st.map(row).join('')}</ul></section>`; }).join('');
     return `<p class="intro">${t('sa.intro')}</p>
       ${sut}
       <p class="note">${t('sa.fnote')}</p>
@@ -5108,7 +5079,7 @@ const MODULES = [
 
   // ---------- Cerca ----------
   // indice di tutto ciò che si studia: sūtra (con formule, spiegazioni ed esempi), metri e gaṇa, versi, vocabolario, nomi, pronomi, verbi.
-  // Il confronto ignora accenti, maiuscole, spazi e trattini (krsna trova kṛṣṇa). Le forme segnate come punto aperto del Notion non entrano.
+  // Il confronto ignora accenti, maiuscole, spazi e trattini (krsna trova kṛṣṇa). Le forme segnate come punto aperto del corso non entrano.
   const nz = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[\s\-’'ʼ]/g, '');
   let SIDX = null;
   // grafia all'inglese come ripiego: krishna → krsna, bhyaam → bhyam
@@ -5167,7 +5138,7 @@ const MODULES = [
     E.METRES.forEach(m => add('metre', m.id, m.name + ' · ' + m.dev, t('met.sylls', { n: m.n }) + ' · ' + schemaOf(m), m.name + ' ' + m.dev + ' ' + m.lak.join(' ')));
     VERSES.forEach(v => add('verse', v.id, v.ref, v.lines[0], v.ref + ' ' + v.lines.join(' ') + ' ' + v.lines.map(l => E.toDevanagari(l)).join(' ')));
     VOCAB.forEach(w => add('vocab', w.i, w.i + ' · ' + w.d, w.m, w.i + ' ' + w.d + ' ' + w.m));
-    // paradigmi (solo nome e classe) e, a parte, ogni forma delle tabelle con le sue caselle. Le forme segnate come punto aperto del Notion non entrano.
+    // paradigmi (solo nome e classe) e, a parte, ogni forma delle tabelle con le sue caselle. Le forme segnate come punto aperto del corso non entrano.
     NOUNS.filter(n => !n.hid).forEach(n => add('nomi', n.id, n.name + ' · ' + n.dev, n.cls || '', n.name + ' ' + n.dev + ' ' + n.cls + ' ' + n.id));
     PRONS.forEach(p => add('pronomi', p.id, p.name + ' · ' + p.dev, '', p.name + ' ' + p.dev + ' ' + p.id));
     VERBS.forEach(v => add('verbi', v.id, v.name + ' · ' + v.dev, v.mean, v.name + ' ' + v.dev + ' ' + v.mean + ' ' + v.id));
@@ -5311,11 +5282,50 @@ const MODULES = [
     Object.keys(S.tp).forEach(k => { if (!seen[k]) delete S.tp[k]; });
   }
 
+  // aggiorna la pagina sul posto invece di riscriverla: le transizioni CSS partono, il fuoco, lo scorrimento e i campi restano
+  function morphAttrs(a, b) {
+    const keepStyle = a.hasAttribute('data-scrub');   // lo script vi scrive --i: non va cancellato
+    Array.from(a.attributes).forEach(at => {
+      if (!b.hasAttribute(at.name) && !(keepStyle && at.name === 'style')) a.removeAttribute(at.name);
+    });
+    Array.from(b.attributes).forEach(at => {
+      if (keepStyle && at.name === 'style') return;
+      if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    });
+  }
+  function morphNode(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return false;
+    if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return true; }
+    if (a.nodeType !== 1) return false;
+    morphAttrs(a, b);
+    if (a.nodeName === 'INPUT') return true;
+    if (a.nodeName === 'TEXTAREA') { if (a.value !== b.textContent) a.value = b.textContent; return true; }
+    morphKids(a, b);
+    return true;
+  }
+  function morphKids(a, b) {
+    const bk = Array.from(b.childNodes);
+    bk.forEach((nb, i) => {
+      const ak = a.childNodes[i];
+      if (!ak) a.appendChild(document.importNode(nb, true));
+      else if (!morphNode(ak, nb)) a.replaceChild(document.importNode(nb, true), ak);
+    });
+    while (a.childNodes.length > bk.length) a.removeChild(a.lastChild);
+  }
+  function morphInto(root, html) {
+    try {
+      const box = document.createElement(root.nodeName);   // stesso contesto di app.innerHTML
+      box.innerHTML = html;
+      morphKids(root, box);
+      return true;
+    } catch (e) { return false; }
+  }
   function draw(top) {
     noteDaily();
     const y = window.scrollY, dir = S.dir;
     S.dir = 0; S.still = !top;
-    app.innerHTML = `<div class="pg${dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '');
+    const html = `<div class="pg${dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '');
+    if (top || !morphInto(app, html)) app.innerHTML = html;   // stessa schermata: aggiornamento sul posto; cambio schermata o errore: riscrittura completa
     initThumbs();
     const on = app.querySelector('.np-b.on');
     if (on) { const sel = on.parentElement; sel.scrollLeft += on.getBoundingClientRect().left - sel.getBoundingClientRect().left - (sel.clientWidth - on.offsetWidth) / 2; }
@@ -5544,7 +5554,7 @@ const MODULES = [
       if (q.picked !== null) return;
       q.picked = +d.i;
       const right = q.opts[q.picked] === q.answer;
-      if (right) { S.ex.score++; noteRight(q); }
+      if (right) { if (!q.retried) S.ex.score++; noteRight(q); }
       else {
         let wk;
         if (q.kind === 'yati') wk = 'yati:' + verseById(q.vid).metre;
@@ -5558,9 +5568,9 @@ const MODULES = [
         else if (SANDHI_KINDS.includes(q.kind)) wk = 'sutra:' + (q.kind === 'sa_res' ? SANDHI.CLS[q.ci].s : SANDHI.EB[q.xi].s);
         else if (NEWK.includes(q.kind)) wk = null;
         else wk = 'gana:' + q.answer;
-        noteWrong(q, NEWK.includes(q.kind) ? newWeak(q) : [wk]);
+        if (!q.retried) noteWrong(q, NEWK.includes(q.kind) ? newWeak(q) : [wk]);
       }
-      addResult(q.kind, right); S.ex.log.push({ kind: q.kind, ok: right });
+      if (!q.retried) { addResult(q.kind, right); S.ex.log.push({ kind: q.kind, ok: right }); }
       draw(false);
     },
     gcell(d) {
@@ -5617,6 +5627,7 @@ const MODULES = [
       addResult(q.kind, all); S.ex.log.push({ kind: q.kind, ok: all });
       draw(false);
     },
+    retry() { const q = S.ex.q; S.ex.q = Object.assign({}, q, { picked: null, checked: false, retried: true }); S.dir = 1; draw(true); },
     next() { nextQ(); S.dir = 1; draw(true); },
     'code-copy'() {
       S.code = makeCode(); S.restore = false;
@@ -5735,6 +5746,9 @@ const MODULES = [
       scr.moved = true; scr.el.classList.add('drag');
       try { scr.el.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
     }
+    const tnow = performance.now();   // velocità del dito (media mobile), per la spinta al rilascio
+    if (scr.tp) { const dt = tnow - scr.tp; if (dt > 0) scr.vx = 0.8 * (scr.vx || 0) + 0.2 * ((e.clientX - scr.px) / dt * 1000); }
+    scr.tp = tnow; scr.px = e.clientX;
     scr.f = scrubPos(scr.el, e.clientX);
     scr.el.style.setProperty('--i', scr.f.toFixed(3));
     syncOn(scr.el, Math.round(scr.f));
@@ -5745,7 +5759,10 @@ const MODULES = [
     if (!s.moved) return;
     s.el.classList.remove('drag');
     noClickUntil = Date.now() + 120;
-    const cur = +s.el.dataset.i, k = cancel ? cur : Math.round(s.f);
+    const cur = +s.el.dataset.i;
+    // l'indicatore si ferma dove lo porterebbe la spinta del dito (decelerazione 0.99); se il dito era fermo, dove lo si lascia
+    const vx = performance.now() - (s.tp || 0) > 80 ? 0 : (s.vx || 0);
+    const k = cancel ? cur : Math.round(scrubPos(s.el, e.clientX + (vx / 1000) * 0.99 / 0.01));
     const btn = s.el.querySelectorAll('[data-act]')[k];
     if (k === cur || !btn) { s.el.style.setProperty('--i', cur); syncOn(s.el, cur); return; }
     S.tp[s.el.dataset.scrub] = s.f;       // la nuova barra parte da dove si è lasciato l'indicatore
@@ -5790,7 +5807,7 @@ const MODULES = [
     if (i < 0 || i >= ids.length) return;
     ACT.nsel({ mod, id: ids[i] });
     const c = app.querySelector('[data-pswipe]');
-    if (c) c.classList.add(dir > 0 ? 'ps-f' : 'ps-b');
+    if (c) { c.classList.remove('ps-f', 'ps-b'); void c.offsetWidth; c.classList.add(dir > 0 ? 'ps-f' : 'ps-b'); }
   }
   document.addEventListener('touchstart', e => {
     if (e.touches.length !== 1) { tch = null; return; }
@@ -6005,7 +6022,8 @@ const MODULES = [
       }
       if (t0.dir !== 'v') { t0 = null; return; }
       if (e.cancelable) e.preventDefault();
-      pull = Math.min(MAXPULL, Math.max(0, dy) * 0.55);
+      const d0 = Math.max(0, dy);   // resistenza progressiva: più si tira, meno la pillola segue
+      pull = Math.min(MAXPULL, (d0 * 104) / (130 + 0.8 * d0));
       const isArmed = pull >= THRESH;
       if (!shown || isArmed !== armed) {
         clearTimeout(hideT);
