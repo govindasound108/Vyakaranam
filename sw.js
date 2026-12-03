@@ -1,11 +1,11 @@
 /* Harināmāmṛta-vyākaraṇam — service worker: tutto in cache al primo avvio, poi funziona senza rete.
    Il numero di VERSION segue quello dell'app (window.VR_N in index.html): lo aggiorna tools/sync-sw-version.py. */
-const VERSION = "vyakaranam-v67";
+const VERSION = "vyakaranam-v68";
 /* Indispensabile: senza questo file l'app non può aprirsi offline. Se non si scarica (anche dopo i nuovi tentativi)
    l'installazione si ferma e riparte alla prossima apertura con la rete. */
 const REQUIRED = ["index.html"];
 /* Facoltativi: non devono mai bloccare l'installazione. Se ne manca qualcuno, si salva da solo alla prima richiesta. */
-const OPTIONAL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "audio/shikharini-lakshana.m4a"];
+const OPTIONAL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "audio/shikharini-lakshana.m4a", "audio/sragvini.m4a", "audio/totakam-1.m4a", "audio/totakam-2.m4a", "audio/totakam-3.m4a"];
 /* Deve essere identico al link dei font in index.html */
 const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Devanagari:wght@400;600&display=swap";
 /* Su github.io tutte le app dello stesso account condividono lo stesso archivio: qui si toccano solo le cache "vyakaranam-". */
