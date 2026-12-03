@@ -13,7 +13,12 @@
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=62;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=67;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.6.7 (67): tornati i colori della 1.6.3 (indaco, ambra originale, aloni, titolo dorato); restano le novità della 1.6.6 -->
+<!-- v1.6.6 (66): il cronometro si ferma sulla correzione e a schermo spento (non nell’esame), i record di velocità ripartono; i minuti contano anche la lettura di regole e correzioni; in Home domande, test e percentuale di oggi con il dettaglio degli ultimi 7 giorni; frasi a rotazione a giornata vuota -->
+<!-- v1.6.5 (65): torna l’accento ambra (luminoso, tinta piatta) al posto del turchese; restano fondo chiaro, testo bruno e i segni di spunta e croce -->
+<!-- v1.6.4 (64): nuova palette (fondo chiaro, testo bruno, accento turchese; Notte in grafite con turchese chiaro); segni di spunta e croce accanto ai colori di giusto e sbagliato -->
+<!-- v1.6.3 (63): tra una domanda e l'altra si muove solo la scheda dell'esercizio, piano e senza sovrapposizioni; titolo, progressi e barra restano fermi -->
 <!-- v1.6.2 (62): tra una domanda e l'altra la nuova pagina arriva da destra con uno scorrimento morbido (la vecchia esce verso sinistra); con «Riduci movimento» resta una dissolvenza -->
 <!-- v1.6.1 (61): risultato rifatto («3 su 15» con la percentuale, frasetta di confronto con le volte prima, righe piccole per argomento, tasti «Un altro test» e «Ripassa gli errori»); record di velocità per tipo di sessione (solo con almeno il 70% di giuste, non per i test ripresi dopo una pausa); «Avanti» fisso in fondo allo schermo quando la spiegazione è lunga -->
 <!-- v1.6.0 (60): dopo un errore, sotto «Avanti», il tasto «Rivedi» apre un foglio con la tabella intera (forma in evidenza), il sūtra con gli esempi, le regole delle sillabe o la tabella delle lettere; compare anche nel riepilogo degli errori -->
@@ -418,6 +423,9 @@ tr:last-child td { border-bottom: 0; }
 .ring-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .ring-c b { font: 600 50px/1 var(--f-serif); font-variant-numeric: tabular-nums; }
 .ring-c span { font: 500 13px var(--f-ui); color: var(--soft); margin-top: 4px; }
+.dayline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 4px; padding: 6px 8px; border: 0; background: none; cursor: pointer; color: var(--ink); font: 600 14px/1.35 var(--f-ui); font-variant-numeric: tabular-nums; text-align: center; }
+.dayline svg { width: 12px; height: 12px; flex: none; color: var(--soft); }
+.better { margin: 2px 0 0; font: 600 13px var(--f-ui); color: var(--accent); text-align: center; }
 .nudge { margin: 6px 0 0; font: italic 400 15px var(--f-serif); color: var(--soft); text-align: center; }
 .dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
 .dot-c { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 36px; }
@@ -645,17 +653,11 @@ html.bars-off .nav.seg-nav .modbar { transform: none; opacity: 1; }
 /* --- scorrimento tra le schede: la nuova pagina entra dal lato verso cui si va --- */
 .sl-f { animation: slideF .26s cubic-bezier(.2, .8, .2, 1) backwards; }
 .sl-b { animation: slideB .26s cubic-bezier(.2, .8, .2, 1) backwards; }
-/* tra una domanda e l'altra (come entrare in una chat): la nuova arriva da destra, la vecchia esce piano verso sinistra; indietro è il contrario */
-.pg.push-f { animation: exF .38s cubic-bezier(.22, .9, .3, 1) backwards; }
-.pg.push-b { animation: exB .38s cubic-bezier(.22, .9, .3, 1) backwards; }
-@keyframes exF { from { opacity: 0; transform: translateX(72px); } }
-@keyframes exB { from { opacity: 0; transform: translateX(-72px); } }
-.pg-gh { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
-.pg-gh > .pg { position: absolute; margin: 0; }
-.pg-gh.gh-f { animation: ghF .22s cubic-bezier(.4, 0, .6, 1) forwards; }
-.pg-gh.gh-b { animation: ghB .22s cubic-bezier(.4, 0, .6, 1) forwards; }
-@keyframes ghF { to { opacity: 0; transform: translateX(-56px); } }
-@keyframes ghB { to { opacity: 0; transform: translateX(56px); } }
+/* tra una domanda e l'altra: titolo, progressi e barra restano fermi; si muove solo la scheda con l'esercizio, piano, entrando da destra (indietro: da sinistra) */
+.pg.push-f .panel.q { animation: exF .42s cubic-bezier(.25, .8, .3, 1) backwards; }
+.pg.push-b .panel.q { animation: exB .42s cubic-bezier(.25, .8, .3, 1) backwards; }
+@keyframes exF { from { opacity: 0; transform: translateX(34px); } }
+@keyframes exB { from { opacity: 0; transform: translateX(-34px); } }
 @keyframes slideF { from { opacity: 0; transform: translateX(14px); } }
 @keyframes slideB { from { opacity: 0; transform: translateX(-14px); } }
 
@@ -897,8 +899,7 @@ button.si-s:active { transform: scale(.95); }
 /* movimento ridotto: niente scorrimenti né scale, ma i cambi di colore e una dissolvenza breve restano */
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: background-color .2s ease, color .2s ease, opacity .2s ease, box-shadow .2s ease, border-color .2s ease !important; }
-  .sl-f, .sl-b, .ps-f, .ps-b, .pg.push-f, .pg.push-b { animation: vr-fade .2s ease backwards !important; }
-  .pg-gh { display: none; }
+  .sl-f, .sl-b, .ps-f, .ps-b, .pg.push-f .panel.q, .pg.push-b .panel.q { animation: vr-fade .2s ease backwards !important; }
 }
 </style>
 <div id="app"></div>
@@ -1271,7 +1272,9 @@ const I18N = {
     'home.ringAria': 'Study today: {m} min. Tap to see your goal.',
     'home.ringOf': 'of {g} min', 'home.ringToday': 'min · today',
     'home.weekAria.one': 'This week you studied {n} day', 'home.weekAria.other': 'This week you studied {n} days',
-    'nudge.done': 'Done for today.', 'nudge.zero': 'Whenever you like.', 'nudge.almost': 'Almost there.', 'nudge.some': 'Good start.',
+    'day.q.one': '{n} question', 'day.q.other': '{n} questions', 'day.t.one': '{n} test', 'day.t.other': '{n} tests', 'day.pct': '{p}% correct', 'day.better': 'Better than your average this week',
+    'w7.title': 'Last 7 days', 'w7.tests': 'Tests finished', 'w7.mods': 'By module', 'w7.partial': 'Tests and the module breakdown are counted from this version on.',
+    'nudge.done': 'Done for today.', 'nudge.zero': ['A sip of nectar today.', 'Dive in: ten questions are enough.', 'One more flower for the garland.', 'No small step is ever lost.', 'Enthusiasm, confidence, patience.', 'Utsāha! Let’s begin.'], 'nudge.almost': 'Almost there.', 'nudge.some': 'Good start.',
     'home.continue': 'Continue', 'home.start': 'Start', 'home.startSub': 'Chandaḥ · Scan the pāda',
     'review.n.one': '{n} question to review', 'review.n.other': '{n} questions to review', 'review.none': 'No questions to review',
     'review.nextTomorrow': 'None for today · the next one tomorrow', 'review.nextDays': 'None for today · the next one in {d} days',
@@ -1300,7 +1303,7 @@ const I18N = {
 
     'prog.sub': 'Only on this device', 'prog.goal': 'Daily goal', 'prog.minus': 'Minus 5 minutes', 'prog.plus': 'Plus 5 minutes',
     'prog.perDay': 'minutes a day',
-    'prog.goalNote': 'From 5 minutes to an hour, in steps of 5. Time counts only while you do exercises or tests, and stops if you don’t touch anything.',
+    'prog.goalNote': 'From 5 minutes to an hour, in steps of 5. Time counts during exercises and tests and while you read rules and corrections; it stops after a minute and a half without touching or scrolling.',
     'prog.week': 'Last seven days', 'prog.minWeek': 'Minutes this week', 'prog.questions': 'Questions', 'prog.correct': 'Correct answers',
     'prog.perEx': 'By module', 'prog.avg': 'Daily average', 'prog.min': 'min', 'prog.weakNote': 'Share of all your mistakes.', 'review.title': 'Review mistakes', 'review.rowN.one': '{n} question you got wrong', 'review.rowN.other': '{n} questions you got wrong', 'review.rowNone': 'No mistakes to review yet', 'kind.review': 'Review mistakes', 'prog.weak': 'Weak points', 'prog.weakNone': 'No data yet: it appears after the first mistakes.',
     'rule.R1': 'Naturally long vowel (R1)', 'rule.R2': 'Short vowel before a conjunct (R2)',
@@ -1479,7 +1482,9 @@ const I18N = {
     'home.ringAria': 'Studio di oggi: {m} minuti. Tocca per vedere l\'obiettivo.',
     'home.ringOf': 'di {g} min', 'home.ringToday': 'min · oggi',
     'home.weekAria.one': 'Questa settimana hai studiato {n} giorno', 'home.weekAria.other': 'Questa settimana hai studiato {n} giorni',
-    'nudge.done': 'Fatto per oggi.', 'nudge.zero': 'Quando vuoi.', 'nudge.almost': 'Ci sei quasi.', 'nudge.some': 'Buon inizio.',
+    'day.q.one': '{n} domanda', 'day.q.other': '{n} domande', 'day.t.one': '{n} test', 'day.t.other': '{n} test', 'day.pct': '{p}% giuste', 'day.better': 'Meglio della tua media della settimana',
+    'w7.title': 'Ultimi 7 giorni', 'w7.tests': 'Test finiti', 'w7.mods': 'Per modulo', 'w7.partial': 'I test e il dettaglio per modulo si contano da questa versione.',
+    'nudge.done': 'Fatto per oggi.', 'nudge.zero': ['Un sorso di nettare, oggi.', 'Immergiti: bastano dieci domande.', 'Un altro fiore per la ghirlanda.', 'Nessun piccolo passo va perduto.', 'Entusiasmo, fiducia, pazienza.', 'Utsāha! Si comincia.'], 'nudge.almost': 'Ci sei quasi.', 'nudge.some': 'Buon inizio.',
     'home.continue': 'Continua', 'home.start': 'Comincia', 'home.startSub': 'Chandaḥ · Scandisci il pāda',
     'review.n.one': '{n} domanda da rivedere', 'review.n.other': '{n} domande da rivedere', 'review.none': 'Nessuna domanda da rivedere',
     'review.nextTomorrow': 'Nessuna per oggi · la prossima domani', 'review.nextDays': 'Nessuna per oggi · la prossima tra {d} giorni',
@@ -1508,7 +1513,7 @@ const I18N = {
 
     'prog.sub': 'Solo su questo dispositivo', 'prog.goal': 'Obiettivo giornaliero', 'prog.minus': 'Meno 5 minuti', 'prog.plus': 'Più 5 minuti',
     'prog.perDay': 'minuti al giorno',
-    'prog.goalNote': 'Da 5 minuti a un\'ora, a passi di 5. Il tempo conta solo mentre fai esercizi o test, e si ferma se non tocchi niente.',
+    'prog.goalNote': 'Da 5 minuti a un\'ora, a passi di 5. Il tempo conta mentre fai esercizi e test e mentre leggi regole e correzioni; si ferma dopo un minuto e mezzo senza tocchi né scorrimenti.',
     'prog.week': 'Ultimi sette giorni', 'prog.minWeek': 'Minuti questa settimana', 'prog.questions': 'Domande', 'prog.correct': 'Risposte giuste',
     'prog.perEx': 'Per modulo', 'prog.avg': 'Media al giorno', 'prog.min': 'min', 'prog.weakNote': 'Quota sul totale dei tuoi errori.', 'review.title': 'Ripasso errori', 'review.rowN.one': '{n} domanda sbagliata', 'review.rowN.other': '{n} domande sbagliate', 'review.rowNone': 'Ancora nessun errore da ripassare', 'kind.review': 'Ripasso errori', 'prog.weak': 'Punti deboli', 'prog.weakNone': 'Ancora nessun dato: compaiono dopo i primi errori.',
     'rule.R1': 'Vocale lunga per natura (R1)', 'rule.R2': 'Vocale breve prima di un nesso (R2)',
@@ -2425,7 +2430,8 @@ const MODULES = [
     if (!store.rec || typeof store.rec !== 'object' || Array.isArray(store.rec)) store.rec = {};
     Object.keys(store.rec).forEach(k => {
       const r = store.rec[k];
-      if (!/^[A-Za-z0-9_:]{1,48}$/.test(k) || !r || typeof r !== 'object' || !(r.n > 0 && r.n <= 60) || !(r.s >= 0 && r.s <= r.n) || (r.best !== undefined && !(r.best >= 1 && r.best <= 86400))) delete store.rec[k];
+      if (!/^[A-Za-z0-9_:]{1,48}$/.test(k) || !r || typeof r !== 'object' || !(r.n > 0 && r.n <= 60) || !(r.s >= 0 && r.s <= r.n) || (r.bt !== undefined && !(r.bt >= 1 && r.bt <= 86400))) delete store.rec[k];
+      else delete r.best;
     });
     if (store.last === 'review') store.last = 'daily';
     if (store.daily && !Array.isArray(store.daily.items)) store.daily = null;
@@ -2434,6 +2440,7 @@ const MODULES = [
   function pruneDays() {
     const keys = Object.keys(store.days).sort();
     while (keys.length > 120) delete store.days[keys.shift()];
+    keys.slice(0, -14).forEach(k => { delete store.days[k].lv; delete store.days[k].m; });   // il dettaglio serve solo per l'ultima settimana
   }
   function saveLocal() {
     try { localStorage.setItem(KEY, JSON.stringify(progress)); localStorage.setItem(KEY2, JSON.stringify(store)); } catch (e) { /* ok */ }
@@ -2531,6 +2538,9 @@ const MODULES = [
     const p = progress[type] || (progress[type] = { ok: 0, tot: 0 });
     p.tot++; if (ok) p.ok++;
     const d = dayRec(today(), true); d.tot++; if (ok) d.ok++;
+    const bump = (o, k) => { const v = o[k] || (o[k] = [0, 0]); v[1]++; if (ok) v[0]++; };
+    bump(d.lv || (d.lv = {}), KLEVEL[type] || 1);
+    bump(d.m || (d.m = {}), modOfKind(type));
     save();
   }
   // domande sbagliate: alimentano il "Ripasso del giorno" e i punti deboli
@@ -2609,7 +2619,9 @@ const MODULES = [
       if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !r || typeof r !== 'object') return;
       const sec = num(r.sec, 86400), ok = num(r.ok, 5000), tot = num(r.tot, 5000);
       const loc = dayRec(k, true);
-      if (tot > loc.tot) { loc.ok = Math.min(ok, tot); loc.tot = tot; }
+      const pairs = o => { const out = {}; Object.entries(o && typeof o === 'object' ? o : {}).forEach(([k2, v]) => { if (/^[a-z0-9]{1,12}$/.test(k2) && Array.isArray(v)) { const n2 = num(v[1], 5000); out[k2] = [Math.min(num(v[0], 5000), n2), n2]; } }); return out; };
+      if (tot > loc.tot) { loc.ok = Math.min(ok, tot); loc.tot = tot; if (r.lv) loc.lv = pairs(r.lv); if (r.m) loc.m = pairs(r.m); }
+      if (num(r.tests, 500) > (loc.tests || 0)) loc.tests = num(r.tests, 500);
       loc.sec = Math.max(loc.sec, sec);
       nDays++; secs += sec;
     });
@@ -2639,10 +2651,10 @@ const MODULES = [
       Object.keys(st.rec).forEach(k => {
         const r = st.rec[k];
         if (!/^[A-Za-z0-9_:]{1,48}$/.test(k) || !r || typeof r !== 'object' || !(r.n > 0 && r.n <= 60) || !(r.s >= 0 && r.s <= r.n)) return;
-        const mine = store.rec[k], best = r.best >= 1 && r.best <= 86400 ? Math.round(r.best) : undefined;
+        const mine = store.rec[k], best = r.bt >= 1 && r.bt <= 86400 ? Math.round(r.bt) : undefined;
         const nr = (adopt || !mine) ? { s: Math.round(r.s), n: Math.round(r.n) } : Object.assign({}, mine);
-        const b = [mine && mine.best, best].filter(x => x > 0);
-        if (b.length) nr.best = Math.min.apply(null, b);
+        const b = [mine && mine.bt, best].filter(x => x > 0);
+        if (b.length) nr.bt = Math.min.apply(null, b);
         store.rec[k] = nr;
       });
     }
@@ -2782,7 +2794,10 @@ const MODULES = [
   function nudge(sec) {
     const g = store.goal * 60;
     if (sec >= g) return t('nudge.done');
-    if (sec === 0) return t('nudge.zero');
+    if (sec === 0 && !(store.days[today()] || {}).tot) {   // giornata vuota: una frase al giorno, a rotazione
+      const list = t('nudge.zero'), [y, m, d] = today().split('-').map(Number);
+      return list[Math.round(Date.UTC(y, m - 1, d) / 864e5) % list.length];
+    }
     if (sec >= g * 0.75) return t('nudge.almost');
     return t('nudge.some');
   }
@@ -2793,6 +2808,49 @@ const MODULES = [
       <svg viewBox="0 0 176 176" aria-hidden="true"><circle class="rg-track" cx="88" cy="88" r="${R}"/>
         <circle class="rg-arc${still ? ' still' : ''}" cx="88" cy="88" r="${R}" style="--c:${C.toFixed(1)};--off:${(C * (1 - f)).toFixed(1)}"/></svg>
       <span class="ring-c"><b>${mins}</b><span>${peek ? t('home.ringOf', { g: store.goal }) : t('home.ringToday')}</span></span></button>`;
+  }
+  // oggi: domande, test finiti e (da 10 domande) percentuale di risposte giuste alla prima
+  function dayLine() {
+    const r = store.days[today()];
+    if (!r || !r.tot) return '';
+    const parts = [tn('day.q', r.tot)];
+    if (r.tests) parts.push(tn('day.t', r.tests));
+    if (r.tot >= 10) parts.push(t('day.pct', { p: Math.round(100 * r.ok / r.tot) }));
+    return `<button class="dayline" data-act="week7" aria-haspopup="dialog"><span>${parts.join(' · ')}</span>${CHEV}</button>`;
+  }
+  // solo in positivo e a parità di livello: oggi contro i sette giorni prima, con almeno 10 domande da entrambe le parti
+  function betterThanWeek() {
+    const d = store.days[today()];
+    if (!d || !d.lv) return false;
+    let n = 0, ok = 0, exp = 0;
+    Object.entries(d.lv).forEach(([l, [o, tot]]) => {
+      let po = 0, pt = 0;
+      for (let i = 1; i <= 7; i++) { const r = store.days[dayAdd(today(), -i)], v = r && r.lv && r.lv[l]; if (v) { po += v[0]; pt += v[1]; } }
+      if (pt >= 10) { n += tot; ok += o; exp += tot * po / pt; }
+    });
+    return n >= 10 && Math.round(100 * ok / n) > Math.round(100 * exp / n);
+  }
+  function week7View() {
+    let tot = 0, ok = 0, tests = 0, partial = false;
+    const by = {};
+    for (let i = 0; i < 7; i++) {
+      const r = store.days[dayAdd(today(), -i)];
+      if (!r) continue;
+      tot += r.tot; ok += r.ok; tests += r.tests || 0;
+      if (r.tot > Object.values(r.m || {}).reduce((a, v) => a + v[1], 0)) partial = true;
+      Object.entries(r.m || {}).forEach(([k, v]) => { const b = by[k] || (by[k] = [0, 0]); b[0] += v[0]; b[1] += v[1]; });
+    }
+    const li = (a, b) => `<li><span class="kl">${esc(a)}</span><span class="kv">${esc(b)}</span></li>`;
+    const val = (o, n) => tn('day.q', n) + (n >= 10 ? ' · ' + Math.round(100 * o / n) + '%' : '');   // percentuale solo da 10 domande
+    const mods = MODULES.filter(m => by[m.id]).map(m => li(t('mod.' + m.id), val(by[m.id][0], by[m.id][1]))).join('');
+    return `<div class="sheet-bg" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t('w7.title'))}" data-stop="1">
+      <span class="grab" aria-hidden="true"></span>
+      <h2 class="sheet-t">${t('w7.title')}</h2>
+      <ul class="kvl">${li(t('prog.questions'), String(tot))}${tot >= 10 ? li(t('prog.correct'), Math.round(100 * ok / tot) + '%') : ''}${li(t('w7.tests'), String(tests))}</ul>
+      ${mods ? `<p class="lab">${t('w7.mods')}</p><ul class="kvl">${mods}</ul>` : ''}
+      ${partial ? `<p class="note">${t('w7.partial')}</p>` : ''}
+      <button class="btn btn-p wide" data-act="close-sheet">${t('sheet.close')}</button>
+    </div></div>`;
   }
   function dots() {
     const wk = weekDays(), dl = t('days');
@@ -2832,7 +2890,8 @@ const MODULES = [
       </header>
       <section class="card today" aria-label="${esc(t('home.today'))}">
         ${ring(rec.sec, S.peek, S.still)}
-        <p class="nudge" role="status">${nudge(rec.sec)}</p>
+        ${dayLine()}
+        ${betterThanWeek() ? `<p class="better" role="status">${t('day.better')}</p>` : `<p class="nudge" role="status">${nudge(rec.sec)}</p>`}
         ${dots()}
       </section>
       <button class="btn btn-p cta" data-act="resume"><span class="cta-x"><span class="cta-t">${last ? t('home.continue') : t('home.start')}</span><span class="cta-s">${last ? kindName(last) : t('home.startSub')}</span></span>${CHEV}</button>
@@ -2993,6 +3052,7 @@ const MODULES = [
   }
 
   function sheetView() {
+    if (S.sheet === 'week7') return week7View();
     const m = MODULES.find(x => x.id === S.sheet);
     if (!m) return '';
     return `<div class="sheet-bg" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t('mod.' + m.id))}" data-stop="1">
@@ -3432,7 +3492,7 @@ const MODULES = [
   }
 
   function newEx(type, o) {
-    return Object.assign({ type, vid: null, origin: 'chanda', n: 0, total: 5, score: 0, q: null, done: false, used: new Set(), log: [], hist: [], rv: null }, o);
+    return Object.assign({ type, vid: null, origin: 'chanda', n: 0, total: 5, score: 0, q: null, done: false, ms: 0, run: 0, used: new Set(), log: [], hist: [], rv: null }, o);
   }
   function begin(ex) { ex.t0 = Date.now(); ex.end = 0; S.ex = ex; S.screen = 'ex'; nextQ(); }
   function startEx(type, vid) {
@@ -3503,20 +3563,25 @@ const MODULES = [
   };
   const fmtT = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
   function endStats(ex) {
-    const pct = ex.total ? Math.round(100 * ex.score / ex.total) : 0, secs = Math.max(1, Math.round(((ex.end || Date.now()) - (ex.t0 || Date.now())) / 1000));
+    const pct = ex.total ? Math.round(100 * ex.score / ex.total) : 0, secs = Math.max(1, Math.round((ex.limit ? (ex.end || Date.now()) - (ex.t0 || Date.now()) : thinkMs(ex)) / 1000));
     const st = { pct, secs, phrase: '' }, key = recKey(ex);
     if (!key) return st;
     const r = store.rec[key], fast = pct >= 70 && !ex.resumed;   // un test ripreso dopo una pausa non vale come tempo
-    if (fast && r && r.best && secs < r.best) st.phrase = t('x.recBest', { t: fmtT(secs), p: fmtT(r.best) });
-    else if (fast && !(r && r.best)) st.phrase = t('x.recFirst', { t: fmtT(secs) });
+    if (fast && r && r.bt && secs < r.bt) st.phrase = t('x.recBest', { t: fmtT(secs), p: fmtT(r.bt) });
+    else if (fast && !(r && r.bt)) st.phrase = t('x.recFirst', { t: fmtT(secs) });
     if (!st.phrase && r && r.n === ex.total && ex.score > r.s) { const n = ex.score - r.s; st.phrase = t(n === 1 ? 'x.better1' : 'x.better', { n }); }
     if (!st.phrase && ex.rep > 0) st.phrase = t(ex.rep === 1 ? 'x.rep1' : 'x.rep', { n: ex.rep });
     const nr = Object.assign({}, r, { s: ex.score, n: ex.total });
-    if (fast && (!nr.best || secs < nr.best)) nr.best = secs;
+    if (fast && (!nr.bt || secs < nr.bt)) nr.bt = secs;
     store.rec[key] = nr;
     const ks = Object.keys(store.rec);
     if (ks.length > 60) delete store.rec[ks[0]];
     return st;
+  }
+  // un test finito (Test, Test del giorno, ripasso errori, esame) si conta nel giorno
+  function noteTest(ex) {
+    if (ex.origin !== 'test' && ex.type !== 'exam') return;
+    const d = dayRec(today(), true); d.tests = (d.tests || 0) + 1;
   }
   function nextQ() {
     const ex = S.ex;
@@ -3524,15 +3589,26 @@ const MODULES = [
     if (ex.n >= ex.total) {
       ex.done = true; ex.q = null; ex.end = Date.now();
       ex.stats = endStats(ex);
+      noteTest(ex);
       if (ex.type === 'daily' && store.daily) store.daily.done = true;
       save(); return;
     }
     ex.n++; ex.q = makeQ(ex);
   }
 
-  // cronometro dell'esercizio: parte con la prima domanda, si ferma al risultato
+  // cronometro dell'esercizio: conta solo mentre c'è una domanda senza risposta davanti agli occhi
+  // (si ferma sulla correzione, rivedendo le domande precedenti e a schermo spento). L'esame ha il tempo limite: scorre sempre.
+  const answered = q => !!(q.checked || q.flipped || (q.picked !== null && q.picked !== undefined));
+  const thinkMs = ex => (ex.ms || 0) + (ex.run ? Math.max(0, Date.now() - ex.run) : 0);
+  function clockSync() {
+    const ex = S.ex;
+    if (!ex || ex.limit) return;
+    const on = S.screen === 'ex' && !ex.done && !!ex.q && !answered(ex.q) && ex.rv == null && !document.hidden;
+    if (on && !ex.run) ex.run = Date.now();
+    else if (!on && ex.run) { ex.ms = thinkMs(ex); ex.run = 0; }
+  }
   function exClock(ex) {
-    const el = Math.max(0, (ex.end || Date.now()) - (ex.t0 || Date.now())), ms = ex.limit && !ex.done ? Math.max(0, ex.limit - el) : el, m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60;
+    const el = ex.limit ? Math.max(0, (ex.end || Date.now()) - (ex.t0 || Date.now())) : thinkMs(ex), ms = ex.limit && !ex.done ? Math.max(0, ex.limit - el) : el, m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60;
     return m + ':' + String(sec).padStart(2, '0');
   }
   function exHead(ex) {
@@ -5517,12 +5593,12 @@ const MODULES = [
     } catch (e) { return false; }
   }
   function draw(top) {
+    clockSync();
     noteDaily();
     const y = window.scrollY, dir = S.dir;
     S.dir = 0; S.still = !top;
-    // da una domanda all'altra: la pagina vecchia (una copia) esce mentre la nuova entra
+    // da una domanda all'altra si muove solo la scheda dell'esercizio (vedi .push-f / .push-b)
     const slide = !!top && dir !== 0 && S.screen === 'ex' && drawScr === 'ex';
-    const ghost = slide ? makeGhost(dir) : null;
     const html = `<div class="pg${slide ? (dir > 0 ? ' push-f' : ' push-b') : dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '') + (S.ref ? refSheetView() : '');
     if (top || !morphInto(app, html)) app.innerHTML = html;   // stessa schermata: aggiornamento sul posto; cambio schermata o errore: riscrittura completa
     initThumbs();
@@ -5531,30 +5607,10 @@ const MODULES = [
     window.scrollTo(0, top ? 0 : y);
     if (top && window.__barsReset) window.__barsReset();
     Upd.sync();
-    if (ghost) { app.appendChild(ghost); setTimeout(() => { try { ghost.remove(); } catch (e) { /* ok */ } }, 380); }
     drawScr = S.screen;
     recCapture(); tyFocus();
   }
   let drawScr = null;
-  function makeGhost(dir) {
-    try {
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-      document.querySelectorAll('.pg-gh').forEach(n => n.remove());
-      const old = app.querySelector('.pg');
-      if (!old) return null;
-      const r = old.getBoundingClientRect();
-      const c = old.cloneNode(true);
-      c.classList.remove('sl-f', 'sl-b', 'push-f', 'push-b');
-      c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-      c.querySelectorAll('[data-act], [data-ref], [data-scrub]').forEach(n => { n.removeAttribute('data-act'); n.removeAttribute('data-ref'); n.removeAttribute('data-scrub'); n.setAttribute('tabindex', '-1'); });
-      c.style.left = r.left + 'px'; c.style.top = r.top + 'px'; c.style.width = r.width + 'px';
-      const w = document.createElement('div');
-      w.className = 'pg-gh ' + (dir > 0 ? 'gh-f' : 'gh-b');
-      w.setAttribute('aria-hidden', 'true');
-      w.appendChild(c);
-      return w;
-    } catch (e) { return null; }
-  }
 
   // ---------- azioni ----------
   const goTo = (to, dir) => { S.screen = to; S.verse = null; S.sheet = null; S.ref = null; S.hl = null; S.dir = dir || 0; draw(true); };
@@ -5566,6 +5622,7 @@ const MODULES = [
     home() { goTo('home', -1); },
     moduli() { goTo('moduli', -1); },
     progress() { goTo('progress', 1); },
+    week7() { S.sheet = 'week7'; draw(false); },
     searchgo(d) {
       const k = d.k, id = d.id;
       S.hl = null;
@@ -6053,19 +6110,25 @@ const MODULES = [
   }, { passive: true });
   document.addEventListener('touchcancel', () => { tch = null; }, { passive: true });
 
-  // ---------- tempo di studio: conta solo con un esercizio aperto, la pagina visibile e un tocco negli ultimi 30 secondi ----------
+  // ---------- tempo di studio: esercizi, correzioni e lettura delle regole, con pagina visibile e un tocco o uno scorrimento negli ultimi 90 secondi ----------
   let lastAct = Date.now(), ticks = 0;
-  ['pointerdown', 'click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+  ['pointerdown', 'click', 'keydown', 'touchstart', 'touchmove', 'wheel', 'scroll'].forEach(ev => document.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+  function studying() {
+    if (S.screen === 'ex') return !!S.ex && (!S.ex.done || !!S.ex.recap);
+    if (NMODS.includes(S.screen)) return S.mtab !== 'esercizi';
+    const tab = { chanda: S.tab, alfabeto: S.atab, sandhi: S.stab, sillabe: S.stab }[S.screen];
+    return !!tab && tab !== 'esercizi';
+  }
   function tick() {
-    if (S.screen !== 'ex' || !S.ex || S.ex.done || document.hidden) return;
-    if (Date.now() - lastAct > 30000) return;
+    if (!studying() || document.hidden) return;
+    if (Date.now() - lastAct > 90000) return;
     dayRec(today(), true).sec++;
     if (++ticks % 10 === 0) save();
   }
   setInterval(tick, 1000);
   setInterval(() => {
     const x = S.ex;
-    if (S.screen === 'ex' && x && x.limit && !x.done && Date.now() - x.t0 >= x.limit) { x.done = true; x.q = null; x.end = Date.now(); save(); draw(true); return; }   // esame: tempo finito
+    if (S.screen === 'ex' && x && x.limit && !x.done && Date.now() - x.t0 >= x.limit) { x.done = true; x.q = null; x.end = Date.now(); noteTest(x); save(); draw(true); return; }   // esame: tempo finito
     const el = document.getElementById('extimer'); if (el && S.screen === 'ex' && x && !x.done && !document.hidden) el.textContent = exClock(x);
   }, 500);
 
@@ -6089,7 +6152,7 @@ const MODULES = [
     document.addEventListener('pointerdown', e => { if (onPill(e)) e.stopPropagation(); }, true);
     document.addEventListener('click', e => { if (onPill(e)) { e.stopPropagation(); e.preventDefault(); window.__barsReset(); } }, true);
   })();
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); queuePush(true); } });
+  document.addEventListener('visibilitychange', () => { clockSync(); if (document.hidden) { save(); queuePush(true); } });
   window.addEventListener('pagehide', () => { save(); queuePush(true); });
   if (window.__VR_TEST__) window.__vr = { tick, shift(n) { dayShift += n; draw(false); }, api: { S, ACT, store: () => store, progress: () => progress, buildQ, randItem, validItem, keyOf, cleanItem, newEx, wordInfo, siPools, divVariants, divParts, divStr, PAR, PADA, NEWK, NEWMOD, buildDaily, startDaily, weakQ, okWeakKey, weakText, makeCode, readCode, applyCode, EXK, MOD_KINDS, view, draw, E, levelKinds, lvlOf, KLEVEL, startLevelEx, startExam, tyJudge, tyOkX, recapHtml, dailyOrder, VERSES, SANDHI, NOUNS, begin, nextQ } };
 
