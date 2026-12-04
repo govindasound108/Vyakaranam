@@ -6,14 +6,15 @@
 .done-p { font: 500 22px/1 var(--f-ui); color: var(--soft); margin-left: 12px; letter-spacing: 0; }
 .done-ph { margin: 6px 0 2px; font-size: 16px; line-height: 1.4; color: var(--accent); font-weight: 600; }
 .kvl.sm { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
-.kvl.sm li { padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--hair) !important; }
+.kvl.sm li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--hair) !important; }
 .kvl.sm li:first-child { padding-top: 6px; }
-.kvl.sm .kv { color: var(--soft); font-size: 13px; }
+.kvl.sm .kv { color: var(--soft); font-size: 14px; }
 /* «Avanti» resta raggiungibile anche quando la spiegazione è lunga: la riga si ferma in fondo allo schermo finché la domanda non finisce */
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=70;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=75;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.7.5 (75): Chandaḥ, parola per parola e lakṣaṇa in devanāgarī (Bhujaṅgaprayāta, Toṭakam, Sragviṇī); tornando su «Moduli» da un'altra scheda il modulo resta aperto; testi più grandi, impostazione «Dimensione testo» (Normale / Grande / Più grande), tabelle con testi più grandi dove entrano senza andare a capo -->
 <!-- v1.7.0 (70): Chandaḥ, tornato il lettore audio sotto il lakṣaṇa (mancava dalla 1.5.8) e ricollegato l’audio di Śikhariṇī; Toṭakam e Sragviṇī ora si ascoltano; nella copia in cornice i lettori non compaiono perché i file stanno solo in audio/ -->
 <!-- v1.6.9 (69): il tasto indietro di Android torna alla schermata di prima invece di chiudere l’app; chiude prima i fogli, negli esercizi chiede conferma, sulla Home esce -->
 <!-- v1.6.8 (68): Chandaḥ, audio in Toṭakam (3 registrazioni) e Sragviṇī (lettori sotto il lakṣaṇa; i file stanno in audio/ e funzionano anche offline); Declinazione dei nomi, bhakti, locativo plurale: «bhaktīṣu» → «bhaktiṣu» -->
@@ -177,7 +178,7 @@ p { margin: 0 0 8px; }
 
 /* --- testata e navigazione --- */
 .hero { padding: 64px 4px 6px; text-align: center; }
-.eyebrow { font: 600 12px var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 0 0 10px; }
+.eyebrow { font: 600 13px var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 0 0 10px; }
 .hero-dev { font: 600 40px/1.2 var(--f-dev); letter-spacing: .02em; margin: 0 0 2px;
   background: linear-gradient(180deg, var(--ti-a), var(--ti-b)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 8px var(--ti-glow)) drop-shadow(0 1px 0 var(--ti-sh)); }
@@ -220,15 +221,15 @@ html.bars-off .tabs { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opa
 .bar { padding: 4px 4px 4px; }
 .t { font: 600 30px/1.15 var(--f-serif); margin: 0; text-wrap: balance; }
 .sub { color: var(--soft); font-size: 14px; margin: 4px 0 0; }
-.h2 { font: 600 12px var(--f-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--soft); margin: 28px 8px 8px; }
-.lab { font: 600 12px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 18px 0 6px; }
+.h2 { font: 600 13px var(--f-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--soft); margin: 28px 8px 8px; }
+.lab { font: 600 13px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 18px 0 6px; }
 .intro { color: var(--soft); font-size: 15px; margin: 12px 4px 16px; }
 .dev-s { font: 400 18px var(--f-dev); color: var(--soft); margin-left: 8px; }
 .t .dev-s { font-size: 24px; color: var(--accent); font-weight: 600; }
 .foot { text-align: center; margin: 24px 0 0; }
 .link { background: none; border: 0; color: var(--accent); font: 600 15px var(--f-ui); min-height: 44px; cursor: pointer; }
 .ext { color: var(--accent); }
-.note { font-size: 13px; color: var(--soft); margin-top: 18px; }
+.note { font-size: 14px; color: var(--soft); margin-top: 18px; }
 .ver { text-align: center; margin: 22px 0 0; font: 500 12px var(--f-ui); letter-spacing: .06em; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 /* --- barra delle schede fluttuante (capsula, margine dal bordo) --- */
@@ -272,7 +273,7 @@ html.bars-off .tabs { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opa
 
 /* --- carte, elenchi e righe --- */
 .card { border-radius: 28px; padding: 18px 20px; margin: 0 0 12px; }
-.chip { font: 500 12px var(--f-ui); padding: 5px 11px; border-radius: 999px; background: var(--fill); color: var(--soft); white-space: nowrap; }
+.chip { font: 500 13px var(--f-ui); padding: 5px 11px; border-radius: 999px; background: var(--fill); color: var(--soft); white-space: nowrap; }
 .chip-on { background: var(--sel-bg); color: var(--sel-ink); font-weight: 600; }
 
 .prog-n { margin: 0 0 12px; }
@@ -311,13 +312,20 @@ html.bars-off .tabs { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opa
 .lak { font: italic 400 16px/1.65 var(--f-serif); margin: 0; }
 .aud { margin: 10px 0 2px; display: grid; gap: 8px; }
 .aud audio { width: 100%; height: 40px; display: block; }
+/* Dimensione testo (Impostazioni): ingrandisce la pagina; le tabelle restano com'erano */
+html[data-ts="1"] { --ts: 1.12; } html[data-ts="2"] { --ts: 1.25; }
+html[data-ts] .pg { zoom: var(--ts); }
+html[data-ts] .pg .tbl, html[data-ts] .pg .np-t, html[data-ts] .pg .hg, html[data-ts] .pg .at { zoom: calc(1 / var(--ts)); }
+html[data-ts] .pg .tbl .at { zoom: 1; }
+.lak-dev { font: 400 22px/1.6 var(--f-dev); margin: 0 0 2px; }
+.words { margin: 0; line-height: 1.65; }
 .vlink { display: block; width: 100%; text-align: left; padding: 11px 16px; margin: 0 0 8px; min-height: 46px; background: var(--cell); border: 0; border-radius: 16px;
   box-shadow: inset 0 0 0 1px var(--hair); font: 500 15px var(--f-ui); color: var(--ink); cursor: pointer; }
 .vlink:active { background: var(--sel-bg); }
 .vc-ref { display: block; font: 600 17px var(--f-serif); }
 .vc-first { display: block; margin-top: 2px; font: italic 400 15px var(--f-serif); color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vd { display: block; font: 400 13.5px/1.35 var(--f-ui); color: var(--soft); margin-top: 2px; }
-.vp { display: block; font: 600 12px var(--f-ui); color: var(--accent); margin-top: 6px; }
+.vp { display: block; font: 600 13px var(--f-ui); color: var(--accent); margin-top: 6px; }
 
 /* simboli laghu / guru */
 .mk { display: block; color: var(--ink); }
@@ -357,7 +365,7 @@ button, .syl { touch-action: manipulation; -webkit-tap-highlight-color: transpar
 .v-iast { font: italic 400 16px/1.6 var(--f-serif); color: var(--soft); margin: 14px 0 16px; padding-top: 14px; border-top: 1px solid var(--hair); }
 .v-iast p { margin: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-.pl { font: 600 13px var(--f-ui); color: var(--soft); margin: 18px 0 8px; }
+.pl { font: 600 14px var(--f-ui); color: var(--soft); margin: 18px 0 8px; }
 .res { padding: 12px 16px; border-radius: 20px; margin: 16px 0; background: var(--cell); box-shadow: inset 0 0 0 1px var(--hair); }
 .res.ok { background: var(--good-soft); box-shadow: inset 0 0 0 1.5px var(--good); }
 .res.bad { background: var(--bad-soft); box-shadow: inset 0 0 0 1.5px var(--bad); }
@@ -375,7 +383,7 @@ button, .syl { touch-action: manipulation; -webkit-tap-highlight-color: transpar
 /* --- esercizi --- */
 .ex-t { display: block; font: 600 18px/1.3 var(--f-serif); }
 .ex-f { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
-.q-lab { font: 600 13px var(--f-ui); color: var(--soft); margin: 0 0 8px; }
+.q-lab { font: 600 14px var(--f-ui); color: var(--soft); margin: 0 0 8px; }
 .q-dev { margin: 0; }
 .pe { color: var(--accent); font-weight: 600; margin-left: .15em; }
 .q-iast { font: italic 400 15px var(--f-serif); color: var(--soft); margin: 2px 0 16px; }
@@ -482,7 +490,7 @@ tr:last-child td { border-bottom: 0; }
 .al-d { font: 500 26px/1.25 var(--f-dev); }
 .al-i { font: 500 13px var(--f-ui); color: var(--soft); }
 .al-n { position: absolute; top: 4px; left: 7px; font: 500 10px var(--f-ui); color: var(--soft); }
-.al-cap { font: 600 12px var(--f-ui); color: var(--soft); margin: 14px 0 6px; }
+.al-cap { font: 600 13px var(--f-ui); color: var(--soft); margin: 14px 0 6px; }
 .al-cap .dev-s { font-size: 14px; }
 /* alfabeto, scheda Tabelle: tabelle vere (intestazione ambra, colonne alterne appena tinte, righe separate da un filo) */
 .at-w { position: relative; border-radius: 18px; overflow: hidden; background: var(--cell); }
@@ -493,22 +501,22 @@ tr:last-child td { border-bottom: 0; }
 .at th, .at td { padding: 5px 2px; text-align: center; vertical-align: middle; border-bottom: 1px solid var(--hair); }
 .at tr:last-child > * { border-bottom: 0; }
 .at thead th { padding: 7px 2px; background: color-mix(in srgb, var(--accent-fill) 26%, var(--cell)); color: var(--sel-ink);
-  font: 700 10.5px/1.2 var(--f-ui); overflow-wrap: anywhere; border-bottom: 1px solid color-mix(in srgb, var(--accent-fill) 50%, transparent); }
-.at thead th i { display: block; font: 500 9.5px/1.1 var(--f-ui); font-style: normal; opacity: .75; }
+  font: 700 12px/1.2 var(--f-ui); overflow-wrap: anywhere; border-bottom: 1px solid color-mix(in srgb, var(--accent-fill) 50%, transparent); }
+.at thead th i { display: block; font: 500 11px/1.1 var(--f-ui); font-style: normal; opacity: .75; }
 .at thead .sp { border-left: 1px solid color-mix(in srgb, var(--accent-fill) 50%, transparent); }
-.at .rh { text-align: left; padding: 5px 4px 5px 10px; background: var(--fill); color: var(--soft); font: 600 11px/1.25 var(--f-ui); overflow-wrap: anywhere; }
+.at .rh { text-align: left; padding: 5px 4px 5px 10px; background: var(--fill); color: var(--soft); font: 600 12px/1.25 var(--f-ui); overflow-wrap: anywhere; }
 .at .rh .dev-s { display: block; margin: 0; font-size: 13px; }
 .at .alt { background: color-mix(in srgb, var(--accent-fill) 11%, var(--cell)); }
 .at .d { display: block; font: 500 22px/1.25 var(--f-dev); }
-.at .i { display: block; font: 500 12px/1.2 var(--f-ui); color: var(--soft); }
-.at .n { color: var(--soft); font: 500 11px var(--f-ui); font-variant-numeric: tabular-nums; }
+.at .i { display: block; font: 500 13px/1.2 var(--f-ui); color: var(--soft); }
+.at .n { color: var(--soft); font: 500 12px var(--f-ui); font-variant-numeric: tabular-nums; }
 .at .dv { font: 500 22px/1.3 var(--f-dev); }
 .at .ia { font: 500 15px var(--f-ui); }
 .at .sp { border-left: 1px solid var(--hair); }
 .at .band th { text-align: left; padding: 6px 10px; background: color-mix(in srgb, var(--accent-fill) 26%, var(--cell)); color: var(--sel-ink);
-  font: 700 11px var(--f-ui); border-bottom: 1px solid color-mix(in srgb, var(--accent-fill) 50%, transparent); }
-.at .band .dev-s { margin: 0 0 0 8px; color: inherit; opacity: .85; font-size: 13px; }
-@media (max-width: 380px) { .at thead th { font-size: 9px; letter-spacing: -.01em; padding-left: 0; padding-right: 0; } }
+  font: 700 12px var(--f-ui); border-bottom: 1px solid color-mix(in srgb, var(--accent-fill) 50%, transparent); }
+.at .band .dev-s { margin: 0 0 0 8px; color: inherit; opacity: .85; font-size: 14px; }
+@media (max-width: 380px) { .at thead th { font-size: 10.5px; letter-spacing: -.01em; padding-left: 0; padding-right: 0; } }
 /* pagine di studio senza riquadro grosso: testo a tutta larghezza, come in Sandhi */
 .card.flat { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 0 2px; margin: 0 0 6px; }
 .card.flat + .card.flat { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--hair); }
@@ -517,7 +525,7 @@ tr:last-child td { border-bottom: 0; }
 .list.flat .detail { padding-left: 2px; padding-right: 2px; }
 /* paradigmi (Nomi, Pronomi, Verbi): tabelle vere, righe = casi o persone, colonne = singolare, duale, plurale */
 .at.tp td { padding: 7px 3px; font: 500 14px/1.25 var(--f-serif); overflow-wrap: break-word; }
-.at.tp td .dv { display: block; margin-top: 1px; font: 400 12px var(--f-dev); color: var(--soft); }
+.at.tp td .dv { display: block; margin-top: 1px; font: 400 13px var(--f-dev); color: var(--soft); }
 .at.tp td.x { color: color-mix(in srgb, var(--ink) 55%, transparent); }
 .at .rh small { display: block; font: italic 400 10.5px var(--f-serif); color: var(--soft); }
 /* barra delle schede del modulo: in alto, accanto al tasto indietro (resta fissa mentre scorri), a capsula di vetro */
@@ -601,7 +609,7 @@ html.bars-off .nav.seg-nav .modbar { transform: none; opacity: 1; }
 .btn.round { width: 52px; min-height: 52px; padding: 0; font-size: 26px; line-height: 1; }
 .gv { text-align: center; }
 .gv b { display: block; font: 600 44px/1 var(--f-serif); font-variant-numeric: tabular-nums; }
-.gv span { font: 500 13px var(--f-ui); color: var(--soft); }
+.gv span { font: 500 14px var(--f-ui); color: var(--soft); }
 .note.c { text-align: center; margin: 14px 0 0; }
 .chart { margin-bottom: 14px; }
 .plot { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 110px; }
@@ -722,13 +730,13 @@ html { overscroll-behavior-y: contain; overscroll-behavior-x: none; }
 .sa-ul li:last-child { border-bottom: 0; }
 .sa-f { grid-template-columns: 2.2em minmax(0, 1fr) auto auto; }
 .sa-r { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.sa-r .sa-n { font: 600 12px var(--f-ui); letter-spacing: .06em; color: var(--accent); }
+.sa-r .sa-n { font: 600 13px var(--f-ui); letter-spacing: .06em; color: var(--accent); }
 .sa-r .sa-n:empty { display: none; }
 .sl-sut { display: block; font: 600 19px/1.35 var(--f-serif); color: var(--ink); overflow-wrap: anywhere; }
 .sl-sut.sm { font-size: 16px; }
 .sl-mean { display: block; margin-top: 5px; font: 400 14.5px/1.5 var(--f-ui); color: var(--soft); }
 .sa-t > .sl-mean:first-child { margin-top: 0; }
-.sl-k { margin: 12px 0 4px; font: 600 11px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.sl-k { margin: 12px 0 4px; font: 600 13px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .sl-egs { list-style: none; margin: 0; padding: 0; }
 .sa-ul .sl-egs > .sl-eg { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
 .sa-ul .sl-egs > .sl-eg:last-child { border-bottom: 0; }
@@ -737,7 +745,7 @@ html { overscroll-behavior-y: contain; overscroll-behavior-x: none; }
 .sl-w i { font-style: normal; color: var(--soft); padding: 0 1px; }
 .sl-c { font: 500 12.5px var(--f-ui); color: var(--soft); text-align: right; }
 .sl-hint { margin: 6px 0 0; font: 400 12.5px var(--f-ui); color: var(--soft); }
-.sa-n { font: 600 13px var(--f-ui); color: var(--soft); font-variant-numeric: tabular-nums; }
+.sa-n { font: 600 14px var(--f-ui); color: var(--soft); font-variant-numeric: tabular-nums; }
 .sa-l, .sa-t { font: 500 16px/1.45 var(--f-serif); min-width: 0; overflow-wrap: anywhere; }
 .sa-eq { color: var(--soft); }
 .sa-v { font: 600 16px var(--f-serif); }
@@ -761,12 +769,12 @@ html { overscroll-behavior-y: contain; overscroll-behavior-x: none; }
   background: color-mix(in srgb, var(--accent-fill) 24%, transparent); }
 .sa-shn { display: flex; flex-direction: column; min-width: 0; }
 .sa-shn b { font: 600 21px/1.25 var(--f-serif); color: var(--sel-ink); }
-.sa-shn span { font: 500 13px var(--f-ui); color: var(--soft); margin-top: 1px; }
+.sa-shn span { font: 500 14px var(--f-ui); color: var(--soft); margin-top: 1px; }
 .sa-sh i { flex: none; font: 600 13px var(--f-ui); font-style: normal; font-variant-numeric: tabular-nums; padding: 4px 11px; border-radius: 999px; background: var(--accent-fill); color: var(--on-accent); }
 .sa-sl > li.sa-sx { display: block; padding: 0; }
 .sa-sb { display: grid; grid-template-columns: minmax(0, 1fr) 16px; grid-template-areas: "n c" "t c"; align-items: center; gap: 2px 8px; width: 100%; padding: 12px 2px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .sa-sb .chev { grid-area: c; width: 16px; height: 16px; stroke: var(--soft); }
-.sa-sb .sa-n { grid-area: n; font: 600 12px var(--f-ui); letter-spacing: .06em; color: var(--accent); }
+.sa-sb .sa-n { grid-area: n; font: 600 13px var(--f-ui); letter-spacing: .06em; color: var(--accent); }
 .sa-sb .sa-t { grid-area: t; }
 .sa-sx.open .sa-sb .chev { transform: rotate(90deg); }
 .sa-fms { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
@@ -799,10 +807,10 @@ html { overscroll-behavior-y: contain; overscroll-behavior-x: none; }
 .np-sk { color: var(--soft); font-weight: 400; font-size: .86em; }
 /* italiano in piccolo accanto al nome sanscrito di caso e numero */
 .np-it { color: var(--soft); font-weight: 400; font-size: .76em; font-style: italic; }
-.np-h small, .at thead th small { display: block; font: italic 400 10px/1.15 var(--f-serif); text-transform: none; letter-spacing: 0; opacity: .85; }
+.np-h small, .at thead th small { display: block; font: italic 400 11px/1.15 var(--f-serif); text-transform: none; letter-spacing: 0; opacity: .85; }
 .np-row span i, .np-trio span i { display: block; }
 .np-row i small, .np-trio i small { display: block; font: italic 400 9.5px/1.2 var(--f-serif); text-transform: none; letter-spacing: 0; opacity: .9; }
-.mname small { display: block; font: italic 400 12px/1.2 var(--f-serif); color: var(--soft); margin-top: 1px; }
+.mname small { display: block; font: italic 400 13px/1.2 var(--f-serif); color: var(--soft); margin-top: 1px; }
 .opts.g3 .mname { font-size: 15px; text-align: center; overflow-wrap: normal; }
 .np-r { overflow-wrap: normal; }
 .np-t { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr)); gap: 5px; margin: 8px 0 4px; }
@@ -1011,11 +1019,12 @@ const Engine = (function () {
     metre('shalini', 'Śālinī', 'शालिनी', ['ma', 'ta', 'ta'], 'GG', [4],
       ['māt tau gau cet śālinī vedalokaiḥ']),
     metre('bhujangaprayata', 'Bhujaṅgaprayāta', 'भुजङ्गप्रयात', ['ya', 'ya', 'ya', 'ya'], '', [3, 6, 9],
-      ['bhujaṅgaprayātaś caturbhir yakāraiḥ']),
+      ['bhujaṅgaprayātaś caturbhir yakāraiḥ'], 
+      { lakDev: ['भुजङ्गप्रयातश्चतुर्भिर्यकारैः'], words: [['bhujaṅga', 'snake', 'serpente'], ['prayāta', 'movement', 'movimento'], ['caturbhiḥ', 'four times', 'quattro volte'], ['yakāraiḥ', 'with the ya-gaṇa', 'con il ya-gaṇa']] }),
     metre('totaka', 'Toṭakam', 'तोटकम्', ['sa', 'sa', 'sa', 'sa'], '', [3, 6, 9],
-      ['iha toṭakam ambudhisaiḥ prathitam'], { audio: [{ src: 'audio/totakam-1.m4a' }, { src: 'audio/totakam-2.m4a' }, { src: 'audio/totakam-3.m4a' }] }),
+      ['iha toṭakam ambudhisaiḥ prathitam'], { lakDev: ['इह तोटकमम्बुधिसैः प्रथितम्'], words: [['iha', 'here', 'qui'], ['toṭakam', 'name', 'nome'], ['ambudhi', 'oceans (they can count as 7 or 4; here 4, the directions)', 'oceani (possono valere 7 o 4; qui 4, le direzioni)'], ['saiḥ', 'with the sa-gaṇa', 'con il sa-gaṇa'], ['prathitam', 'as known as', 'noto come']], audio: [{ src: 'audio/totakam-1.m4a' }, { src: 'audio/totakam-2.m4a' }, { src: 'audio/totakam-3.m4a' }] }),
     metre('sragvini', 'Sragviṇī', 'स्रग्विणी', ['ra', 'ra', 'ra', 'ra'], '', [3, 6, 9],
-      ['raiś caturbhir yutā sragviṇī sammatā'], { audio: [{ src: 'audio/sragvini.m4a' }] }),
+      ['raiś caturbhir yutā sragviṇī sammatā'], { lakDev: ['रैश्चतुर्भिर्युता स्रग्विणी सम्मता'], words: [['raiḥ', 'with the ra-gaṇa', 'con il ra-gaṇa'], ['caturbhiḥ', 'four times', 'quattro volte'], ['yutā', 'put together', 'unita'], ['sragviṇī', 'name', 'nome'], ['sammatā', 'to be agreed upon by the scholars’ community', 'da essere accettata dalla comunità dei dotti']], audio: [{ src: 'audio/sragvini.m4a' }] }),
     metre('vasantatilaka', 'Vasantatilakā', 'वसन्ततिलक', ['ta', 'bha', 'ja', 'ja'], 'GG', [8],
       ['uktā vasantatilakā tabhajā jagau gaḥ']),
     metre('malini', 'Mālinī', 'मालिनी', ['na', 'na', 'ma', 'ya', 'ya'], '', [8],
@@ -1325,6 +1334,7 @@ const I18N = {
     'set.langNote': 'Sanskrit text and technical terms stay the same in every language.',
     'set.theme': 'Appearance', 'theme.aria': 'Theme', 'theme.auto': 'Auto', 'theme.light': 'Day', 'theme.dark': 'Night',
     'theme.note': 'Auto follows your phone’s setting.',
+    'set.size': 'Text size', 'size.n': 'Normal', 'size.l': 'Large', 'size.xl': 'Larger', 'size.note': 'Makes the text bigger on every page. Tables stay as they are.',
     'set.about': 'About', 'set.how': 'How the app is built', 'set.howSub': 'Prototype structure',
     'set.data': 'Data', 'set.reset': 'Reset progress on this device', 'set.resetSure': 'Tap again to confirm',
     'upd.pull': 'Pull down to check for updates', 'upd.release': 'Release to check for updates', 'upd.checking': 'Checking for updates…',
@@ -1350,7 +1360,7 @@ const I18N = {
     'met.formula': 'The formula', 'met.ganas': 'The gaṇas',
     'met.trick': 'A trick added by the app: each gaṇa is its own syllable plus the next two in the formula. ya-mā-tā = laghu guru guru, mā-tā-rā = guru guru guru.',
     'met.practiceGana': 'Practise the gaṇas', 'met.sylls': '{n} syllables',
-    'met.laks': 'Lakṣaṇa', 'met.listen': 'Listen to the lakṣaṇa', 'met.pattern': 'Pattern',
+    'met.laks': 'Lakṣaṇa', 'met.listen': 'Listen to the lakṣaṇa', 'met.words': 'Word by word', 'met.pattern': 'Pattern',
     'met.versesIn': 'Verses in the app', 'met.noVerses': 'No verses yet for this metre.',
     'rule.anustup': 'Syllable 5 laghu, 6 guru, 7 laghu in the 2nd and 4th pāda',
     'yati.none': 'no fixed pause in the course', 'yati.pause': 'pause (yati) {s}',
@@ -1536,6 +1546,7 @@ const I18N = {
     'set.langNote': 'Il testo sanscrito e i termini tecnici restano uguali in ogni lingua.',
     'set.theme': 'Aspetto', 'theme.aria': 'Tema', 'theme.auto': 'Auto', 'theme.light': 'Giorno', 'theme.dark': 'Notte',
     'theme.note': 'Auto segue l’impostazione del telefono.',
+    'set.size': 'Dimensione testo', 'size.n': 'Normale', 'size.l': 'Grande', 'size.xl': 'Più grande', 'size.note': 'Ingrandisce il testo in ogni pagina. Le tabelle restano come sono.',
     'set.about': 'Informazioni', 'set.how': 'Com\'è fatta l\'app', 'set.howSub': 'Struttura del prototipo',
     'set.data': 'Dati', 'set.reset': 'Azzera i progressi di questo dispositivo', 'set.resetSure': 'Tocca ancora per confermare',
     'upd.pull': 'Trascina per cercare aggiornamenti', 'upd.release': 'Rilascia per cercare aggiornamenti', 'upd.checking': 'Cerco aggiornamenti…',
@@ -1561,7 +1572,7 @@ const I18N = {
     'met.formula': 'La formula', 'met.ganas': 'I gaṇa',
     'met.trick': 'Trucco, aggiunto dall’app: ogni gaṇa è la sua sillaba più le due successive nella formula. ya-mā-tā = laghu guru guru, mā-tā-rā = guru guru guru.',
     'met.practiceGana': 'Esercitati sui gaṇa', 'met.sylls': '{n} sillabe',
-    'met.laks': 'Lakṣaṇa', 'met.listen': 'Ascolta il lakṣaṇa', 'met.pattern': 'Schema',
+    'met.laks': 'Lakṣaṇa', 'met.listen': 'Ascolta il lakṣaṇa', 'met.words': 'Parola per parola', 'met.pattern': 'Schema',
     'met.versesIn': 'Versi nell\'app', 'met.noVerses': 'Nessun verso ancora per questo metro.',
     'rule.anustup': '5ª sillaba laghu, 6ª guru, 7ª laghu nel 2° e 4° pāda',
     'yati.none': 'nessuna pausa fissa nel corso', 'yati.pause': 'pausa (yati) {s}',
@@ -2065,6 +2076,12 @@ const MODULES = [
     } catch (e) { /* ok */ }
   }
   applyTheme();
+  const SKEY = 'vr-size-v1', SIZES = ['0', '1', '2'];
+  let sizePref = '0';
+  try { sizePref = localStorage.getItem(SKEY) || '0'; } catch (e) { /* ok */ }
+  if (!SIZES.includes(sizePref)) sizePref = '0';
+  function applySize() { const r = document.documentElement; if (sizePref === '0') r.removeAttribute('data-ts'); else r.setAttribute('data-ts', sizePref); }
+  applySize();
   // t('chiave', {param}) : se manca nella lingua corrente ricade sull'inglese
   function t(k, p) {
     let s = I18N[LANG] && I18N[LANG][k];
@@ -3038,12 +3055,17 @@ const MODULES = [
     const THL = [['auto', t('theme.auto')], ['light', t('theme.light')], ['dark', t('theme.dark')]];
     const theme = tabBar('theme', THL.map(([v, l]) => `<button class="segb${themePref === v ? ' on' : ''}" data-act="settheme" data-v="${v}" aria-pressed="${themePref === v}">${l}</button>`),
       Math.max(0, THEMES.indexOf(themePref)), 'seg', t('theme.aria'), false);
+    const SZL = [['0', t('size.n')], ['1', t('size.l')], ['2', t('size.xl')]];
+    const sizeBar = tabBar('size', SZL.map(([v, l]) => `<button class="segb${sizePref === v ? ' on' : ''}" data-act="setsize" data-v="${v}" aria-pressed="${sizePref === v}">${l}</button>`),
+      Math.max(0, SIZES.indexOf(sizePref)), 'seg', t('set.size'), false);
     return `<header class="bar top"><h1 class="t">${t('set.title')}</h1><p class="sub">${t('set.sub')}</p></header>
       <h2 class="h2">${t('set.lang')}</h2>
       <div class="list" role="group" aria-label="${esc(t('set.lang'))}">${lang}</div>
       <p class="note">${t('set.langNote')}</p>
       <h2 class="h2">${t('set.theme')}</h2>
       <section class="card">${theme}<p class="note c">${t('theme.note')}</p></section>
+      <h2 class="h2">${t('set.size')}</h2>
+      <section class="card">${sizeBar}<p class="note c">${t('size.note')}</p></section>
       <h2 class="h2">${t('set.about')}</h2>
       <div class="list"><button class="vrow" data-act="info"><span class="tile" aria-hidden="true">${ICON.lang}</span>
         <span class="vt"><span class="ex-t">${t('set.how')}</span><span class="vd">${t('set.howSub')}</span></span>${CHEV}</button></div>
@@ -3200,8 +3222,9 @@ const MODULES = [
           </button>
           ${open ? `<div class="detail">
             <p class="lab">${t('met.laks')}</p>
-            <p class="lak">${m.lak.map(esc).join('<br>')}</p>
+            ${lakHtml(m)}
             ${audioBlock(m)}
+            ${wordsHtml(m)}
             <p class="lab">${t('met.pattern')}</p>
             <p>${m.pattern ? E.ganaNames(m.pattern).join(' · ') + `<span class="muted"> · ${yatiText(m)}</span>` : esc(ruleOf(m))}</p>
             ${m.pattern ? strip(m) : ''}
@@ -3743,7 +3766,7 @@ const MODULES = [
       };
       const why = right ? '' : `<p class="lab first">${t('mq.where')}</p><p>${whyNot() || t('mq.chose', { m: pm.name })}</p>`;
       const how = right ? '' : `<p class="lab">${t('mq.how', { m: m.name })}</p>
-        <p class="lak">${m.lak.map(esc).join('<br>')}</p>
+        ${lakHtml(m)}${wordsHtml(m)}
         <p>${t('met.sylls', { n: m.n })} · ${schema}${m.pattern ? `<span class="muted"> · ${yatiText(m)}</span>` : ''}</p>
         ${m.pattern ? strip(m) : ''}`;
       fb = `<p class="res ${right ? 'ok' : 'bad'}" role="status">${right ? t('mq.right') : t('mq.wrong', { a: m.name, b: pm.name })} ${t('mq.schema', { s: schema })}</p>
@@ -3828,10 +3851,20 @@ const MODULES = [
       const pm = E.METRE_BY_ID[q.opts[q.picked]], right = pm.id === q.answer;
       fb = `<p class="res ${right ? 'ok' : 'bad'}" role="status">${right ? t('mq.right') : t('mq.wrong', { a: m.name, b: pm.name })} ${t('met.sylls', { n: m.n })} · ${E.ganaNames(m.pattern).join(' ')} · ${yatiText(m)}.</p>
         ${strip(m)}
-        <p class="lab">${t('met.laks')}</p><p class="lak">${m.lak.map(esc).join('<br>')}</p>
+        <p class="lab">${t('met.laks')}</p>${lakHtml(m)}${wordsHtml(m)}
         <div class="row"><button class="btn btn-p" data-act="next">${lastBtn(ex)}</button></div>`;
     }
     return `<section class="panel q">${head}<div class="opts lst">${opts}</div>${fb}</section>`;
+  }
+
+  function lakHtml(m) {
+    return (m.lakDev ? `<p class="lak-dev">${m.lakDev.map(esc).join('<br>')}</p>` : '') + `<p class="lak">${m.lak.map(esc).join('<br>')}</p>`;
+  }
+
+  function wordsHtml(m) {
+    if (!m.words) return '';
+    const i = LANG === 'it' ? 2 : 1;
+    return `<p class="lab">${t('met.words')}</p><p class="words">${m.words.map(w => `<i>${esc(w[0])}</i> – ${esc(w[i])}`).join('<br>')}</p>`;
   }
 
   function viewYatiQ(q, ex) {
@@ -5705,8 +5738,16 @@ const MODULES = [
   const goTo = (to, dir) => { S.screen = to; S.verse = null; S.sheet = null; S.ref = null; S.hl = null; S.dir = dir || 0; draw(true); };
   const ACT = {
     go(d) {
-      const a = GORDER.indexOf(curTab()), b = GORDER.indexOf(d.to);
-      goTo(d.to, b > a ? 1 : b < a ? -1 : 0);
+      const cur = curTab(), a = GORDER.indexOf(cur), b = GORDER.indexOf(d.to);
+      const dir = b > a ? 1 : b < a ? -1 : 0;
+      // dal modulo a un'altra scheda (es. Impostazioni) e ritorno su «Moduli»: il modulo resta aperto dove l'avevi lasciato
+      if (d.to === 'moduli' && cur !== 'moduli' && S.lastMod && MODSCR.includes(S.lastMod.screen)) {
+        const L = S.lastMod; S.lastMod = null;
+        S.screen = L.screen; S.verse = L.verse; S.sheet = null; S.ref = null; S.hl = null; S.dir = dir; draw(true);
+        return;
+      }
+      if (cur === 'moduli') S.lastMod = (d.to !== 'moduli' && MODSCR.includes(S.screen)) ? { screen: S.screen, verse: S.verse } : null;
+      goTo(d.to, dir);
     },
     home() { goTo('home', -1); },
     moduli() { goTo('moduli', -1); },
@@ -5802,6 +5843,11 @@ const MODULES = [
       themePref = THEMES.includes(d.v) ? d.v : 'auto';
       try { localStorage.setItem(TKEY, themePref); } catch (e) { /* ok */ }
       applyTheme(); draw(false);
+    },
+    setsize(d) {
+      sizePref = SIZES.includes(d.v) ? d.v : '0';
+      try { localStorage.setItem(SKEY, sizePref); } catch (e) { /* ok */ }
+      applySize(); draw(false);
     },
     setlang(d) {
       langPref = d.v === 'auto' || I18N[d.v] ? d.v : 'auto';
