@@ -13,7 +13,8 @@
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=68;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=69;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.6.9 (69): il tasto indietro di Android torna alla schermata di prima invece di chiudere l’app; chiude prima i fogli, negli esercizi chiede conferma, sulla Home esce -->
 <!-- v1.6.8 (68): Chandaḥ, audio in Toṭakam (3 registrazioni) e Sragviṇī (lettori sotto il lakṣaṇa; i file stanno in audio/ e funzionano anche offline); Declinazione dei nomi, bhakti, locativo plurale: «bhaktīṣu» → «bhaktiṣu» -->
 <!-- v1.6.7 (67): tornati i colori della 1.6.3 (indaco, ambra originale, aloni, titolo dorato); restano le novità della 1.6.6 -->
 <!-- v1.6.6 (66): il cronometro si ferma sulla correzione e a schermo spento (non nell’esame), i record di velocità ripartono; i minuti contano anche la lettura di regole e correzioni; in Home domande, test e percentuale di oggi con il dettaglio degli ultimi 7 giorni; frasi a rotazione a giornata vuota -->
@@ -1240,6 +1241,7 @@ const I18N = {
     'lang.name': 'English',
     'word.L': 'laghu', 'word.G': 'guru', 'word.U': 'unmarked',
     'nav.sections': 'Sections', 'back': 'Back',
+    'ask.title': 'Leave?', 'ask.lost': 'This session will not be resumed.', 'ask.daily': 'The daily test will resume where you are.', 'ask.stay': 'Continue', 'ask.leave': 'Leave',
     'tab.home': 'Home', 'tab.modules': 'Modules', 'tab.test': 'Test',
     'tab.metres': 'Metres', 'tab.verses': 'Verses', 'tab.exercises': 'Exercises',
     'days': ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
@@ -1450,6 +1452,7 @@ const I18N = {
     'lang.name': 'Italiano',
     'word.L': 'laghu', 'word.G': 'guru', 'word.U': 'non segnata',
     'nav.sections': 'Sezioni', 'back': 'Indietro',
+    'ask.title': 'Vuoi uscire?', 'ask.lost': 'Questa sessione non verrà ripresa.', 'ask.daily': 'Il Test del giorno riprenderà da dove sei.', 'ask.stay': 'Continua', 'ask.leave': 'Esci',
     'tab.home': 'Home', 'tab.modules': 'Moduli', 'tab.test': 'Test',
     'tab.metres': 'Metri', 'tab.verses': 'Versi', 'tab.exercises': 'Esercizi',
     'days': ['L', 'M', 'M', 'G', 'V', 'S', 'D'],
@@ -3607,7 +3610,7 @@ const MODULES = [
   function clockSync() {
     const ex = S.ex;
     if (!ex || ex.limit) return;
-    const on = S.screen === 'ex' && !ex.done && !!ex.q && !answered(ex.q) && ex.rv == null && !document.hidden;
+    const on = S.screen === 'ex' && !ex.done && !!ex.q && !answered(ex.q) && ex.rv == null && !S.ask && !document.hidden;
     if (on && !ex.run) ex.run = Date.now();
     else if (!on && ex.run) { ex.ms = thinkMs(ex); ex.run = 0; }
   }
@@ -5544,6 +5547,75 @@ const MODULES = [
   }
   const chrome = () => (S.screen === 'ex' ? '' : globalTabs());   // la barra della Home sta in ogni schermata, tranne negli esercizi
 
+  // ---------- tasto indietro del telefono (Android) ----------
+  // Ogni schermata lasciata entra in una «scia»; la cronologia del browser ha tante voci quanti sono i passi da cui si può tornare.
+  // Indietro chiude prima fogli e domande riviste, in esercizio chiede conferma, poi torna alla schermata di prima. Sulla Home esce dall'app.
+  // Le schede interne dei moduli non contano come passi.
+  const NAVF = ['screen', 'tab', 'atab', 'stab', 'mtab', 'verse', 'vm', 'openMetre', 'scan'];
+  let trail = [], navLast = null, navReturning = false, hd = 0, hBusy = false, hTimer = 0;
+  try { hd = (history.state && history.state.vr) || 0; } catch (e) { /* ok */ }
+  const navKey = () => (S.screen === 'chanda' && S.tab === 'versi' ? 'chanda/versi/' + S.vm + '/' + (S.verse || '') : S.screen);
+  const navSnap = () => { const s = {}; NAVF.forEach(f => { s[f] = S[f]; }); return { key: navKey(), s, y: 0 }; };
+  const exLive = () => S.screen === 'ex' && !!S.ex && !S.ex.done;
+  function navTrack() {
+    if (!exLive()) S.ask = false;
+    if (navLast) navLast.y = window.scrollY;
+    if (!navReturning && navLast && navKey() !== navLast.key) {
+      if (S.screen === 'home') trail = [];
+      else if (trail.length && trail[trail.length - 1].key === navKey()) trail.pop();
+      else if (navLast.s.screen !== 'ex') trail.push(navLast);   // in un esercizio chiuso non si rientra
+      if (trail.length > 30) trail.shift();
+    }
+    navReturning = false;
+  }
+  // con la conferma aperta il passo dell'esercizio è già stato consumato dal tasto indietro
+  const navDepth = () => trail.length + (S.sheet ? 1 : 0) + (S.ref ? 1 : 0) + (S.screen === 'ex' && S.ex && S.ex.rv != null ? 1 : 0) + (exLive() && !S.ask ? 1 : 0);
+  function navSync() {
+    navLast = navSnap();
+    if (hBusy) return;
+    const want = navDepth();
+    try {
+      while (hd < want) { history.pushState({ vr: hd + 1 }, ''); hd++; }
+      if (hd > want) {
+        hBusy = true;
+        hTimer = setTimeout(() => { hBusy = false; }, 800);
+        history.go(want - hd);
+      }
+    } catch (e) { hBusy = false; }
+  }
+  function navPrevious() {
+    const p = trail.pop() || { s: { screen: 'home' }, y: 0 };
+    Object.assign(S, p.s);
+    S.ask = false; S.sheet = null; S.ref = null; S.hl = null; S.dir = -1;
+    navReturning = true;
+    draw(true);
+    window.scrollTo(0, p.y || 0);
+  }
+  function navBack() {
+    if (S.ref) { S.ref = null; draw(false); }
+    else if (S.sheet) { S.sheet = null; draw(false); }
+    else if (S.ask) { S.ask = false; draw(false); }
+    else if (S.screen === 'ex' && S.ex && S.ex.rv != null) { S.ex.rv = null; S.dir = 1; draw(true); }
+    else if (exLive()) { S.ask = true; draw(false); }
+    else if (trail.length) navPrevious();
+  }
+  window.addEventListener('popstate', e => {
+    const d = (e.state && e.state.vr) || 0, own = hBusy, was = hd;
+    hBusy = false; clearTimeout(hTimer);
+    hd = d;
+    if (!own && d < was) navBack();
+    navSync();
+  });
+  function askView() {
+    return `<div class="sheet-bg" data-act="ask-stay"><div class="sheet" role="alertdialog" aria-modal="true" aria-label="${esc(t('ask.title'))}" data-stop="1">
+      <span class="grab" aria-hidden="true"></span>
+      <h2 class="sheet-t">${t('ask.title')}</h2>
+      <p class="muted">${t(S.ex && S.ex.type === 'daily' ? 'ask.daily' : 'ask.lost')}</p>
+      <button class="btn btn-p wide" data-act="ask-stay">${t('ask.stay')}</button>
+      <button class="btn wide" style="margin-top:10px" data-act="ask-leave">${t('ask.leave')}</button>
+    </div></div>`;
+  }
+
   // l'indicatore delle barre parte da dove si trovava e scorre alla nuova voce
   function initThumbs() {
     const seen = {};
@@ -5597,13 +5669,14 @@ const MODULES = [
     } catch (e) { return false; }
   }
   function draw(top) {
+    navTrack();
     clockSync();
     noteDaily();
     const y = window.scrollY, dir = S.dir;
     S.dir = 0; S.still = !top;
     // da una domanda all'altra si muove solo la scheda dell'esercizio (vedi .push-f / .push-b)
     const slide = !!top && dir !== 0 && S.screen === 'ex' && drawScr === 'ex';
-    const html = `<div class="pg${slide ? (dir > 0 ? ' push-f' : ' push-b') : dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '') + (S.ref ? refSheetView() : '');
+    const html = `<div class="pg${slide ? (dir > 0 ? ' push-f' : ' push-b') : dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '') + (S.ref ? refSheetView() : '') + (S.ask ? askView() : '');
     if (top || !morphInto(app, html)) app.innerHTML = html;   // stessa schermata: aggiornamento sul posto; cambio schermata o errore: riscrittura completa
     initThumbs();
     const on = app.querySelector('.np-b.on');
@@ -5613,6 +5686,7 @@ const MODULES = [
     Upd.sync();
     drawScr = S.screen;
     recCapture(); tyFocus();
+    navSync();
   }
   let drawScr = null;
 
@@ -5627,6 +5701,8 @@ const MODULES = [
     moduli() { goTo('moduli', -1); },
     progress() { goTo('progress', 1); },
     week7() { S.sheet = 'week7'; draw(false); },
+    'ask-stay'(d, b, e) { if (e.target && e.target.closest && e.target.closest('[data-stop]') && !e.target.closest('button')) return; S.ask = false; draw(false); },
+    'ask-leave'() { navPrevious(); },
     searchgo(d) {
       const k = d.k, id = d.id;
       S.hl = null;
@@ -6005,7 +6081,7 @@ const MODULES = [
     const box = document.getElementById('q-res');
     if (box) box.innerHTML = searchResults(S.q);
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet || S.ref)) { S.sheet = null; S.ref = null; draw(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet || S.ref || S.ask)) { S.sheet = null; S.ref = null; S.ask = false; draw(false); } });
   document.addEventListener('input', e => { if (e.target && e.target.id === 'ty-in' && S.ex && S.ex.q) S.ex.q.text = e.target.value; });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'ty-in') { e.preventDefault(); tyAnswer(false); } });
   app.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.ty-k')) e.preventDefault(); });   // i tasti non tolgono il fuoco al campo
@@ -6060,7 +6136,7 @@ const MODULES = [
 
   // 2) scorrere la pagina da un lato all'altro: scheda successiva o precedente; verso destra = indietro
   function swipe(dir) {   // dir +1: dito verso sinistra (avanti), -1: dito verso destra (indietro)
-    if (S.sheet || S.ref) return;
+    if (S.sheet || S.ref || S.ask) return;
     const sc = S.screen;
     if (sc === 'ex') { exSwipe(dir); return; }
     if (sc === 'home' || sc === 'moduli' || sc === 'test' || sc === 'cerca' || sc === 'settings') {
