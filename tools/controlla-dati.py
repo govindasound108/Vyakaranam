@@ -6,6 +6,7 @@ Legge index.html (senza modificarlo) e verifica:
   - pronomi: 7 righe x 3 colonne
   - verbi: 3 x 3, e la parte evidenziata della desinenza chiude davvero la forma
   - vocabolario: campi pieni, nessun doppione, devanāgarī coerente con l'IAST
+  - audio: lettore presente, file collegati ai metri ed elencati in sw.js
   - versione: window.VR_N in index.html = VERSION in sw.js
 Non controlla (ancora): versi e scansione dei metri, sūtra del sandhi.
 Esce con codice 1 se trova errori; gli avvisi (celle aperte sul Notion) non bloccano."""
@@ -138,6 +139,19 @@ if not vr or not sw:
     errors.append("versione: non trovo VR_N o VERSION")
 elif vr.group(1) != sw.group(1):
     errors.append("versione: VR_N=%s in index.html ma sw.js dice v%s (lancia tools/sync-sw-version.py)" % (vr.group(1), sw.group(1)))
+
+# ---- audio ----
+swjs = (root / "sw.js").read_text(encoding="utf-8")
+for src in sorted(set(re.findall(r"src: '(audio/[^']+)'", html))):
+    if not (root / src).is_file():
+        errors.append("audio: manca il file %s" % src)
+    if '"%s"' % src not in swjs:
+        errors.append("audio: %s non è nell'elenco offline di sw.js" % src)
+for f in sorted((root / "audio").glob("*.m4a")):
+    if "src: 'audio/%s'" % f.name not in html:
+        errors.append("audio: %s non è collegato a nessun metro" % f.name)
+if "${audioBlock(m)}" not in html or "function audioBlock(" not in html:
+    errors.append("audio: manca il lettore (audioBlock) in Chandaḥ")
 
 print("Controllati: %d nomi, %d pronomi, %d verbi, %d parole di vocabolario" % (len(NOUNS or []), len(PRONS or []), len(VERBS or []), len(VOCAB or [])))
 for w in warns:

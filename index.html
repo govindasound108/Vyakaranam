@@ -13,7 +13,8 @@
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=69;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=70;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<!-- v1.7.0 (70): Chandaḥ, tornato il lettore audio sotto il lakṣaṇa (mancava dalla 1.5.8) e ricollegato l’audio di Śikhariṇī; Toṭakam e Sragviṇī ora si ascoltano; nella copia in cornice i lettori non compaiono perché i file stanno solo in audio/ -->
 <!-- v1.6.9 (69): il tasto indietro di Android torna alla schermata di prima invece di chiudere l’app; chiude prima i fogli, negli esercizi chiede conferma, sulla Home esce -->
 <!-- v1.6.8 (68): Chandaḥ, audio in Toṭakam (3 registrazioni) e Sragviṇī (lettori sotto il lakṣaṇa; i file stanno in audio/ e funzionano anche offline); Declinazione dei nomi, bhakti, locativo plurale: «bhaktīṣu» → «bhaktiṣu» -->
 <!-- v1.6.7 (67): tornati i colori della 1.6.3 (indaco, ambra originale, aloni, titolo dorato); restano le novità della 1.6.6 -->
@@ -308,6 +309,8 @@ html.bars-off .tabs { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opa
 .mh-sub { display: block; color: var(--soft); font-size: 14px; margin-top: 2px; }
 .detail { padding: 2px 16px 18px 14px; }
 .lak { font: italic 400 16px/1.65 var(--f-serif); margin: 0; }
+.aud { margin: 10px 0 2px; display: grid; gap: 8px; }
+.aud audio { width: 100%; height: 40px; display: block; }
 .vlink { display: block; width: 100%; text-align: left; padding: 11px 16px; margin: 0 0 8px; min-height: 46px; background: var(--cell); border: 0; border-radius: 16px;
   box-shadow: inset 0 0 0 1px var(--hair); font: 500 15px var(--f-ui); color: var(--ink); cursor: pointer; }
 .vlink:active { background: var(--sel-bg); }
@@ -1018,7 +1021,7 @@ const Engine = (function () {
     metre('malini', 'Mālinī', 'मालिनी', ['na', 'na', 'ma', 'ya', 'ya'], '', [8],
       ['nana-maya-yayuteyaṃ mālinī bhogilokaiḥ']),
     metre('shikharini', 'Śikhariṇī', 'शिखरिणी', ['ya', 'ma', 'na', 'sa', 'bha'], 'LG', [6],
-      ['rasairudraiśchinnā yamanasabhalāgāḥ śikhariṇī']),
+      ['rasairudraiśchinnā yamanasabhalāgāḥ śikhariṇī'], { audio: [{ src: 'audio/shikharini-lakshana.m4a' }] }),
     metre('mandakranta', 'Mandākrāntā', 'मन्दाक्रान्ता', ['ma', 'bha', 'na', 'ta', 'ta'], 'GG', [4, 10],
       ['mandākrāntāmbudhi-rasanagair ma-bha-nau tau ga-yugmam']),
     metre('shardula', 'Śārdūlavikrīḍita', 'शार्दूलविक्रीडितम्', ['ma', 'sa', 'ja', 'sa', 'ta', 'ta'], 'G', [12],
@@ -1347,7 +1350,7 @@ const I18N = {
     'met.formula': 'The formula', 'met.ganas': 'The gaṇas',
     'met.trick': 'A trick added by the app: each gaṇa is its own syllable plus the next two in the formula. ya-mā-tā = laghu guru guru, mā-tā-rā = guru guru guru.',
     'met.practiceGana': 'Practise the gaṇas', 'met.sylls': '{n} syllables',
-    'met.laks': 'Lakṣaṇa', 'met.pattern': 'Pattern',
+    'met.laks': 'Lakṣaṇa', 'met.listen': 'Listen to the lakṣaṇa', 'met.pattern': 'Pattern',
     'met.versesIn': 'Verses in the app', 'met.noVerses': 'No verses yet for this metre.',
     'rule.anustup': 'Syllable 5 laghu, 6 guru, 7 laghu in the 2nd and 4th pāda',
     'yati.none': 'no fixed pause in the course', 'yati.pause': 'pause (yati) {s}',
@@ -1558,7 +1561,7 @@ const I18N = {
     'met.formula': 'La formula', 'met.ganas': 'I gaṇa',
     'met.trick': 'Trucco, aggiunto dall’app: ogni gaṇa è la sua sillaba più le due successive nella formula. ya-mā-tā = laghu guru guru, mā-tā-rā = guru guru guru.',
     'met.practiceGana': 'Esercitati sui gaṇa', 'met.sylls': '{n} sillabe',
-    'met.laks': 'Lakṣaṇa', 'met.pattern': 'Schema',
+    'met.laks': 'Lakṣaṇa', 'met.listen': 'Ascolta il lakṣaṇa', 'met.pattern': 'Schema',
     'met.versesIn': 'Versi nell\'app', 'met.noVerses': 'Nessun verso ancora per questo metro.',
     'rule.anustup': '5ª sillaba laghu, 6ª guru, 7ª laghu nel 2° e 4° pāda',
     'yati.none': 'nessuna pausa fissa nel corso', 'yati.pause': 'pausa (yati) {s}',
@@ -3158,6 +3161,13 @@ const MODULES = [
     return topbar(`${t('ch.title')} <span class="dev-s">छन्दः</span>`, t('ch.sub'), 'moduli', t('tab.modules'), chandaNav()) + body;
   }
 
+  // audio di un metro (file in audio/, solo se ce n'è almeno uno); con più registrazioni ognuna ha il suo lettore.
+  // Nella copia in cornice i file non ci sono: lì il lettore non si mostra.
+  function audioBlock(m) {
+    const a = m.audio || [];
+    if (!a.length || document.documentElement.classList.contains('in-frame')) return '';
+    return `<div class="aud">` + a.map((x, i) => `<audio controls preload="none" src="${esc(x.src)}" aria-label="${esc(t('met.listen') + (a.length > 1 ? ' ' + (i + 1) : ''))}"></audio>`).join('') + `</div>`;
+  }
   function viewMetri() {
     const gOpen = S.openMetre === 'gana';
     const gtab = E.GANA_ORDER.map(n => `<li><span class="gn-n">${n}<span class="dev-s">${E.toDevanagari(n)}</span></span>
@@ -3191,6 +3201,7 @@ const MODULES = [
           ${open ? `<div class="detail">
             <p class="lab">${t('met.laks')}</p>
             <p class="lak">${m.lak.map(esc).join('<br>')}</p>
+            ${audioBlock(m)}
             <p class="lab">${t('met.pattern')}</p>
             <p>${m.pattern ? E.ganaNames(m.pattern).join(' · ') + `<span class="muted"> · ${yatiText(m)}</span>` : esc(ruleOf(m))}</p>
             ${m.pattern ? strip(m) : ''}
