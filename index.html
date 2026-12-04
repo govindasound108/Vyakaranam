@@ -13,8 +13,11 @@
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=75;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=78;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
 <!-- v1.7.5 (75): Chandaḥ, parola per parola e lakṣaṇa in devanāgarī (Bhujaṅgaprayāta, Toṭakam, Sragviṇī); tornando su «Moduli» da un'altra scheda il modulo resta aperto; testi più grandi, impostazione «Dimensione testo» (Normale / Grande / Più grande), tabelle con testi più grandi dove entrano senza andare a capo -->
+<!-- v1.7.6 (76): Chandaḥ, audio del lakṣaṇa in Bhujaṅgaprayāta (nuovo) e Toṭakam (nuova registrazione, la prima della lista); i file stanno in audio/ e funzionano anche offline -->
+<!-- v1.7.7 (77): Sandhi, regole: il testo di ogni sūtra ha lo stesso stile in grassetto di Analisi sillabica -->
+<!-- v1.7.8 (78): Sandhi, regole: «Sūtra» davanti al numero; Chandaḥ: gli audio delle registrazioni (Toṭakam, Sragviṇī) stanno sotto il parola per parola, quelli brevi del lakṣaṇa restano sotto il lakṣaṇa -->
 <!-- v1.7.0 (70): Chandaḥ, tornato il lettore audio sotto il lakṣaṇa (mancava dalla 1.5.8) e ricollegato l’audio di Śikhariṇī; Toṭakam e Sragviṇī ora si ascoltano; nella copia in cornice i lettori non compaiono perché i file stanno solo in audio/ -->
 <!-- v1.6.9 (69): il tasto indietro di Android torna alla schermata di prima invece di chiudere l’app; chiude prima i fogli, negli esercizi chiede conferma, sulla Home esce -->
 <!-- v1.6.8 (68): Chandaḥ, audio in Toṭakam (3 registrazioni) e Sragviṇī (lettori sotto il lakṣaṇa; i file stanno in audio/ e funzionano anche offline); Declinazione dei nomi, bhakti, locativo plurale: «bhaktīṣu» → «bhaktiṣu» -->
@@ -1020,11 +1023,11 @@ const Engine = (function () {
       ['māt tau gau cet śālinī vedalokaiḥ']),
     metre('bhujangaprayata', 'Bhujaṅgaprayāta', 'भुजङ्गप्रयात', ['ya', 'ya', 'ya', 'ya'], '', [3, 6, 9],
       ['bhujaṅgaprayātaś caturbhir yakāraiḥ'], 
-      { lakDev: ['भुजङ्गप्रयातश्चतुर्भिर्यकारैः'], words: [['bhujaṅga', 'snake', 'serpente'], ['prayāta', 'movement', 'movimento'], ['caturbhiḥ', 'four times', 'quattro volte'], ['yakāraiḥ', 'with the ya-gaṇa', 'con il ya-gaṇa']] }),
+      { lakDev: ['भुजङ्गप्रयातश्चतुर्भिर्यकारैः'], words: [['bhujaṅga', 'snake', 'serpente'], ['prayāta', 'movement', 'movimento'], ['caturbhiḥ', 'four times', 'quattro volte'], ['yakāraiḥ', 'with the ya-gaṇa', 'con il ya-gaṇa']], audio: [{ src: 'audio/bhujanga-prayata.m4a' }] }),
     metre('totaka', 'Toṭakam', 'तोटकम्', ['sa', 'sa', 'sa', 'sa'], '', [3, 6, 9],
-      ['iha toṭakam ambudhisaiḥ prathitam'], { lakDev: ['इह तोटकमम्बुधिसैः प्रथितम्'], words: [['iha', 'here', 'qui'], ['toṭakam', 'name', 'nome'], ['ambudhi', 'oceans (they can count as 7 or 4; here 4, the directions)', 'oceani (possono valere 7 o 4; qui 4, le direzioni)'], ['saiḥ', 'with the sa-gaṇa', 'con il sa-gaṇa'], ['prathitam', 'as known as', 'noto come']], audio: [{ src: 'audio/totakam-1.m4a' }, { src: 'audio/totakam-2.m4a' }, { src: 'audio/totakam-3.m4a' }] }),
+      ['iha toṭakam ambudhisaiḥ prathitam'], { lakDev: ['इह तोटकमम्बुधिसैः प्रथितम्'], words: [['iha', 'here', 'qui'], ['toṭakam', 'name', 'nome'], ['ambudhi', 'oceans (they can count as 7 or 4; here 4, the directions)', 'oceani (possono valere 7 o 4; qui 4, le direzioni)'], ['saiḥ', 'with the sa-gaṇa', 'con il sa-gaṇa'], ['prathitam', 'as known as', 'noto come']], audio: [{ src: 'audio/totakam-lakshana.m4a' }, { src: 'audio/totakam-1.m4a', w: 1 }, { src: 'audio/totakam-2.m4a', w: 1 }, { src: 'audio/totakam-3.m4a', w: 1 }] }),
     metre('sragvini', 'Sragviṇī', 'स्रग्विणी', ['ra', 'ra', 'ra', 'ra'], '', [3, 6, 9],
-      ['raiś caturbhir yutā sragviṇī sammatā'], { lakDev: ['रैश्चतुर्भिर्युता स्रग्विणी सम्मता'], words: [['raiḥ', 'with the ra-gaṇa', 'con il ra-gaṇa'], ['caturbhiḥ', 'four times', 'quattro volte'], ['yutā', 'put together', 'unita'], ['sragviṇī', 'name', 'nome'], ['sammatā', 'to be agreed upon by the scholars’ community', 'da essere accettata dalla comunità dei dotti']], audio: [{ src: 'audio/sragvini.m4a' }] }),
+      ['raiś caturbhir yutā sragviṇī sammatā'], { lakDev: ['रैश्चतुर्भिर्युता स्रग्विणी सम्मता'], words: [['raiḥ', 'with the ra-gaṇa', 'con il ra-gaṇa'], ['caturbhiḥ', 'four times', 'quattro volte'], ['yutā', 'put together', 'unita'], ['sragviṇī', 'name', 'nome'], ['sammatā', 'to be agreed upon by the scholars’ community', 'da essere accettata dalla comunità dei dotti']], audio: [{ src: 'audio/sragvini.m4a', w: 1 }] }),
     metre('vasantatilaka', 'Vasantatilakā', 'वसन्ततिलक', ['ta', 'bha', 'ja', 'ja'], 'GG', [8],
       ['uktā vasantatilakā tabhajā jagau gaḥ']),
     metre('malini', 'Mālinī', 'मालिनी', ['na', 'na', 'ma', 'ya', 'ya'], '', [8],
@@ -3185,8 +3188,8 @@ const MODULES = [
 
   // audio di un metro (file in audio/, solo se ce n'è almeno uno); con più registrazioni ognuna ha il suo lettore.
   // Nella copia in cornice i file non ci sono: lì il lettore non si mostra.
-  function audioBlock(m) {
-    const a = m.audio || [];
+  function audioBlock(m, after) {
+    const a = (m.audio || []).filter(x => !!x.w === !!after);
     if (!a.length || document.documentElement.classList.contains('in-frame')) return '';
     return `<div class="aud">` + a.map((x, i) => `<audio controls preload="none" src="${esc(x.src)}" aria-label="${esc(t('met.listen') + (a.length > 1 ? ' ' + (i + 1) : ''))}"></audio>`).join('') + `</div>`;
   }
@@ -3225,6 +3228,7 @@ const MODULES = [
             ${lakHtml(m)}
             ${audioBlock(m)}
             ${wordsHtml(m)}
+            ${audioBlock(m, true)}
             <p class="lab">${t('met.pattern')}</p>
             <p>${m.pattern ? E.ganaNames(m.pattern).join(' · ') + `<span class="muted"> · ${yatiText(m)}</span>` : esc(ruleOf(m))}</p>
             ${m.pattern ? strip(m) : ''}
@@ -5139,7 +5143,7 @@ const MODULES = [
     const info = SUT_INFO[s.n], expl = info ? info[LANG === 'it' ? 1 : 0] : '';
     const exs = SANDHI.EX.filter(x => x.s === s.n && x.r && x.a !== 'madhu').slice(0, lim || 4).map(x => `<li class="sa-eg">${esc(x.text)}</li>`).join('');
     return `<li class="sa-sx${open ? ' open' : ''}"><button type="button" class="sa-sb" data-act="sutx" data-n="${s.n}" aria-expanded="${open}">
-          <span class="sa-n">${s.n}</span><span class="sa-t">${esc(s.t)}<span class="sa-od">${sdev(s.t)}</span>${forms ? `<span class="sa-fms">${forms}</span>` : ''}</span>${CHEV}</button>
+          <span class="sa-n">${t('sa.sutra', { n: s.n })}</span><span class="sa-t"><span class="sl-sut">${esc(s.t)}</span><span class="sa-od">${sdev(s.t)}</span>${forms ? `<span class="sa-fms">${forms}</span>` : ''}</span>${CHEV}</button>
         ${open ? `<div class="sa-bd">${expl ? `<p class="sa-ex">${esc(expl)}</p>` : `<p class="sa-ex muted">${t('sa.noexp')}</p>`}${exs ? `<ul class="sa-egs">${exs}</ul>` : ''}</div>` : ''}</li>`;
   }
   function viewSandhiRegole() {
