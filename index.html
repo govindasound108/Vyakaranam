@@ -13,11 +13,12 @@
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=78;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=79;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
 <!-- v1.7.5 (75): Chandaḥ, parola per parola e lakṣaṇa in devanāgarī (Bhujaṅgaprayāta, Toṭakam, Sragviṇī); tornando su «Moduli» da un'altra scheda il modulo resta aperto; testi più grandi, impostazione «Dimensione testo» (Normale / Grande / Più grande), tabelle con testi più grandi dove entrano senza andare a capo -->
 <!-- v1.7.6 (76): Chandaḥ, audio del lakṣaṇa in Bhujaṅgaprayāta (nuovo) e Toṭakam (nuova registrazione, la prima della lista); i file stanno in audio/ e funzionano anche offline -->
 <!-- v1.7.7 (77): Sandhi, regole: il testo di ogni sūtra ha lo stesso stile in grassetto di Analisi sillabica -->
 <!-- v1.7.8 (78): Sandhi, regole: «Sūtra» davanti al numero; Chandaḥ: gli audio delle registrazioni (Toṭakam, Sragviṇī) stanno sotto il parola per parola, quelli brevi del lakṣaṇa restano sotto il lakṣaṇa -->
+<!-- v1.7.9 (79): Chandaḥ, Sragviṇī: tre versi da Vedabase (ŚB 4.7.45, 4.7.46, 4.7.47), scansione GLG×4 verificata con il motore dell'app; compaiono in Versi e negli esercizi -->
 <!-- v1.7.0 (70): Chandaḥ, tornato il lettore audio sotto il lakṣaṇa (mancava dalla 1.5.8) e ricollegato l’audio di Śikhariṇī; Toṭakam e Sragviṇī ora si ascoltano; nella copia in cornice i lettori non compaiono perché i file stanno solo in audio/ -->
 <!-- v1.6.9 (69): il tasto indietro di Android torna alla schermata di prima invece di chiudere l’app; chiude prima i fogli, negli esercizi chiede conferma, sulla Home esce -->
 <!-- v1.6.8 (68): Chandaḥ, audio in Toṭakam (3 registrazioni) e Sragviṇī (lettori sotto il lakṣaṇa; i file stanno in audio/ e funzionano anche offline); Declinazione dei nomi, bhakti, locativo plurale: «bhaktīṣu» → «bhaktiṣu» -->
@@ -1245,6 +1246,21 @@ const VERSES = [
     id: 'madhurastaka-2', metre: 'totaka', ref: 'Madhurāṣṭakam 2 (Vallabhācārya)', src: 'web', site: 'shlokam.org',
     url: 'https://shlokam.org/?p=112669',
     lines: ['vacanaṁ madhuraṁ caritaṁ madhuraṁ', 'vasanaṁ madhuraṁ valitaṁ madhuram', 'calitaṁ madhuraṁ bhramitaṁ madhuraṁ', 'madhurādhi-pater akhilaṁ madhuram']
+  },
+  {
+    id: 'sb-4-7-45', metre: 'sragvini', ref: 'Śrīmad-Bhāgavatam 4.7.45', src: 'vedabase',
+    url: 'https://vedabase.io/en/library/sb/4/7/45/',
+    lines: ['tvaṁ kratus tvaṁ havis tvaṁ hutāśaḥ svayaṁ', 'tvaṁ hi mantraḥ samid-darbha-pātrāṇi ca', 'tvaṁ sadasyartvijo dampatī devatā', 'agnihotraṁ svadhā soma ājyaṁ paśuḥ']
+  },
+  {
+    id: 'sb-4-7-46', metre: 'sragvini', ref: 'Śrīmad-Bhāgavatam 4.7.46', src: 'vedabase',
+    url: 'https://vedabase.io/en/library/sb/4/7/46/',
+    lines: ['tvaṁ purā gāṁ rasāyā mahā-sūkaro', 'daṁṣṭrayā padminīṁ vāraṇendro yathā', 'stūyamāno nadal līlayā yogibhir', 'vyujjahartha trayī-gātra yajña-kratuḥ']
+  },
+  {
+    id: 'sb-4-7-47', metre: 'sragvini', ref: 'Śrīmad-Bhāgavatam 4.7.47', src: 'vedabase',
+    url: 'https://vedabase.io/en/library/sb/4/7/47/',
+    lines: ['sa prasīda tvam asmākam ākāṅkṣatāṁ', 'darśanaṁ te paribhraṣṭa-sat-karmaṇām', 'kīrtyamāne nṛbhir nāmni yajñeśa te', 'yajña-vighnāḥ kṣayaṁ yānti tasmai namaḥ']
   },
 ];
 
