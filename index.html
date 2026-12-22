@@ -13,12 +13,13 @@
 .panel .row:has(> [data-act="next"]) { position: sticky; bottom: 12px; z-index: 6; margin: 12px 0 0; padding: 14px 0 4px; background: linear-gradient(to top, var(--paper) 68%, transparent); }
 </style><meta name="theme-color" content="#FDFAF3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vyākaraṇam"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <title>Harināmāmṛta-vyākaraṇam</title>
-<script>window.VR_N=79;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
+<script>window.VR_N=80;try{if(window.self!==window.top)document.documentElement.classList.add("in-frame")}catch(e){document.documentElement.classList.add("in-frame")}</script>
 <!-- v1.7.5 (75): Chandaḥ, parola per parola e lakṣaṇa in devanāgarī (Bhujaṅgaprayāta, Toṭakam, Sragviṇī); tornando su «Moduli» da un'altra scheda il modulo resta aperto; testi più grandi, impostazione «Dimensione testo» (Normale / Grande / Più grande), tabelle con testi più grandi dove entrano senza andare a capo -->
 <!-- v1.7.6 (76): Chandaḥ, audio del lakṣaṇa in Bhujaṅgaprayāta (nuovo) e Toṭakam (nuova registrazione, la prima della lista); i file stanno in audio/ e funzionano anche offline -->
 <!-- v1.7.7 (77): Sandhi, regole: il testo di ogni sūtra ha lo stesso stile in grassetto di Analisi sillabica -->
 <!-- v1.7.8 (78): Sandhi, regole: «Sūtra» davanti al numero; Chandaḥ: gli audio delle registrazioni (Toṭakam, Sragviṇī) stanno sotto il parola per parola, quelli brevi del lakṣaṇa restano sotto il lakṣaṇa -->
 <!-- v1.7.9 (79): Chandaḥ, Sragviṇī: tre versi da Vedabase (ŚB 4.7.45, 4.7.46, 4.7.47), scansione GLG×4 verificata con il motore dell'app; compaiono in Versi e negli esercizi -->
+<!-- v1.8.0 (80): grafica: titolo in devanāgarī non più tagliato in Home; tabelle senza parole spezzate e senza testo fuori dalle caselle; dopo la risposta l'esito si vede sempre sopra «Avanti»; griglia dei gruppi hari leggibile; linee tra le righe degli elenchi. Progressi: ultimi sette giorni, ogni giorno conserva il suo obiettivo; Test del giorno: resta «fatto» se lo si ricomincia e si ripristina dal punto più avanti -->
 <!-- v1.7.0 (70): Chandaḥ, tornato il lettore audio sotto il lakṣaṇa (mancava dalla 1.5.8) e ricollegato l’audio di Śikhariṇī; Toṭakam e Sragviṇī ora si ascoltano; nella copia in cornice i lettori non compaiono perché i file stanno solo in audio/ -->
 <!-- v1.6.9 (69): il tasto indietro di Android torna alla schermata di prima invece di chiudere l’app; chiude prima i fogli, negli esercizi chiede conferma, sulla Home esce -->
 <!-- v1.6.8 (68): Chandaḥ, audio in Toṭakam (3 registrazioni) e Sragviṇī (lettori sotto il lakṣaṇa; i file stanno in audio/ e funzionano anche offline); Declinazione dei nomi, bhakti, locativo plurale: «bhaktīṣu» → «bhaktiṣu» -->
@@ -183,7 +184,7 @@ p { margin: 0 0 8px; }
 /* --- testata e navigazione --- */
 .hero { padding: 64px 4px 6px; text-align: center; }
 .eyebrow { font: 600 13px var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 0 0 10px; }
-.hero-dev { font: 600 40px/1.2 var(--f-dev); letter-spacing: .02em; margin: 0 0 2px;
+.hero-dev { font: 600 40px/1.2 var(--f-dev); letter-spacing: .02em; margin: -.35em 0 2px; padding-top: .35em;   /* spazio per i segni sopra la linea: lo sfondo ritagliato sul testo altrimenti li taglia */
   background: linear-gradient(180deg, var(--ti-a), var(--ti-b)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 8px var(--ti-glow)) drop-shadow(0 1px 0 var(--ti-sh)); }
 .hero-t { font: 600 38px/1.15 var(--f-serif); letter-spacing: .015em; margin: 0; text-shadow: 0 0 3px var(--ti-sh), 0 1px 1px var(--ti-sh), 0 0 6px var(--ti-glow); text-wrap: balance; }
@@ -287,8 +288,7 @@ html.bars-off .tabs { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opa
 
 /* un unico blocco con righe separate da una linea sottile (moduli, metri, versi, esercizi) */
 .mods, .list { display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; }
-.mods > *, .list > * { border-bottom: 1px solid var(--hair); }
-.mods > *:last-child, .list > *:last-child { border-bottom: 0; }
+.mods > *:not(:last-child), .list > *:not(:last-child) { border-bottom: 1px solid var(--hair); }
 .mod, .vrow { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 13px 16px 13px 14px; min-height: 68px;
   background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; transition: background .16s ease; }
 .mod:active, .vrow:active { background: var(--fill); }
@@ -508,7 +508,7 @@ tr:last-child td { border-bottom: 0; }
   font: 700 12px/1.2 var(--f-ui); overflow-wrap: anywhere; border-bottom: 1px solid color-mix(in srgb, var(--accent-fill) 50%, transparent); }
 .at thead th i { display: block; font: 500 11px/1.1 var(--f-ui); font-style: normal; opacity: .75; }
 .at thead .sp { border-left: 1px solid color-mix(in srgb, var(--accent-fill) 50%, transparent); }
-.at .rh { text-align: left; padding: 5px 4px 5px 10px; background: var(--fill); color: var(--soft); font: 600 12px/1.25 var(--f-ui); overflow-wrap: anywhere; }
+.at .rh { text-align: left; padding: 5px 2px 5px 8px; background: var(--fill); color: var(--soft); font: 600 12px/1.25 var(--f-ui); overflow-wrap: break-word; }
 .at .rh .dev-s { display: block; margin: 0; font-size: 13px; }
 .at .alt { background: color-mix(in srgb, var(--accent-fill) 11%, var(--cell)); }
 .at .d { display: block; font: 500 22px/1.25 var(--f-dev); }
@@ -528,7 +528,12 @@ tr:last-child td { border-bottom: 0; }
 .list.flat .vrow, .list.flat .metre-h { padding-left: 2px; padding-right: 2px; }
 .list.flat .detail { padding-left: 2px; padding-right: 2px; }
 /* paradigmi (Nomi, Pronomi, Verbi): tabelle vere, righe = casi o persone, colonne = singolare, duale, plurale */
-.at.tp td { padding: 7px 3px; font: 500 14px/1.25 var(--f-serif); overflow-wrap: break-word; }
+/* le colonne si adattano alla forma più lunga: nessuna parola va a capo a metà */
+.at.tp { table-layout: auto; }
+.at.tp td { padding: 7px 3px; font: 500 14px/1.25 var(--f-serif); overflow-wrap: normal; }
+.at.tp .rh, .at.tp thead th { overflow-wrap: normal; }
+@media (max-width: 400px) { .at.tp td { padding: 7px 1px; font-size: 13px; } .at.tp .rh { padding: 5px 1px 5px 6px; font-size: 11px; } }
+@media (max-width: 350px) { .at.tp td { padding: 7px 0; font-size: 11.5px; } .at.tp .rh { padding-left: 4px; } .at.tp thead th { letter-spacing: -.02em; } }
 .at.tp td .dv { display: block; margin-top: 1px; font: 400 13px var(--f-dev); color: var(--soft); }
 .at.tp td.x { color: color-mix(in srgb, var(--ink) 55%, transparent); }
 .at .rh small { display: block; font: italic 400 10.5px var(--f-serif); color: var(--soft); }
@@ -575,6 +580,7 @@ html.bars-off .nav.seg-nav .modbar { transform: none; opacity: 1; }
 .hg-h.on i { opacity: .85; }
 .hg-c.alt { background: color-mix(in srgb, var(--accent-fill) 11%, var(--cell)); }
 .hg-c.on { background: color-mix(in srgb, var(--accent-fill) 34%, var(--cell)); box-shadow: inset 0 0 0 2px var(--accent-fill); }
+.hg-c.on .al-i { color: inherit; }
 .hg-c.mk { box-shadow: inset 0 0 0 2.5px var(--accent); }
 .hg-c.mk .al-d { font-weight: 700; }
 .hg-grp { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 0; padding: 7px 12px; border-radius: 12px; font: 500 12px var(--f-ui);
@@ -583,7 +589,9 @@ html.bars-off .nav.seg-nav .modbar { transform: none; opacity: 1; }
 .hg-grp b { font-weight: 700; }
 .hg-grp .dev-s { margin: 0; color: inherit; opacity: .85; }
 .hg-grp.on { background: var(--accent-fill); color: var(--on-accent); box-shadow: none; }
-.hg.has-hl .hg-c:not(.on), .hg.has-hl .hg-h:not(.on), .hg.has-hl .hg-grp:not(.on) { opacity: .45; }
+/* il resto della griglia arretra perdendo la tinta, non il contrasto: dopo la risposta si deve poter leggere */
+.hg.has-hl .hg-c:not(.on):not(.mk), .hg.has-hl .hg-h:not(.on), .hg.has-hl .hg-grp:not(.on) { background: none; color: var(--soft); box-shadow: inset 0 0 0 1px var(--hair); }
+.hg.has-hl .hg-h:not(.on) i, .hg.has-hl .hg-grp:not(.on) .dev-s { opacity: 1; }
 .hg.sm .al-c { min-height: 48px; }
 .hg.sm .al-d { font-size: 22px; }
 .hg.sm .al-i { font-size: 11px; }
@@ -817,12 +825,16 @@ html { overscroll-behavior-y: contain; overscroll-behavior-x: none; }
 .mname small { display: block; font: italic 400 13px/1.2 var(--f-serif); color: var(--soft); margin-top: 1px; }
 .opts.g3 .mname { font-size: 15px; text-align: center; overflow-wrap: normal; }
 .np-r { overflow-wrap: normal; }
-.np-t { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr)); gap: 5px; margin: 8px 0 4px; }
-.np-h { font: 600 11px var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--soft); padding: 4px 2px; text-align: center; align-self: end; }
-.np-r { font: 600 10.5px/1.25 var(--f-ui); color: var(--soft); padding: 4px 0; align-self: center; overflow-wrap: break-word; }
+.np-t { display: grid; grid-template-columns: repeat(4, minmax(min-content, 1fr)); gap: 5px; margin: 8px 0 4px; }
+.np-h { font: 600 11px var(--f-ui); color: var(--soft); padding: 4px 2px; text-align: center; align-self: end; }
+.np-r { font: 600 10.5px/1.25 var(--f-ui); color: var(--soft); padding: 4px 0; align-self: center; overflow-wrap: normal; }
 .np-r small { display: block; font: 400 11px var(--f-serif); font-style: italic; color: var(--soft); }
 .np-c { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; min-height: 54px; padding: 5px 2px; border-radius: 14px;
-  background: var(--cell); box-shadow: inset 0 0 0 1px var(--hair); font: 500 13px/1.2 var(--f-serif); overflow-wrap: break-word; border: 0; color: inherit; }
+  background: var(--cell); box-shadow: inset 0 0 0 1px var(--hair); font: 500 13px/1.2 var(--f-serif); overflow-wrap: normal; border: 0; color: inherit; }
+@media (max-width: 430px) { .panel:has(> .np-t) { padding: 18px 10px; } .np-t { gap: 3px; } .np-c { padding: 5px 0; } }
+@media (max-width: 380px) { .np-c { font-size: 12.5px; } }
+.np-c .al-w { white-space: normal; }
+@media (max-width: 350px) { .panel:has(> .np-t) { padding: 16px 8px; } .np-t { gap: 2px; } .np-c, .np-c .al-w { font-size: 11px; letter-spacing: -.03em; } }
 .np-c .dv { font: 400 12px var(--f-dev); color: var(--soft); }
 .np-c.x { opacity: .6; }
 .np-c.hl { background: var(--sel-bg); box-shadow: inset 0 0 0 2px var(--accent-fill); }
@@ -901,6 +913,7 @@ button.si-s:active { transform: scale(.95); }
 .rt, .was, .al-n, .np-r, .at thead th, .at thead th i, .at thead th small, .np-h small, .at .rh small, .hg-h i, .np-trio span i, .np-row span i, .np-row i small, .np-trio i small { font-size: 11px; }
 .dot-c > span { font-size: 12px; }
 @media (max-width: 380px) { .at thead th, .hg-h b { font-size: 11px; } }
+@media (max-width: 350px) { .at:not(.tp) { table-layout: auto; } .at:not(.tp) thead th { font-size: 10.5px; letter-spacing: -.04em; padding-left: 0; padding-right: 0; overflow-wrap: normal; } .at:not(.tp) .rh { font-size: 11px; padding-left: 4px; } }
 /* titoli grandi: tracking leggermente negativo, come i titoli di sistema */
 .hero-t { letter-spacing: -.01em; }
 .t { letter-spacing: -.008em; }
@@ -1341,7 +1354,7 @@ const I18N = {
     'prog.sub': 'Only on this device', 'prog.goal': 'Daily goal', 'prog.minus': 'Minus 5 minutes', 'prog.plus': 'Plus 5 minutes',
     'prog.perDay': 'minutes a day',
     'prog.goalNote': 'From 5 minutes to an hour, in steps of 5. Time counts during exercises and tests and while you read rules and corrections; it stops after a minute and a half without touching or scrolling.',
-    'prog.week': 'Last seven days', 'prog.minWeek': 'Minutes this week', 'prog.questions': 'Questions', 'prog.correct': 'Correct answers',
+    'prog.week': 'Last seven days', 'prog.minWeek': 'Minutes in seven days', 'prog.questions': 'Questions', 'prog.correct': 'Correct answers',
     'prog.perEx': 'By module', 'prog.avg': 'Daily average', 'prog.min': 'min', 'prog.weakNote': 'Share of all your mistakes.', 'review.title': 'Review mistakes', 'review.rowN.one': '{n} question you got wrong', 'review.rowN.other': '{n} questions you got wrong', 'review.rowNone': 'No mistakes to review yet', 'kind.review': 'Review mistakes', 'prog.weak': 'Weak points', 'prog.weakNone': 'No data yet: it appears after the first mistakes.',
     'rule.R1': 'Naturally long vowel (R1)', 'rule.R2': 'Short vowel before a conjunct (R2)',
     'rule.R3': 'Anusvāra, visarga or final consonant (R3)', 'rule.R4': 'Last syllable of the pāda (R4)',
@@ -1553,7 +1566,7 @@ const I18N = {
     'prog.sub': 'Solo su questo dispositivo', 'prog.goal': 'Obiettivo giornaliero', 'prog.minus': 'Meno 5 minuti', 'prog.plus': 'Più 5 minuti',
     'prog.perDay': 'minuti al giorno',
     'prog.goalNote': 'Da 5 minuti a un\'ora, a passi di 5. Il tempo conta mentre fai esercizi e test e mentre leggi regole e correzioni; si ferma dopo un minuto e mezzo senza tocchi né scorrimenti.',
-    'prog.week': 'Ultimi sette giorni', 'prog.minWeek': 'Minuti questa settimana', 'prog.questions': 'Domande', 'prog.correct': 'Risposte giuste',
+    'prog.week': 'Ultimi sette giorni', 'prog.minWeek': 'Minuti in sette giorni', 'prog.questions': 'Domande', 'prog.correct': 'Risposte giuste',
     'prog.perEx': 'Per modulo', 'prog.avg': 'Media al giorno', 'prog.min': 'min', 'prog.weakNote': 'Quota sul totale dei tuoi errori.', 'review.title': 'Ripasso errori', 'review.rowN.one': '{n} domanda sbagliata', 'review.rowN.other': '{n} domande sbagliate', 'review.rowNone': 'Ancora nessun errore da ripassare', 'kind.review': 'Ripasso errori', 'prog.weak': 'Punti deboli', 'prog.weakNone': 'Ancora nessun dato: compaiono dopo i primi errori.',
     'rule.R1': 'Vocale lunga per natura (R1)', 'rule.R2': 'Vocale breve prima di un nesso (R2)',
     'rule.R3': 'Anusvāra, visarga o consonante finale (R3)', 'rule.R4': 'Ultima sillaba del pāda (R4)',
@@ -2491,7 +2504,11 @@ const MODULES = [
   function saveLocal() {
     try { localStorage.setItem(KEY, JSON.stringify(progress)); localStorage.setItem(KEY2, JSON.stringify(store)); } catch (e) { /* ok */ }
   }
-  function save() { store.ts = Date.now(); pruneDays(); saveLocal(); queuePush(false); }
+  function save() {
+    const d = store.days[today()];
+    if (d) d.goal = store.goal;   // il giorno in corso segue l'obiettivo attuale; i giorni passati tengono il loro
+    store.ts = Date.now(); pruneDays(); saveLocal(); queuePush(false);
+  }
 
   // archivio privato dell'account (capacità db): un solo documento per persona, che nessun altro legge.
   // Contiene lo stesso "codice" dell'esportazione manuale: salvare e ripristinare usano le stesse due funzioni.
@@ -2643,6 +2660,7 @@ const MODULES = [
     if (ty === 'gana') return !!E.GANA[a];
     if (ty === 'yati') return !!E.METRE_BY_ID[a];
     if (ty === 'letter') return !!ALPHA.L[a];
+    if (ty === 'term') return Object.prototype.hasOwnProperty.call(TERMS, a);
     if (ty === 'varga') return !!ALPHA.GB[a];
     if (ty === 'hname') return !!ALPHA.NB[a];
     if (ty === 'sutra') return !!SANDHI.SB[a];
@@ -2664,7 +2682,8 @@ const MODULES = [
     Object.entries(st.days && typeof st.days === 'object' ? st.days : {}).forEach(([k, r]) => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !r || typeof r !== 'object') return;
       const sec = num(r.sec, 86400), ok = num(r.ok, 5000), tot = num(r.tot, 5000);
-      const loc = dayRec(k, true);
+      const isNew = !store.days[k], loc = dayRec(k, true);
+      if (isNew && num(r.goal, GOAL_MAX) >= GOAL_MIN) loc.goal = num(r.goal, GOAL_MAX);   // ogni giorno conserva l'obiettivo che aveva
       const pairs = o => { const out = {}; Object.entries(o && typeof o === 'object' ? o : {}).forEach(([k2, v]) => { if (/^[a-z0-9]{1,12}$/.test(k2) && Array.isArray(v)) { const n2 = num(v[1], 5000); out[k2] = [Math.min(num(v[0], 5000), n2), n2]; } }); return out; };
       if (tot > loc.tot) { loc.ok = Math.min(ok, tot); loc.tot = tot; if (r.lv) loc.lv = pairs(r.lv); if (r.m) loc.m = pairs(r.m); }
       if (num(r.tests, 500) > (loc.tests || 0)) loc.tests = num(r.tests, 500);
@@ -2707,7 +2726,13 @@ const MODULES = [
     const d = st.daily;
     if (d && typeof d === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(d.k || '') && Array.isArray(d.items) && d.items.length && d.items.length <= 30 && d.items.every(validItem)) {
       const cur = store.daily;
-      if (!cur || d.k > cur.k || (d.k === cur.k && d.done && !cur.done)) store.daily = { k: d.k, items: d.items.map(it => cleanItem(it)), done: !!d.done };
+      const ended = x => !!(x.done || x.fin), n = d.items.length, pos = num(d.pos, n);
+      // stesso giorno: vince la copia finita; se nessuna è finita, quella più avanti
+      const ahead = cur && d.k === cur.k && !ended(cur) && (ended(d) || pos > num(cur.pos, cur.items.length));
+      if (!cur || d.k > cur.k || ahead) {
+        store.daily = { k: d.k, items: d.items.map(it => cleanItem(it)), done: !!d.done, fin: ended(d), pos, score: num(d.score, pos),
+          log: (Array.isArray(d.log) ? d.log : []).filter(x => x && EXK.includes(x.kind)).slice(0, n).map(x => ({ kind: x.kind, ok: !!x.ok })) };
+      }
     }
     save();
     return { days: nDays, min: Math.round(secs / 60) };
@@ -2836,6 +2861,14 @@ const MODULES = [
       return { k: dkey(d), i, now: i === dow, future: i > dow };
     });
   }
+  // gli ultimi sette giorni, oggi per ultimo (i = giorno della settimana, per l'iniziale)
+  function last7Days() {
+    const n = new Date();
+    return [6, 5, 4, 3, 2, 1, 0].map(b => {
+      const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() - b);
+      return { k: dkey(d), i: (d.getDay() + 6) % 7, now: b === 0, future: false };
+    });
+  }
   // riga di incoraggiamento: mai numeri, mai rimproveri
   function nudge(sec) {
     const g = store.goal * 60;
@@ -2908,7 +2941,7 @@ const MODULES = [
   }
 
   const dailyRow = () => {
-    const n = dueList().length, dd = store.daily, doneToday = dd && dd.k === today() && dd.done;
+    const n = dueList().length, dd = store.daily, doneToday = dd && dd.k === today() && (dd.done || dd.fin);
     const sub = doneToday ? t('daily.done') : t('daily.sub', { n: DAILY_N }) + (n ? tn('daily.withDue', Math.min(n, 3)) : '');
     return `<button class="vrow" data-act="daily-start"><span class="tile" aria-hidden="true">${ICON.today}</span>
       <span class="vt"><span class="ex-t">${kindName('daily')}</span><span class="vd">${esc(sub)}</span></span>${CHEV}</button>`;
@@ -3008,7 +3041,7 @@ const MODULES = [
   const syncNote = () => t({ on: 'sync.on', ready: 'sync.ready', loading: 'sync.loading', noperm: 'sync.noperm', error: 'sync.error' }[CLOUD.state] || 'sync.off');
 
   function viewProgress() {
-    const wk = weekDays(), dl = t('days');
+    const wk = last7Days(), dl = t('days');
     const recs = wk.map(x => store.days[x.k] || { sec: 0, ok: 0, tot: 0 });
     const mins = recs.map(r => Math.round(r.sec / 60));
     const scale = Math.max(store.goal, ...mins, 10);
@@ -3173,7 +3206,7 @@ const MODULES = [
         <p class="note tight" style="margin-top:0">${t('al.consNote')}</p>
         <p class="lab">${t('al.colsT')}</p>
         <div class="at-w"><table class="at" aria-label="${esc(t('al.cons'))}">
-          <colgroup><col style="width:64px"></colgroup>
+          <colgroup><col style="width:70px"></colgroup>
           <thead><tr>${chead}</tr></thead><tbody>${crows}</tbody></table></div>
         <div class="at-w"><table class="at" aria-label="${esc(gname('mitra') + ', ' + gname('gotra'))}">
           <tbody>${band(ALPHA.GB.mitra)}${band(ALPHA.GB.gotra)}</tbody></table></div>
@@ -3593,7 +3626,8 @@ const MODULES = [
       score = Math.min(num(d.score, pos), pos);
       log = Array.isArray(d.log) ? d.log.filter(r => r && EXK.includes(r.kind)).map(r => ({ kind: r.kind, ok: !!r.ok })).slice(0, items.length) : [];
     } else items = buildDaily(DAILY_N);
-    store.daily = { k: today(), items, done: false, pos, score, log };
+    const fin = !!(d && d.k === today() && (d.done || d.fin));   // già finito oggi: resta «fatto» anche se se ne comincia un altro e si esce
+    store.daily = { k: today(), items, done: false, fin, pos, score, log };
     store.last = 'daily'; save();
     begin(newEx('daily', { origin: 'test', total: items.length, queue: items, n: pos, score, log, resumed: pos > 0 }));
   }
@@ -5741,6 +5775,7 @@ const MODULES = [
     // da una domanda all'altra si muove solo la scheda dell'esercizio (vedi .push-f / .push-b)
     const slide = !!top && dir !== 0 && S.screen === 'ex' && drawScr === 'ex';
     const html = `<div class="pg${slide ? (dir > 0 ? ' push-f' : ' push-b') : dir > 0 ? ' sl-f' : dir < 0 ? ' sl-b' : ''}">` + view() + '</div>' + chrome() + (S.sheet ? sheetView() : '') + (S.ref ? refSheetView() : '') + (S.ask ? askView() : '');
+    const hadRes = !!app.querySelector('.panel.q .res');
     if (top || !morphInto(app, html)) app.innerHTML = html;   // stessa schermata: aggiornamento sul posto; cambio schermata o errore: riscrittura completa
     initThumbs();
     const on = app.querySelector('.np-b.on');
@@ -5750,9 +5785,20 @@ const MODULES = [
     Upd.sync();
     drawScr = S.screen;
     recCapture(); tyFocus();
+    if (!top && !hadRes && S.screen === 'ex') showResult();
     navSync();
   }
   let drawScr = null;
+  // dopo la risposta l'esito deve vedersi per intero sopra «Avanti»: si scorre solo di quanto serve
+  function showResult() {
+    const res = app.querySelector('.panel.q .res'), nx = app.querySelector('.panel.q [data-act="next"]');
+    if (!res || !nx) return;
+    const b = res.getBoundingClientRect(), free = window.innerHeight - 12 - nx.parentElement.offsetHeight - 8;
+    const d = Math.min(b.bottom - free, b.top - 72);   // mai sotto la testata
+    if (d <= 0) return;
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: d, behavior: calm ? 'auto' : 'smooth' });
+  }
 
   // ---------- azioni ----------
   const goTo = (to, dir) => { S.screen = to; S.verse = null; S.sheet = null; S.ref = null; S.hl = null; S.dir = dir || 0; draw(true); };
